@@ -63,6 +63,14 @@ def booking_window_days(master):
 def health():
     return {"ok": True}
 
+@app.get("/ny/love", response_class=HTMLResponse)
+def new_year_love(request: Request):
+    return templates.TemplateResponse(request, "ny_love.html", {})
+
+@app.get("/ny/story", response_class=HTMLResponse)
+def new_year_story(request: Request):
+    return templates.TemplateResponse(request, "ny_story.html", {})
+
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
     master = master_for(request)
