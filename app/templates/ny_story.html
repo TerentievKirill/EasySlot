@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4eee4">
-<title>Наша история — год в воспоминаниях</title>
+<title>Наша история — новогодняя открытка</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{--paper:#f4eee4;--ink:#28352f;--green:#496b59;--muted:#758078;--orange:#d68d62}
@@ -20,16 +20,25 @@ button{border:0;border-radius:99px;background:var(--green);color:white;padding:1
 .final{margin:0 auto 70px;padding:38px 28px;border-radius:26px;background:#e6e2d6;text-align:center;max-width:620px}.final h2{font-size:clamp(32px,6vw,48px);margin:10px 0}.final p{color:var(--muted);line-height:1.8}
 #surprise{display:none;margin-top:22px;font-family:'Playfair Display';font-size:25px;color:var(--green)}#surprise.show{display:block;animation:fade .6s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 footer{text-align:center;padding:0 0 40px;font-size:12px;color:#8a938b}
+
+/* New Year atmosphere */
+body{background:linear-gradient(180deg,#f4eee4 0%,#f1eee5 58%,#e8eee8 100%)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:9px;background:repeating-linear-gradient(90deg,#496b59 0 18px,#d68d62 18px 36px,#e4c98e 36px 54px);z-index:3;opacity:.8}
+.hero:after{content:"❄     ✦     ❄     ✧     ❄";color:#789681;letter-spacing:.45em;font-size:16px;margin-top:34px;opacity:.85}
+.holiday-tag{display:inline-block;margin-top:18px;padding:8px 14px;border:1px solid #496b5944;border-radius:99px;color:var(--green);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.item:before{background:var(--green);box-shadow:0 0 0 1px #c8a58d,0 0 0 5px #496b5915}
+.final{background:linear-gradient(145deg,#e6e2d6,#e5ece4)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head>
 <body><main>
-<header class="hero"><div class="kicker">воспоминания, которые остаются</div><h1>Наша<br><em>история</em></h1><p>У каждого года есть свой сюжет. А у нашего — свои герои, неожиданные повороты и моменты, которые хочется пересматривать.</p><button onclick="document.querySelector('#chapters').scrollIntoView()">Листать воспоминания ↓</button></header>
-<section id="chapters"><div class="intro"><div class="kicker">главы одной истории</div><h2>Как это было</h2><p>Здесь можно собрать ваши фотографии, даты и маленькие истории.</p></div>
+<header class="hero"><div class="kicker">новогодняя история · декабрь 2026</div><div class="holiday-tag">Собрано из самых тёплых моментов</div><h1>Наша<br><em>история</em></h1><p>Ещё один год подходит к концу. Давайте вспомним, каким он был: наши встречи, приключения и маленькие радости, которые хочется забрать с собой в Новый год.</p><button onclick="document.querySelector('#chapters').scrollIntoView()">Листать воспоминания ↓</button></header>
+<section id="chapters"><div class="intro"><div class="kicker">главы одной истории</div><h2>Как это было</h2><p>Пусть эти воспоминания согревают в зимние дни и напоминают, сколько хорошего у нас уже есть.</p></div>
 <div class="timeline">
 <article class="item"><div class="date">Глава 01 · начало</div><h3>С чего всё началось</h3><p>Та самая встреча. Тогда мы ещё не знали, сколько всего нас ждёт впереди.</p><div class="memory">Место для первой общей фотографии ✦</div></article>
 <article class="item"><div class="date">Глава 02 · приключения</div><h3>Куда нас только не заносило</h3><p>Новые места, спонтанные планы и истории, которые теперь вспоминаем со смехом.</p><div class="memory">Место для фото из поездки ✦</div></article>
 <article class="item"><div class="date">Глава 03 · самое тёплое</div><h3>Обычные дни — особенные</h3><p>Не все важные моменты попадают в календарь. Некоторые просто остаются в сердце.</p><div class="memory">Место для любимого снимка ✦</div></article>
 </div></section>
 <section class="final"><div class="kicker">продолжение следует</div><h2>Это ещё не конец</h2><p>Самые интересные главы, кажется, ещё впереди. Спасибо за эту историю — и за то, что пишем её вместе.</p><button id="surpriseButton">Открыть последнюю страницу</button><div id="surprise">А дальше — больше. ❤️</div></section>
-<footer>Наша история · 2026</footer></main>
+<footer>С Новым годом! · Продолжение следует</footer></main>
 <script>document.querySelector('#surpriseButton').addEventListener('click',()=>{document.querySelector('#surprise').classList.add('show');document.querySelector('#surpriseButton').hidden=true});</script>
 </body></html>
