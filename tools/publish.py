@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SLUG_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 RESERVED = {"www", "mail", "api", "admin", "ftp", "smtp", "imap", "pop", "autodiscover"}
+REMOTE_PATH_RE = re.compile(r"^/[A-Za-z0-9_./-]+$")
 
 
 def main() -> int:
@@ -29,19 +30,24 @@ def main() -> int:
         parser.error(f"missing card: {source / 'index.html'}")
     if not re.fullmatch(r"[A-Za-z0-9_.@-]+", args.host):
         parser.error("invalid SSH host; use a simple user@host target")
-    if not args.remote_root.startswith("/") or ".." in Path(args.remote_root).parts:
-        parser.error("--remote-root must be an absolute path without '..'")
+    if not REMOTE_PATH_RE.fullmatch(args.remote_root) or ".." in Path(args.remote_root).parts:
+        parser.error("--remote-root must be a simple absolute path without '..'")
 
-    remote = f"{args.host}:{args.remote_root.rstrip('/')}/{args.slug}/"
-    command = ["rsync", "-avz"]
+    remote_dir = f"{args.remote_root.rstrip('/')}/{args.slug}"
     if args.dry_run:
-        command.append("--dry-run")
-    command += [str(source) + "/", remote]
-    print(" ".join(command))
+        print(f"Would create remote directory: {args.host}:{remote_dir}")
+        print(f"Would rsync {source}/ -> {args.host}:{remote_dir}/")
+        return 0
+
+    mkdir = ["ssh", args.host, f"mkdir -p -- {remote_dir}"]
     try:
+        result = subprocess.run(mkdir, check=False)
+        if result.returncode:
+            return result.returncode
+        command = ["rsync", "-avz", str(source) + "/", f"{args.host}:{remote_dir}/"]
         return subprocess.run(command, check=False).returncode
-    except FileNotFoundError:
-        print("rsync was not found. Install rsync locally and on the VPS.", file=sys.stderr)
+    except FileNotFoundError as exc:
+        print(f"Required command not found: {exc.filename}", file=sys.stderr)
         return 127
 
 
