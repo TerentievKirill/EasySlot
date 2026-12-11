@@ -1,9 +1,7 @@
-.env
-*.db
-*.sqlite3
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
-credentials.json
-token.json
+.env
 *.log
+.DS_Store
+Thumbs.db
