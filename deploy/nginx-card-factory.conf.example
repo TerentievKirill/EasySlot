@@ -1,0 +1,32 @@
+# Example snippet for the EXISTING host Nginx. Merge carefully; no second Nginx.
+# Certificate must cover heartlab.app and *.heartlab.app.
+# Exact server_name blocks for existing services take precedence over this regex.
+# Switch the old exact story.heartlab.app proxy vhost separately when ready.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ~^(?<card_slug>[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.heartlab\.app$;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name ~^(?<card_slug>[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.heartlab\.app$;
+
+    # Replace with the actual certificate paths already used on the VPS.
+    ssl_certificate     /etc/letsencrypt/live/heartlab.app/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/heartlab.app/privkey.pem;
+
+    root /opt/card-factory/cards/$card_slug;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}
