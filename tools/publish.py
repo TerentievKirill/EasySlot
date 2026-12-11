@@ -28,10 +28,17 @@ def main() -> int:
     source = ROOT / "cards" / args.slug
     if not (source / "index.html").is_file():
         parser.error(f"missing card: {source / 'index.html'}")
-    if not re.fullmatch(r"[A-Za-z0-9_.@-]+", args.host):
+    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.@-]*", args.host) or args.host.count("@") > 1:
         parser.error("invalid SSH host; use a simple user@host target")
     if not REMOTE_PATH_RE.fullmatch(args.remote_root) or ".." in Path(args.remote_root).parts:
         parser.error("--remote-root must be a simple absolute path without '..'")
+
+    check = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "validate.py"), args.slug],
+        check=False,
+    )
+    if check.returncode:
+        return check.returncode
 
     remote_dir = f"{args.remote_root.rstrip('/')}/{args.slug}"
     if args.dry_run:
