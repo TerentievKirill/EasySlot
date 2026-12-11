@@ -1,60 +1,65 @@
 # Card Factory
 
-Фабрика самостоятельных статических поздравительных страниц для `*.heartlab.app`.
+Фабрика самостоятельных статических поздравительных страниц на `*.heartlab.app`.
 
-## Принцип
+## Как добавить открытку
 
-- Каждая открытка — отдельный сайт в `cards/<slug>/`.
-- Главный файл — `index.html`; CSS, JavaScript и изображения принадлежат самой открытке.
-- Публичную раздачу выполняет уже установленный на VPS Nginx.
-- Для публичной раздачи не нужны backend, БД, Docker или отдельный Nginx.
+Работаем в ветке `card-factory`. Каждая открытка — отдельная папка `cards/<slug>/` со своим `index.html`, стилями, скриптами и изображениями.
 
-## Структура
+### 1. Создать страницу
 
-```text
-cards/story/index.html
-cards/story/assets/...
-cards/<next-slug>/index.html
-archive/
-tools/validate.py
-tools/publish.py
-deploy/nginx-card-factory.conf.example
-```
-
-## Проверка
-
-Нужен Python 3.12+; сторонние пакеты не требуются.
+В PowerShell из корня репозитория:
 
 ```powershell
-python tools/validate.py story
-python tools/validate.py
+git switch card-factory
+git pull
+$slug = "birthday-anna"
+New-Item -ItemType Directory -Force "cards/$slug"
 ```
 
-Slug — одна DNS-метка: строчные латинские буквы, цифры и дефисы; дефис не может быть первым или последним символом.
+Положить в `cards/$slug/` файл `index.html` и все ресурсы открытки (например, `assets/photo.webp`, CSS и JS). Страница должна быть полностью самостоятельной: не рассчитывать на общую тему или файлы другой открытки.
 
-## Публикация
+Slug станет поддоменом: `birthday-anna.heartlab.app`. Используйте только строчные латинские буквы, цифры и дефисы; дефис не должен стоять в начале или конце. Не используйте зарезервированные имена вроде `www`, `api`, `admin`, `mail`.
+
+### 2. Проверить
 
 ```powershell
-python tools/publish.py story --host user@your-vps --dry-run
-python tools/publish.py story --host user@your-vps
+python tools/validate.py $slug
 ```
 
-По умолчанию содержимое карточки копируется в `/opt/card-factory/cards/<slug>/`. Путь меняется через `--remote-root`. Нужны SSH-доступ и rsync локально и на VPS. Скрипт не меняет Nginx и не перезапускает сервисы.
+Исправить ошибки, если проверка их найдёт.
 
-## Nginx и DNS
+### 3. Сохранить в Git
 
-Пример wildcard-vhost находится в `deploy/nginx-card-factory.conf.example`. Это фрагмент для существующего Nginx, не отдельный сервис. Перед включением необходимо проверить текущие server-блоки и не затронуть уже работающие точные имена. Для HTTPS нужен сертификат с именами `heartlab.app` и `*.heartlab.app`. В Cloudflare wildcard DNS должен указывать на VPS.
+```powershell
+git add "cards/$slug"
+git commit -m "Add card: $slug"
+git push origin card-factory
+```
 
-## Архив
+### 4. Опубликовать на VPS
 
-Архивные страницы хранятся вне публичного каталога `cards/`. Перемещать открытку в архив следует только после проверки, что её URL больше не должен обслуживаться.
+Публикация выполняется отдельно от Git push. Нужны SSH-доступ и установленный `rsync`.
 
-## Новая открытка
+Сначала проверить, что именно будет скопировано:
 
-1. Создать `cards/<slug>/`.
-2. Добавить `index.html` и собственные ресурсы.
-3. Выполнить `python tools/validate.py <slug>`.
-4. Опубликовать через `tools/publish.py`.
-5. Проверить `https://<slug>.heartlab.app/`.
+```powershell
+python tools/publish.py $slug --host root@<VPS_IP> --dry-run
+```
 
-Не размещайте секреты и приватные токены в публичных файлах.
+Затем опубликовать:
+
+```powershell
+python tools/publish.py $slug --host root@<VPS_IP>
+```
+
+По умолчанию файлы копируются в `/opt/card-factory/cards/<slug>/`. Скрипт сам запускает валидатор. Он не меняет Nginx и не перезапускает сервисы.
+
+Открыть страницу: `https://<slug>.heartlab.app/`.
+
+## Важно
+
+- DNS, wildcard-сертификат и Nginx уже настроены для поддоменов; отдельные записи и конфиги для каждой открытки не нужны.
+- Публичная страница статическая. Не добавлять в неё пароли, API-ключи и другие секреты.
+- Архив хранить вне публичного каталога `cards/`.
+- Python 3.12+; сторонние пакеты для проверки не нужны.
