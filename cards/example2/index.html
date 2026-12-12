@@ -1,115 +1,55 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5eddf">
-<title>Самым родным · Новый год 2027 | HeartLab</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#263d32">
+<title>Вы — мой дом · Новый год 2027 | HeartLab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap');
-:root{--paper:#f5eddf;--paper2:#fffaf1;--green:#29483b;--green2:#3b5b49;--red:#a84e49;--gold:#bd955b;--ink:#354239;--muted:#788276;--line:#e5d8c3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope',Arial,sans-serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}
-.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:52px 0;position:relative;overflow:hidden;background:var(--paper)}
-.scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 8% 8%,#bd955b18,transparent 26%),radial-gradient(circle at 92% 88%,#a84e4912,transparent 28%)}
-.scene.green{background:var(--green);color:var(--paper)}.scene.green:before{background:radial-gradient(circle at 12% 12%,#bd955b20,transparent 30%),radial-gradient(circle at 88% 85%,#fff4df0c,transparent 30%)}
-.wrap{width:min(900px,calc(100% - 38px));margin:auto;position:relative}.panel{max-width:760px;margin:auto;text-align:center}.eyebrow{font:600 10px/1.6 'Manrope',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}h1,h2,h3,p{margin-top:0}h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}h1{font-size:clamp(58px,10vw,100px);line-height:.88;margin:24px 0 18px;color:var(--green)}h1 em{font-weight:400;color:var(--red)}h2{font-size:clamp(40px,7vw,64px);line-height:.98;margin:14px 0 16px;color:var(--green)}.green h2{color:var(--paper)}.lead{max-width:570px;margin:0 auto 25px;font-size:14px;line-height:1.9;color:#69756a}.green .lead{color:#d8dfd5}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border:1px solid var(--green);background:var(--green);color:#fff8eb;font:600 10px 'Manrope',sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #263a2d25}.btn.outline{background:transparent;color:var(--green)}.green .btn{background:var(--gold);border-color:var(--gold);color:#263b30}.green .btn.outline{background:transparent;color:var(--paper);border-color:#b9c5b8}
-.cover-art{max-width:640px;margin:30px auto 27px;padding:10px;background:#fffaf1;box-shadow:0 18px 50px #34463820;transform:rotate(-1deg);position:relative}.cover-art:after{content:"";position:absolute;inset:18px;border:1px solid #bd955b66;pointer-events:none}.cover-art img{display:block;width:100%;height:clamp(220px,38vw,370px);object-fit:cover}.cover-caption{font:italic 20px 'Cormorant Garamond',serif;color:var(--red);margin:18px 0 0}.sprig{position:absolute;color:var(--green2);font-size:25px;opacity:.55}.sprig.a{top:25px;left:4%}.sprig.b{right:4%;bottom:35px;transform:rotate(35deg)}
-.paper-card{max-width:700px;margin:25px auto;background:var(--paper2);padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #34463812;border:1px solid var(--line)}
-.puzzle{width:min(480px,100%);margin:22px auto 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;background:#e5d6bd;box-shadow:0 10px 28px #34463818}.tile{aspect-ratio:1.45;border:2px solid transparent;background-repeat:no-repeat;cursor:pointer;transition:transform .16s,border-color .16s}.tile.selected{border-color:var(--red);transform:scale(.96)}.hint{font-size:11px;line-height:1.7;color:var(--muted)}.feedback{min-height:25px;font:italic 18px 'Cormorant Garamond',serif;color:var(--red);margin:12px 0}
-.tree-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:760px;margin:28px auto}.tree{position:relative;min-height:370px;display:flex;align-items:center;justify-content:center}.tree-shape{position:relative;width:260px;height:330px;filter:drop-shadow(0 10px 9px #152a1c20)}.tree-tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #315844}.tree-tier.one{top:8px;--w:72px;--h:115px}.tree-tier.two{top:75px;--w:105px;--h:145px;border-bottom-color:#294b3a}.tree-tier.three{top:160px;--w:130px;--h:155px;border-bottom-color:#244333}.trunk{position:absolute;bottom:0;left:calc(50% - 13px);width:26px;height:54px;background:#805c3d}.ornament{position:absolute;width:43px;height:43px;border:2px solid #f5dba7;border-radius:50%;background:radial-gradient(circle at 32% 28%,#e9b7a0,var(--red) 65%);box-shadow:0 3px 8px #14271d55;color:#fff8e8;font:17px Georgia,serif;display:grid;place-items:center;z-index:2;transition:transform .2s}.ornament:before{content:"";position:absolute;width:8px;height:6px;border:1px solid #d9bd82;border-bottom:0;top:-7px;border-radius:3px 3px 0 0}.ornament:hover,.ornament.active{transform:scale(1.13)}.ornament.o1{top:94px;left:calc(50% - 78px)}.ornament.o2{top:178px;left:calc(50% + 42px);background:radial-gradient(circle at 32% 28%,#e7d29b,#b88a43 70%)}.ornament.o3{top:245px;left:calc(50% - 65px);background:radial-gradient(circle at 32% 28%,#e7b4a4,#a84e49 70%)}
-.memory-note{min-height:210px;background:var(--paper2);border:1px solid var(--line);padding:27px;text-align:left;box-shadow:0 10px 30px #172a1d12;display:flex;flex-direction:column;justify-content:center}.memory-note .note-label{font:600 9px 'Manrope',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:13px}.memory-note h3{font:30px 'Cormorant Garamond',serif;color:var(--green);margin:0 0 10px}.memory-note p{font:13px/1.8 'Manrope',sans-serif;color:#667268;margin:0}.memory-note .placeholder{font:italic 18px/1.6 'Cormorant Garamond',serif;color:#8a9287}
-.next-row{margin:18px auto 0;text-align:center}.next-row p{font:italic 17px 'Cormorant Garamond',serif;color:#778275;margin-bottom:13px}
-.gift-wrap{width:230px;height:205px;margin:35px auto 22px;position:relative;cursor:pointer;filter:drop-shadow(0 14px 17px #101d1740);transition:transform .25s}.gift-wrap:hover{transform:translateY(-4px)}.gift-base{position:absolute;left:13px;right:13px;bottom:0;height:145px;background:linear-gradient(120deg,#98423f,#b95d52);border-radius:3px}.gift-lid{position:absolute;left:0;right:0;top:35px;height:35px;background:#c77868;border-radius:3px;z-index:2;transition:transform .55s}.gift-ribbon{position:absolute;left:99px;top:35px;bottom:0;width:32px;background:#e5c98f;z-index:1}.gift-bow{position:absolute;top:0;left:82px;width:68px;height:42px;border:9px solid #e5c98f;border-radius:50% 50% 8px 50%;transform:rotate(15deg);z-index:3}.gift-wrap.open .gift-lid{transform:translateY(-70px) rotate(-9deg)}.gift-wrap.open .gift-bow{transform:translate(18px,-66px) rotate(25deg)}
-.wishes{max-width:690px;margin:24px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;opacity:0;transform:translateY(12px);transition:.55s}.wishes.visible{opacity:1;transform:none}.wish{background:var(--paper2);color:var(--ink);padding:20px 17px;text-align:left;border:1px solid var(--line);font:italic 19px/1.5 'Cormorant Garamond',serif}.wish span{display:block;color:var(--red);font:600 9px 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
-.footer{padding:22px;text-align:center;background:var(--green);color:#d9c69f;font:9px 'Manrope',sans-serif;letter-spacing:.2em}
-@media(max-width:650px){.scene{padding:36px 0}.tree-layout{grid-template-columns:1fr;gap:8px}.tree{min-height:315px}.tree-shape{transform:scale(.88);transform-origin:center}.memory-note{min-height:165px}.wishes{grid-template-columns:1fr}.wish{padding:16px}.cover-art img{height:245px}.sprig{display:none}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+:root{--night:#263d32;--night2:#1d3028;--cream:#f4ead8;--paper:#fff8ec;--red:#b75b49;--gold:#d8b879;--muted:#aab7a9}
+*{box-sizing:border-box}body{margin:0;background:var(--night2);color:var(--cream);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:54px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#49624e 0,transparent 55%),var(--night)}.scene:after{content:"✦   ·       ✧        ·     ✦";position:absolute;top:7%;left:0;width:100%;text-align:center;color:#d8b87955;letter-spacing:2.5em;font-size:13px;pointer-events:none}.wrap{width:min(940px,100%);margin:auto;position:relative;z-index:1}.center{text-align:center;max-width:760px;margin:auto}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600}h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:400}h1{font-size:clamp(56px,10vw,104px);line-height:.98;margin:24px 0}h1 em,h2 em{color:#e0b77c;font-weight:400}h2{font-size:clamp(40px,7vw,66px);line-height:1.06;margin:14px 0 18px}.lead{max-width:590px;margin:0 auto 28px;color:#d6dfd3;font-size:14px;line-height:1.9}.btn{border:1px solid var(--gold);background:var(--gold);color:#263d32;padding:14px 24px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px #101b1666}.btn.ghost{background:transparent;color:var(--cream)}.cover-illustration{height:clamp(230px,42vw,390px);max-width:690px;margin:30px auto 28px;position:relative;overflow:hidden;border:1px solid #d8b87977;box-shadow:0 22px 55px #101b1666}.cover-illustration img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72) saturate(.78)}.cover-quote{position:absolute;inset:auto 20px 22px;text-align:left;font:italic clamp(23px,4vw,38px)/1.2 'Playfair Display',serif;text-shadow:0 2px 14px #000}.section-head{text-align:center;margin-bottom:34px}.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.moment{padding:0;background:#314b3c;border:1px solid #d8b87955;color:var(--cream);text-align:left;overflow:hidden;transition:.25s}.moment:hover{transform:translateY(-5px);border-color:var(--gold)}.moment img{width:100%;height:230px;object-fit:cover;display:block;filter:saturate(.78)}.moment-copy{padding:20px 18px 22px}.moment-kicker{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}.moment h3{font-size:25px;line-height:1.1;margin:10px 0}.moment p{font-size:12px;line-height:1.7;color:#d0d9cf;margin:0}.tap{display:block;margin-top:17px;color:#e3c68f;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.memory-detail{max-width:650px;margin:28px auto 0;padding:25px 28px;border-left:2px solid var(--gold);background:#172a2277;text-align:left;min-height:130px}.memory-detail .tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.memory-detail h3{font-size:30px;margin:10px 0}.memory-detail p{font-size:14px;line-height:1.9;color:#e0e5da;margin:0}.continue{margin-top:28px}.final-card{max-width:740px;margin:28px auto 0;padding:clamp(25px,5vw,48px);background:var(--cream);color:var(--night);position:relative;box-shadow:0 20px 60px #101b1666}.final-card:before{content:"";position:absolute;inset:12px;border:1px solid #b99861;pointer-events:none}.final-card h2{color:var(--night);font-size:clamp(38px,6vw,58px)}.final-card p{font:16px/1.9 'Playfair Display',serif;max-width:550px;margin:18px auto}.sign{font:italic 23px 'Playfair Display',serif;color:var(--red);margin-top:25px}.lights{font-size:28px;letter-spacing:.45em;color:var(--gold);margin:18px 0}.footer{text-align:center;padding:24px;color:#c9b58c;font-size:9px;letter-spacing:.24em}
+@media(max-width:700px){.moments{grid-template-columns:1fr;max-width:480px;margin:auto}.moment{display:grid;grid-template-columns:120px 1fr}.moment img{height:100%;min-height:180px}.moment-copy{padding:16px}.moment h3{font-size:22px}.moment p{font-size:11px}.tap{font-size:9px}.memory-detail{margin:22px 0 0;padding:20px}.scene{padding:44px 18px}}
 </style>
 </head>
 <body>
 <main>
-<section class="scene" id="cover"><div class="wrap panel">
- <div class="eyebrow">Новогодняя семейная открытка · 2027</div>
- <h1>Самым<br><em>родным</em></h1>
- <p class="lead">Есть люди, рядом с которыми всегда чувствуешь себя дома. Эта маленькая история — для вас. О нашей семье, общих моментах и тепле, которое мы бережём.</p>
- <div class="cover-art"><img id="familyPhoto" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85" alt="Семья вместе"></div>
- <p class="cover-caption">Самое ценное — быть друг у друга.</p>
- <button class="btn" id="start">Открыть наш семейный альбом <span>↗</span></button>
- <span class="sprig a">✳</span><span class="sprig b">✳</span>
+<section class="scene" id="cover"><div class="wrap center">
+<div class="eyebrow">Новогоднее письмо · 2027</div>
+<h1>Вы — мой<br><em>дом.</em></h1>
+<p class="lead">С годами многое меняется. Мы взрослеем, уезжаем, строим свою жизнь. Но есть вещи, которые остаются с нами навсегда. И сегодня мне хочется сказать вам кое-что важное.</p>
+<div class="cover-illustration"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85" alt="Тёплый семейный вечер"><div class="cover-quote">«Дом — это не стены.<br>Это те, кто всегда ждёт».</div></div>
+<button class="btn" id="begin">Я хочу вам кое-что напомнить ↗</button>
 </div></section>
-
-<section class="scene hidden" id="photoScene"><div class="wrap panel">
- <div class="eyebrow">Наш семейный альбом · 01</div>
- <h2>Один кадр.<br>Целая история.</h2>
- <p class="lead">Иногда достаточно одной фотографии, чтобы вспомнить целый год. Соберём наш общий момент?</p>
- <div class="paper-card">
-  <div class="puzzle" id="puzzle" aria-label="Семейная фотография из шести частей"></div>
-  <div class="feedback" id="feedback">Нажми на две части, чтобы поменять их местами.</div>
-  <p class="hint">Не хочется собирать? Можно просто открыть фотографию.</p>
-  <button class="btn outline" id="showPhoto">Показать целиком</button>
- </div>
+<section class="scene hidden" id="moments"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Маленькие вещи, которые значат всё</div><h2>Любовь часто<br><em>звучит вот так.</em></h2><p class="lead">Не всегда в больших словах. Иногда — в привычных фразах и простых поступках, которые понимаешь по-настоящему, только повзрослев.</p></div>
+<div class="moments">
+<button class="moment" data-moment="0"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Домашний ужин"><span class="moment-copy"><span class="moment-kicker">Мамино тепло</span><h3>«Ты уже поел?»</h3><p>Вопрос, в котором всегда было гораздо больше, чем просто забота о еде.</p><span class="tap">Открыть историю ↗</span></span></button>
+<button class="moment" data-moment="1"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85" alt="Руки за работой"><span class="moment-copy"><span class="moment-kicker">Папина надёжность</span><h3>«Давай посмотрим»</h3><p>Когда что-то ломалось, не получалось или пугало — рядом всегда был тот, кто не бросит.</p><span class="tap">Открыть историю ↗</span></span></button>
+<button class="moment" data-moment="2"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Праздничный стол"><span class="moment-copy"><span class="moment-kicker">Наше общее</span><h3>«Все к столу!»</h3><p>Шум, разговоры, любимые блюда и чувство, что именно здесь всё на своём месте.</p><span class="tap">Открыть историю ↗</span></span></button>
+</div>
+<div class="memory-detail" id="detail" aria-live="polite"><div class="tag">Нажми на одну из историй</div><h3>Вспомним то, что не устаревает.</h3><p>За самыми обычными словами часто скрывается самая большая любовь. Выбери момент — и я расскажу, что он для меня значит.</p></div>
+<div class="center continue"><button class="btn" id="finish">И вот что я хочу сказать вам ↗</button></div>
 </div></section>
-
-<section class="scene green hidden" id="treeScene"><div class="wrap panel">
- <div class="eyebrow">Наши семейные истории · 02</div>
- <h2>То, что хочется<br>забрать с собой.</h2>
- <p class="lead">На этой ёлке — не обычные игрушки. В каждой спрятано одно тёплое семейное воспоминание. Нажми на них.</p>
- <div class="tree-layout">
-  <div class="tree"><div class="tree-shape"><div class="tree-tier one"></div><div class="tree-tier two"></div><div class="tree-tier three"></div><div class="trunk"></div>
-   <button class="ornament o1" data-note="0" aria-label="Воспоминание первое">✦</button><button class="ornament o2" data-note="1" aria-label="Воспоминание второе">♥</button><button class="ornament o3" data-note="2" aria-label="Воспоминание третье">✧</button>
-  </div></div>
-  <div class="memory-note" id="memoryNote"><div class="note-label">Маленькое напоминание</div><h3>Самое важное — рядом.</h3><p class="placeholder">Выбери игрушку на ёлке. За каждой — слова, которые хочется сохранить.</p></div>
- </div>
- <div class="next-row"><p>Все эти моменты делают нас семьёй.</p><button class="btn" id="toGift">А теперь — кое-что для вас ↗</button></div>
-</div></section>
-
-<section class="scene hidden" id="giftScene"><div class="wrap panel">
- <div class="eyebrow">С любовью · Новый год 2027</div>
- <h2>В этой коробочке<br><em style="color:var(--red)">самое главное</em></h2>
- <p class="lead">Не вещь и не сувенир. Просто несколько пожеланий, которые хочется сказать именно вам.</p>
- <div class="gift-wrap" id="gift" role="button" tabindex="0" aria-label="Открыть коробочку с пожеланиями"><div class="gift-base"></div><div class="gift-ribbon"></div><div class="gift-lid"></div><div class="gift-bow"></div></div>
- <p class="hint">Нажми на подарок, чтобы открыть пожелания</p>
- <div class="wishes" id="wishes">
-  <div class="wish"><span>Здоровья</span>Пусть новый год принесёт силы, спокойствие и побольше поводов улыбаться.</div>
-  <div class="wish"><span>Тепла</span>Пусть дома всегда будет уютно, а рядом — люди, с которыми хорошо молчать и смеяться.</div>
-  <div class="wish"><span>Радости</span>Пусть сбывается задуманное, случаются приятные неожиданности и чаще собирается вся семья.</div>
-  <div class="wish"><span>Вместе</span>Пусть впереди нас ждёт ещё много общих праздников, поездок и историй, которые однажды станут воспоминаниями.</div>
- </div>
- <p class="cover-caption">С Новым годом, самые родные. Мы вас очень любим. ♥</p>
+<section class="scene hidden" id="final"><div class="wrap center">
+<div class="eyebrow">Для самых дорогих · Новый год 2027</div>
+<div class="lights">✦ ✧ ✦</div>
+<div class="final-card"><div class="eyebrow">Моим родным</div><h2>Спасибо, что<br><em>вы — мой дом.</em></h2>
+<p>Может быть, я не всегда говорю это вслух. Но за каждым моим шагом — ваша забота, ваши слова, ваша вера в меня.</p>
+<p>Спасибо за тысячи маленьких вещей, которые когда-то казались обычными, а теперь стали самым дорогим, что у меня есть.</p>
+<p>Пусть в новом 2027 году у вас будет больше поводов улыбаться, крепкого здоровья, спокойствия и тёплых вечеров. А у нас — ещё много времени, чтобы быть рядом.</p>
+<div class="sign">Я вас очень люблю. С Новым годом! ♥</div></div>
 </div></section>
 </main>
 <footer class="footer">С НОВЫМ ГОДОМ · HEARTLAB</footer>
 <script>
-const photo=document.getElementById('familyPhoto').src;
-function go(id){document.querySelectorAll('main .scene').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('start').addEventListener('click',()=>{go('photoScene');buildPuzzle();});
-const puzzle=document.getElementById('puzzle'),feedback=document.getElementById('feedback');
-let order=[],selected=null;
-function buildPuzzle(){
- order=[3,0,5,1,4,2];selected=null;puzzle.innerHTML='';
- order.forEach((part,index)=>{const tile=document.createElement('button');tile.type='button';tile.className='tile';tile.style.backgroundImage='url('+photo+')';tile.style.backgroundSize='300% 200%';tile.style.backgroundPosition=((part%3)*50)+'% '+(Math.floor(part/3)*100)+'%';tile.setAttribute('aria-label','Фрагмент '+(index+1));tile.addEventListener('click',()=>selectTile(index));puzzle.appendChild(tile);});
-}
-function selectTile(i){
- const tiles=[...puzzle.children];
- if(selected===null){selected=i;tiles[i].classList.add('selected');return;}
- if(selected===i){tiles[i].classList.remove('selected');selected=null;return;}
- [order[selected],order[i]]=[order[i],order[selected]];selected=null;
- tiles.forEach((t,n)=>{t.classList.remove('selected');t.style.backgroundPosition=((order[n]%3)*50)+'% '+(Math.floor(order[n]/3)*100)+'%';});
- if(order.every((v,n)=>v===n)){feedback.textContent='Вот он — наш общий момент. Самое дорогое, что у нас есть ♥';setTimeout(()=>go('treeScene'),900);}
-}
-document.getElementById('showPhoto').addEventListener('click',()=>{feedback.textContent='Вот она — наша семья. Самое дорогое, что у нас есть ♥';order=[0,1,2,3,4,5];[...puzzle.children].forEach((t,n)=>{t.classList.remove('selected');t.style.backgroundPosition=((n%3)*50)+'% '+(Math.floor(n/3)*100)+'%';});setTimeout(()=>go('treeScene'),450);});
-const notes=[
- {title:'Наши встречи',text:'Праздничный стол, знакомые голоса, любимые блюда и разговоры, которые не хочется заканчивать. Пусть таких вечеров будет ещё много.'},
- {title:'Наши приключения',text:'Большие поездки и маленькие прогулки, смешные случаи и неожиданные открытия. Самое важное — что мы проживаем всё это вместе.'},
- {title:'Наша поддержка',text:'Знать, что есть люди, которым можно позвонить в любой момент. Спасибо за заботу, терпение и ощущение, что дома тебя всегда ждут.'}
+const stories=[
+{tag:'Мамино тепло',title:'В этом вопросе — целая жизнь.',text:'«Ты уже поел?» — наверное, один из самых простых способов сказать «я тебя люблю». Даже когда я далеко и давно взрослый, в этих словах всё та же забота. Спасибо, что продолжаешь переживать, кормить, напоминать надеть шапку и думать обо мне.'},
+{tag:'Папина надёжность',title:'Рядом с тобой всё решаемо.',text:'Когда в детстве что-то не получалось, я знал: можно позвать папу. Ты не всегда обещал, что будет легко. Ты просто вставал рядом и начинал разбираться. Кажется, именно так я и научился не сдаваться. Спасибо за эту тихую уверенность.'},
+{tag:'Наше общее',title:'Место, куда хочется возвращаться.',text:'У каждого дома свой звук: голоса на кухне, звон посуды, смех из соседней комнаты. Для меня это звук семьи. Неважно, сколько прошло времени и как далеко мы друг от друга — за этим столом всегда есть моё место.'}
 ];
-document.querySelectorAll('.ornament').forEach(btn=>btn.addEventListener('click',()=>{
- document.querySelectorAll('.ornament').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
- const n=notes[Number(btn.dataset.note)];document.getElementById('memoryNote').innerHTML='<div class="note-label">Воспоминание · 0'+(Number(btn.dataset.note)+1)+'</div><h3>'+n.title+'</h3><p>'+n.text+'</p>';
-}));
-document.getElementById('toGift').addEventListener('click',()=>go('giftScene'));
-function openGift(){document.getElementById('gift').classList.add('open');document.getElementById('wishes').classList.add('visible');}
-document.getElementById('gift').addEventListener('click',openGift);
-document.getElementById('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+function go(id){document.querySelectorAll('main .scene').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('begin').addEventListener('click',()=>go('moments'));
+document.querySelectorAll('.moment').forEach(btn=>btn.addEventListener('click',()=>{const s=stories[Number(btn.dataset.moment)];document.getElementById('detail').innerHTML='<div class="tag">'+s.tag+'</div><h3>'+s.title+'</h3><p>'+s.text+'</p>';document.querySelectorAll('.moment').forEach(x=>x.style.borderColor='');btn.style.borderColor='var(--gold)';document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}));
+document.getElementById('finish').addEventListener('click',()=>go('final'));
 </script>
 </body></html>
