@@ -1,124 +1,33 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#182522">
-<title>Ты — моё самое тёплое место | HeartLab</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201820"><title>Ты — моё самое тёплое место · HeartLab</title>
 <style>
-:root{--night:#182522;--night2:#24352f;--cream:#f7f0e5;--paper:#fffaf2;--gold:#d9b477;--wine:#8e4350;--ink:#28352e;--muted:#b8c1b7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}
-.wrap{width:min(920px,calc(100% - 36px));margin:auto}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:52px 0;position:relative;overflow:hidden}.scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,#d9b47718,transparent 30%),radial-gradient(circle at 85% 80%,#8e435022,transparent 32%)}
-.panel{position:relative;width:min(720px,100%);text-align:center}.eyebrow{font:700 10px/1.5 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}h1,h2,p{margin-top:0}h1{font-size:clamp(43px,8vw,76px);line-height:1.02;font-weight:400;margin:22px 0}h1 em{color:var(--gold);font-weight:400}.lead{max-width:540px;margin:0 auto 28px;color:#d2d8cf;font:15px/1.85 Arial,sans-serif}.button{border:1px solid var(--gold);background:var(--gold);color:#202a24;padding:14px 25px;border-radius:3px;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}.button:hover{transform:translateY(-2px);box-shadow:0 9px 25px #0004}.button.secondary{background:transparent;color:var(--cream);border-color:#8e9a8c}.photo-frame{padding:9px;background:#f0e3cd;box-shadow:0 24px 70px #0006;transform:rotate(1deg);max-width:620px;margin:32px auto 24px}.photo-frame img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover}.caption{font:italic 19px Georgia,serif;color:var(--gold);margin:15px 0 0}
-.paper-scene{background:var(--cream);color:var(--ink)}.paper-scene:before{background:radial-gradient(circle at 10% 10%,#d9b47733,transparent 30%),radial-gradient(circle at 90% 90%,#8e435018,transparent 32%)}
-.paper-scene .eyebrow{color:#986d43}.paper-scene .lead{color:#68756a}.paper-scene h2{font-size:clamp(34px,6vw,52px);font-weight:400;margin:12px 0 14px}.progress{font:11px Arial,sans-serif;letter-spacing:.15em;color:#8c806e;margin-bottom:18px}
-.puzzle{width:min(430px,100%);margin:26px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;background:#e5d6bd;border-radius:4px;box-shadow:0 14px 35px #27372c20}.tile{aspect-ratio:1.5;background-image:var(--photo);background-size:300% 200%;border:2px solid transparent;border-radius:2px;cursor:pointer;transition:transform .15s,border-color .15s}.tile.selected{border-color:var(--wine);transform:scale(.96)}.hint{font:12px/1.6 Arial,sans-serif;color:#758075}.feedback{min-height:26px;font:italic 17px Georgia,serif;color:#8e4350;margin:10px 0 18px}
-.question{background:#fffaf2;border:1px solid #e6dccb;padding:24px;margin:16px auto;max-width:560px;text-align:left;box-shadow:0 8px 22px #27372c0b}.question h3{font:20px Georgia,serif;margin:0 0 15px}.answers{display:flex;flex-wrap:wrap;gap:9px}.answer{background:#f4ecdf;border:1px solid #ddcfba;color:#35443a;padding:10px 13px;border-radius:3px;font:12px Arial,sans-serif}.answer:hover,.answer.chosen{background:#ead7bd;border-color:#b68a5c}.question-note{font:italic 14px Georgia,serif;color:#8e4350;margin:13px 0 0;min-height:18px}
-.envelope{width:min(390px,90%);height:245px;margin:30px auto 24px;position:relative;cursor:pointer;filter:drop-shadow(0 16px 20px #0003);transition:transform .25s}.envelope:hover{transform:translateY(-4px)}.env-back{position:absolute;inset:0;background:#b96c69;border-radius:5px}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#d9a17e,#b86c69);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}.env-flap{position:absolute;inset:0;background:#e1b18a;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;transition:transform .55s;z-index:2}.seal{position:absolute;z-index:3;left:50%;top:53%;transform:translate(-50%,-50%);width:49px;height:49px;border-radius:50%;background:#82404b;color:#f4d9b3;display:grid;place-items:center;font-size:23px;box-shadow:0 3px 9px #54222b66}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}
-.letter{max-width:640px;margin:20px auto 0;padding:clamp(24px,6vw,48px);background:var(--paper);color:#354138;text-align:left;box-shadow:0 20px 60px #0004;transform:translateY(12px);opacity:0;transition:.5s}.letter.visible{transform:none;opacity:1}.letter h2{text-align:center;font:italic 34px Georgia,serif;color:#8e4350}.letter p{font:15px/1.9 Georgia,serif;white-space:pre-line}.signature{text-align:right;color:#8e4350;font:italic 20px Georgia,serif;margin:26px 0 0}
-.footer{padding:25px;text-align:center;color:#849187;font:10px Arial,sans-serif;letter-spacing:.15em}
-@media(max-width:600px){.scene{padding:38px 0}.photo-frame{margin:25px auto 18px}.photo-frame img{max-height:300px}.question{padding:18px}.envelope{height:205px}}
-</style>
-</head>
-<body>
-<main>
-<section class="scene" id="intro">
- <div class="wrap panel">
-  <div class="eyebrow">A little story made just for you · HeartLab</div>
-  <h1>Ты — моё<br><em>самое тёплое место</em></h1>
-  <p class="lead">За окном зима, впереди новый год. А у меня есть кое-что, что хочется сказать именно тебе.</p>
-  <div class="photo-frame"><img id="heroPhoto" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85" alt="Романтическая зимняя фотография пары"></div>
-  <p class="caption">Иногда дом — это не место. Это человек.</p>
-  <button class="button" id="startBtn">Начать нашу историю</button>
- </div>
-</section>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500&display=swap');
+:root{--night:#201820;--wine:#633b4c;--cream:#f5ede4;--gold:#d8b887;--ink:#332832}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font:300 14px Manrope,Arial,sans-serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}.serif{font-family:'Cormorant Garamond',Georgia,serif}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}.wrap{width:min(1040px,calc(100% - 42px));margin:auto}.scene{min-height:100svh;display:flex;align-items:center;padding:76px 0;position:relative;overflow:hidden}.cover{background:linear-gradient(90deg,#17121beF 0%,#201820c9 46%,#20182022 100%),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2000&q=88') center/cover;min-height:100svh}.cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#201820,transparent 25%,transparent 85%,#20182066)}.hero{position:relative;z-index:1;max-width:680px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:72px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e8d8ce}.brand b{width:31px;height:31px;border:1px solid #d8b88788;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:17px Georgia}.cover h1{font:400 clamp(60px,10vw,112px)/.82 'Cormorant Garamond',Georgia,serif;margin:24px 0 28px;letter-spacing:-.03em}.cover h1 em{display:block;color:var(--gold);margin-left:7vw}.intro{max-width:430px;color:#e2d6d0;line-height:1.9;margin-bottom:34px}.cta{border:1px solid var(--gold);background:var(--gold);color:#281d25;padding:16px 22px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}.cta:hover{transform:translateY(-3px);background:#efdbbd}.note{margin-top:65px;font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d5c4bd}
+.paper{background:var(--cream);color:var(--ink)}.paper .eyebrow{color:#956b56}.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,8vw,100px);align-items:center}.split h2,.memory h2,.question h2,.final h2{font:400 clamp(46px,7vw,78px)/.93 'Cormorant Garamond',Georgia,serif;margin:20px 0}.split h2 em{color:#986b64}.copy{font-size:14px;line-height:2;color:#685a5e;max-width:440px}.photo{position:relative;padding:0 22px 28px 0}.photo:before{content:"";position:absolute;inset:24px 0 0 28px;border:1px solid #b58e70}.photo img{position:relative;width:100%;height:460px;object-fit:cover;display:block;box-shadow:0 24px 65px #2c1d2422}.photo figcaption{position:absolute;right:-8px;bottom:0;background:#fffaf4;padding:14px 22px;color:#704d53;font:italic 21px 'Cormorant Garamond',Georgia,serif}
+.memory{background:#241b26}.memory:before{content:"";position:absolute;width:60vw;height:60vw;border:1px solid #d8b88722;border-radius:50%;left:-28vw;top:4%;box-shadow:0 0 0 60px #d8b88708,0 0 0 120px #d8b88705}.memory-inner{position:relative;z-index:1;text-align:center;max-width:900px;margin:auto}.memory h2{margin:18px 0}.sub{max-width:520px;margin:0 auto 42px;color:#cdbfba;line-height:1.9;font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:left}.memory-card{padding:0;border:1px solid #d8b88744;background:#352a36;color:var(--cream);text-align:left;transition:.25s}.memory-card:hover{transform:translateY(-6px);border-color:var(--gold)}.memory-card img{width:100%;height:190px;object-fit:cover;display:block;filter:saturate(.8)}.memory-card span{display:block;padding:16px}.memory-card small{font-size:9px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}.memory-card strong{display:block;font:500 24px 'Cormorant Garamond',Georgia,serif;margin-top:5px}.memory-card i{display:none;font-style:normal;color:#ddcfca;font-size:11px;line-height:1.7;margin-top:10px}.memory-card.open{background:#503747}.memory-card.open i{display:block}.hint{margin:25px 0;color:#aa9ba2;font-size:10px;letter-spacing:.12em}
+.question{background:#eee2d6;color:var(--ink);text-align:center}.question .eyebrow{color:#956b56}.question h2{margin:20px 0}.question .sub{color:#6d6060}.options{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.option{border:1px solid #b99b88;background:transparent;padding:15px 20px;color:#493740;font:italic 20px 'Cormorant Garamond',Georgia,serif}.option.active,.option:hover{background:#573747;color:#fff4e9}.reply{min-height:60px;margin:26px auto!important;color:#865d61!important;font:italic 23px 'Cormorant Garamond',Georgia,serif!important}
+.final{background:radial-gradient(ellipse at 50% 10%,#583746,#211923 68%);text-align:center}.final-inner{max-width:820px;margin:auto}.final h2{font-size:clamp(48px,8vw,86px)}.final .sub{margin-bottom:36px}.envelope{height:250px;max-width:620px;margin:auto;position:relative;background:#a86f6e;cursor:pointer;box-shadow:0 25px 70px #09070b77;overflow:hidden}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#d3a17e,#8d5260);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}.flap{position:absolute;inset:0;background:#e2b891;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .7s;z-index:2}.seal{position:absolute;z-index:3;top:52%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#693747;border:1px solid #e7cba8;color:#f5dfc3;display:grid;place-items:center;font-size:23px}.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0}.env-caption{margin:18px 0 28px;color:#d1bcb7;font:italic 19px 'Cormorant Garamond',Georgia,serif}.letter{display:none;text-align:left;background:#f7eee4;color:#3b2d34;padding:clamp(25px,6vw,52px);max-width:620px;margin:auto;box-shadow:0 20px 60px #0005}.letter.show{display:block;animation:rise .7s ease both}.letter h3{text-align:center;font:italic 37px 'Cormorant Garamond',Georgia,serif;color:#895765;margin:0 0 24px}.letter p{white-space:pre-line;font:16px/1.9 'Cormorant Garamond',Georgia,serif}.sign{text-align:right;color:#895765;font:italic 22px 'Cormorant Garamond',Georgia,serif;margin-top:25px}.endline{margin:38px 0 0;color:var(--gold);font:italic 24px 'Cormorant Garamond',Georgia,serif}.footer{text-align:center;padding:24px;background:#17131b;color:#887c83;font-size:9px;letter-spacing:.2em}@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.scene{padding:60px 0}.cover{background-position:58% center}.brand{margin-bottom:65px}.cover h1{font-size:clamp(58px,16vw,88px)}.split{grid-template-columns:1fr;gap:35px}.photo{grid-row:1}.photo img{height:340px}.cards{grid-template-columns:1fr;max-width:420px;margin:auto}.memory-card img{height:210px}.options{flex-direction:column;max-width:360px;margin:auto}.option{width:100%}.envelope{height:205px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<section class="scene cover" id="cover"><div class="wrap hero"><div class="brand"><b>h</b> HEARTLAB · ИСТОРИИ, КОТОРЫЕ ХОЧЕТСЯ СОХРАНИТЬ</div><div class="eyebrow">Для самого близкого человека</div><h1>Ты — моё <em>самое тёплое место</em></h1><p class="intro">В мире, где столько дорог и адресов, есть одно место, куда мне всегда хочется возвращаться. И это — ты.</p><button class="cta" id="begin">Открыть эту историю　↗</button><div class="note">Небольшая история. Только для нас двоих.</div></div></section>
+<section class="scene paper hidden" id="chapter"><div class="wrap split"><div><div class="eyebrow">Глава 01 · То, что остаётся с нами</div><h2>Некоторые дни<br><em>не заканчиваются</em></h2><p class="copy">Они остаются с нами — в случайной песне, в знакомом запахе, в фотографии, на которую смотришь и снова оказываешься там. Я выбрал(а) один такой момент. Наш.</p><p class="copy">Посмотри на него ещё раз. Может быть, ты тоже вспомнишь, что тогда чувствовал(а).</p><button class="cta" id="toMemories">Вспомним ещё　↗</button></div><figure class="photo"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1100&q=85" alt="Двое в тёплом зимнем свете"><figcaption>Тот самый момент ♥</figcaption></figure></div></section>
+<section class="scene memory hidden" id="memories"><div class="wrap memory-inner"><div class="eyebrow">Глава 02 · Наш маленький мир</div><h2 class="serif">Три вещи,<br>которые я храню</h2><p class="sub">Нажми на каждую карточку. За ней спрятано не испытание и не правильный ответ — только то, за что я люблю нашу общую историю.</p><div class="cards">
+<button class="memory-card"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=800&q=85" alt="Тёплый свет на горизонте"><span><small>Момент первый</small><strong>С чего всё началось</strong><i>Я до сих пор улыбаюсь, когда вспоминаю нашу первую встречу. Тогда я ещё не знал(а), сколько счастья впереди.</i></span></button>
+<button class="memory-card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85" alt="Дорога через горы"><span><small>Момент второй</small><strong>Наше приключение</strong><i>Неважно, где мы были. Самое любимое в любой поездке — что мы были там вместе.</i></span></button>
+<button class="memory-card"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=85" alt="Счастливые мгновения вместе"><span><small>Момент третий</small><strong>Просто быть рядом</strong><i>И даже самый обычный вечер становится особенным, если в конце дня мы рядом.</i></span></button></div><p class="hint" id="memoryHint">ОТКРОЙ КАЖДУЮ КАРТОЧКУ · НЕ ТОРОПИСЬ</p><button class="cta hidden" id="toChoice">Продолжить нашу историю　↗</button></div></section>
+<section class="scene question hidden" id="choice"><div class="wrap"><div class="eyebrow">Маленький вопрос</div><h2>А что бы ты выбрал(а)<br>для нас двоих?</h2><p class="sub">Представь: впереди целый свободный день, никаких дел и планов. Только мы. Как бы ты хотел(а) его провести?</p><div class="options"><button class="option">Уехать туда, где нас ещё не было</button><button class="option">Остаться дома и никуда не спешить</button><button class="option">Гулять до позднего вечера</button></div><p class="reply" id="reply">Любой вариант хорош, если мы вместе.</p><button class="cta hidden" id="toFinal">А теперь — самое важное　↗</button></div></section>
+<section class="scene final hidden" id="final"><div class="wrap final-inner"><div class="eyebrow">Глава 03 · Самое главное</div><h2>Есть кое-что,<br><em style="color:var(--gold)">что я хочу сказать</em></h2><p class="sub">Я мог(ла) бы написать это в сообщении. Но некоторые слова хочется не просто прочитать — хочется открыть их, как маленький подарок.</p><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо"><div class="flap"></div><div class="seal">♥</div></div><div class="env-caption" id="envCaption">Нажми на конверт</div><article class="letter" id="letter"><h3>Моему любимому человеку</h3><p>Знаешь, самое ценное для меня — не большие события и красивые даты. Это наши обычные дни. Разговоры ни о чём, смех, знакомый взгляд и то спокойствие, которое появляется, когда ты рядом.
 
-<section class="scene paper-scene hidden" id="puzzleScene">
- <div class="wrap panel">
-  <div class="eyebrow">Глава первая · Наше воспоминание</div>
-  <h2>Соберём один<br>особенный момент?</h2>
-  <p class="lead">Нажимай на две части, чтобы поменять их местами. Когда фотография соберётся, пойдём дальше.</p>
-  <div class="puzzle" id="puzzle" aria-label="Пазл из шести частей"></div>
-  <div class="feedback" id="puzzleFeedback">Каждая маленькая часть — кусочек нашей истории.</div>
-  <p class="hint">Подсказка: можно нажать «Показать фото», если хочется просто продолжить.</p>
-  <button class="button secondary" id="skipPuzzle">Показать фото</button>
- </div>
-</section>
+Спасибо тебе за всё, что мы уже прожили, и за всё, что ещё только ждёт нас впереди. Я хочу встречать с тобой новые рассветы, придумывать планы, иногда спонтанно менять их и находить счастье в самых простых вещах.
 
-<section class="scene paper-scene hidden" id="quizScene">
- <div class="wrap panel">
-  <div class="eyebrow">Глава вторая · Помнишь?</div>
-  <h2>Есть вещи,<br>которые помним только мы</h2>
-  <p class="lead">Это не экзамен. Просто давай ещё раз улыбнёмся нашим маленьким историям.</p>
-  <div class="question">
-   <h3>Какое наше воспоминание я особенно люблю?</h3>
-   <div class="answers"><button class="answer">Нашу первую прогулку</button><button class="answer">Ту самую поездку</button><button class="answer">Обычный вечер дома</button></div>
-   <p class="question-note"></p>
-  </div>
-  <div class="question">
-   <h3>Что для меня значит быть рядом с тобой?</h3>
-   <div class="answers"><button class="answer">Чувствовать себя дома</button><button class="answer">Смеяться без причины</button><button class="answer">Знать, что я не один</button></div>
-   <p class="question-note"></p>
-  </div>
-  <div class="question">
-   <h3>Что я хочу взять с собой в новый год?</h3>
-   <div class="answers"><button class="answer">Наши планы</button><button class="answer">Наши приключения</button><button class="answer">Тебя. Всегда тебя.</button></div>
-   <p class="question-note"></p>
-  </div>
-  <button class="button" id="toLetter">К самому главному</button>
- </div>
-</section>
+Пусть новый год будет к нам добрым. А если вдруг станет непросто — давай просто помнить, что мы есть друг у друга.
 
-<section class="scene hidden" id="letterScene">
- <div class="wrap panel">
-  <div class="eyebrow">Глава третья · Несколько слов для тебя</div>
-  <h2 style="font-size:clamp(38px,7vw,62px);font-weight:400">Это письмо —<br><em style="color:var(--gold)">только твоё</em></h2>
-  <p class="lead">Я мог(ла) бы просто написать сообщение. Но мне захотелось сделать для тебя что-то особенное.</p>
-  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Открыть письмо">
-   <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♥</div>
-  </div>
-  <p class="hint">Нажми на конверт, чтобы открыть письмо</p>
-  <article class="letter" id="letter">
-   <h2>Моему любимому человеку</h2>
-   <p>Знаешь, я иногда думаю о том, как много всего хорошего появилось в моей жизни благодаря тебе.
-
-Мне нравится не только то, как мы отмечаем праздники или куда-то путешествуем. Мне нравятся наши обычные дни, разговоры ни о чём, смех и даже маленькие странности, которые понятны только нам.
-
-Спасибо, что ты есть. Я хочу, чтобы в новом году у нас было ещё больше поводов обниматься, мечтать, смеяться и выбирать друг друга снова и снова.
-
-Пусть впереди будет много хорошего. А что бы ни происходило, помни: ты — моё самое тёплое место.</p>
-   <div class="signature">С любовью,<br>твой человек ♥</div>
-  </article>
-  <p class="caption">С Новым годом, любимый человек!</p>
- </div>
-</section>
-</main>
-<div class="footer">MADE WITH ♥ · HEARTLAB</div>
+Я люблю тебя. И снова выбрал(а) бы именно тебя.</p><div class="sign">С любовью,<br>твой человек ♥</div></article><div class="endline">Ты — моё самое тёплое место.</div></div></section><div class="footer">СОЗДАНО С ЛЮБОВЬЮ · HEARTLAB</div>
 <script>
-const photo=document.getElementById('heroPhoto').src;
-function show(id){document.querySelectorAll('main .scene').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('startBtn').addEventListener('click',()=>{show('puzzleScene');buildPuzzle();});
-const puzzle=document.getElementById('puzzle'), feedback=document.getElementById('puzzleFeedback');
-let order=[],selected=null;
-function buildPuzzle(){
- order=[3,0,5,1,4,2];selected=null;puzzle.innerHTML='';
- order.forEach((part,index)=>{const tile=document.createElement('button');tile.className='tile';tile.type='button';tile.style.backgroundImage='url('+photo+')';tile.style.backgroundSize='300% 200%';tile.style.backgroundPosition=((part%3)*50)+'% '+(Math.floor(part/3)*100)+'%';tile.dataset.index=index;tile.setAttribute('aria-label','Часть пазла '+(index+1));tile.addEventListener('click',()=>selectTile(index));puzzle.appendChild(tile);});
-}
-function selectTile(i){
- const tiles=[...puzzle.children];
- if(selected===null){selected=i;tiles[i].classList.add('selected');return;}
- if(selected===i){tiles[i].classList.remove('selected');selected=null;return;}
- [order[selected],order[i]]=[order[i],order[selected]];selected=null;
- tiles.forEach((t,n)=>{t.classList.remove('selected');t.style.backgroundPosition=((order[n]%3)*50)+'% '+(Math.floor(order[n]/3)*100)+'%';});
- if(order.every((v,n)=>v===n)){feedback.textContent='Вот оно. Моё любимое воспоминание ♥';setTimeout(()=>show('quizScene'),1000);}
-}
-function finishPuzzle(){feedback.textContent='Вот оно. Моё любимое воспоминание ♥';setTimeout(()=>show('quizScene'),700);}
-document.getElementById('skipPuzzle').addEventListener('click',finishPuzzle);
-document.querySelectorAll('.question').forEach(q=>q.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{q.querySelectorAll('.answer').forEach(b=>b.classList.remove('chosen'));btn.classList.add('chosen');q.querySelector('.question-note').textContent='Да, я тоже это помню. И очень дорожу этим ♥';})));
-document.getElementById('toLetter').addEventListener('click',()=>show('letterScene'));
-function openLetter(){const env=document.getElementById('envelope');env.classList.add('open');setTimeout(()=>document.getElementById('letter').classList.add('visible'),350);}
-document.getElementById('envelope').addEventListener('click',openLetter);
-document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-</script>
-</body>
-</html>
+const ids=['chapter','memories','choice','final'];function go(id){ids.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('begin').onclick=()=>go('chapter');document.getElementById('toMemories').onclick=()=>go('memories');document.getElementById('toChoice').onclick=()=>go('choice');document.getElementById('toFinal').onclick=()=>go('final');
+document.querySelectorAll('.memory-card').forEach(c=>c.onclick=()=>{c.classList.toggle('open');if([...document.querySelectorAll('.memory-card')].every(x=>x.classList.contains('open'))){document.getElementById('memoryHint').textContent='ВСЕ ТРИ ВОСПОМИНАНИЯ ОТКРЫТЫ';document.getElementById('toChoice').classList.remove('hidden');}});
+const answers=['Тогда впереди у нас ещё столько дорог и открытий. Главное — вместе.','Вот это и есть моё любимое счастье: ты, я и целый мир за дверью, который может подождать.','С тобой даже обычная прогулка превращается в историю, которую хочется помнить.'];document.querySelectorAll('.option').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.option').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('reply').textContent=answers[i];document.getElementById('toFinal').classList.remove('hidden');});
+function openLetter(){const e=document.getElementById('envelope');if(e.classList.contains('open'))return;e.classList.add('open');document.getElementById('envCaption').textContent='Для тебя — с любовью';setTimeout(()=>document.getElementById('letter').classList.add('show'),450);}document.getElementById('envelope').onclick=openLetter;document.getElementById('envelope').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}};
+</script></body></html>
