@@ -2,135 +2,115 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17233f">
-<title>Артём и затерянная мастерская · Новогоднее чудо</title>
+<meta name="theme-color" content="#102343">
+<title>Артём и затерянная мастерская — Новогоднее чудо</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap');
-:root{--ink:#18233d;--night:#17233f;--night2:#24375b;--cream:#fff8e9;--gold:#ffd77c;--red:#df5960;--mint:#a9e6cb;--blue:#a8d7ef}
-*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--cream);font-family:Nunito,system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.app{min-height:100svh;background:radial-gradient(ellipse at 50% -20%,#49648d 0,transparent 55%),linear-gradient(160deg,#24395e,#111b32);overflow:hidden;position:relative}
-.app:before{content:"✦  ·   ✧      ·  ✦     ·     ✧";position:absolute;top:4%;left:0;width:100%;text-align:center;color:#ffe5a366;letter-spacing:1.6em;pointer-events:none}
-.wrap{width:min(900px,100%);margin:auto;padding:25px 18px 38px;position:relative;text-align:center}
-.brand{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c7d8ef;font-weight:900}
-h1,h2,h3,p{margin-top:0}h1{font:700 clamp(42px,8vw,76px)/.98 'Playfair Display',Georgia,serif;margin:18px 0;color:#fff}h1 em{font-style:normal;color:var(--gold)}h2{font-size:clamp(28px,5.5vw,46px);line-height:1.05;margin:10px 0 12px}h3{font-size:24px;margin:0 0 8px}
-.lead{max-width:650px;margin:0 auto 18px;color:#dce8f6;font-size:16px;line-height:1.65}
-.hero-art{max-width:760px;height:clamp(220px,42vw,340px);margin:20px auto;border-radius:26px;overflow:hidden;border:1px solid #ffffff3b;box-shadow:0 20px 55px #07112688;background:linear-gradient(#263e68,#b3d8e8)}
-.hero-art svg{width:100%;height:100%;display:block}
-.dialog{max-width:700px;margin:16px auto;padding:18px 21px;background:var(--cream);color:var(--ink);border-radius:19px;text-align:left;font-size:16px;line-height:1.55;box-shadow:0 10px 28px #07112666}
-.dialog strong{color:#b74350}.speaker{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#a14a52;font-weight:900;margin-bottom:5px}
-.btn{border:0;border-radius:15px;padding:14px 23px;background:var(--gold);color:#45334b;font-weight:900;box-shadow:0 5px 0 #b68143;transition:transform .12s,box-shadow .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b68143}.btn.alt{background:#fff;color:#263958;box-shadow:0 5px 0 #b5c9d7}.btn:disabled{opacity:.45;cursor:not-allowed}
-.hidden{display:none!important}
-.progress{display:flex;align-items:center;gap:12px;max-width:700px;margin:0 auto 14px;color:#d7e5f5;font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.steps{display:flex;gap:5px;flex:1}.steps i{height:7px;border-radius:20px;background:#ffffff30;flex:1}.steps i.done{background:var(--gold)}
-.stage-art{height:clamp(190px,34vw,280px);max-width:700px;margin:12px auto 17px;border-radius:23px;overflow:hidden;background:linear-gradient(#27466c,#a6d7e9);border:1px solid #ffffff3b;box-shadow:0 15px 35px #07112666}.stage-art svg{width:100%;height:100%;display:block}
-.instruction{font-size:clamp(19px,4vw,27px);font-weight:900;color:var(--gold);margin:14px 0}
-.gamebox{max-width:650px;margin:15px auto;padding:19px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff10}
-.answers,.letters,.slots{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px auto}
-.answer,.letter,.slot{min-width:66px;min-height:62px;border:2px solid #ffffff55;border-radius:16px;background:#ffffff16;color:#fff;font-size:25px;font-weight:900;padding:10px 14px;box-shadow:0 4px 0 #0b1429}
-.answer:active,.letter:active{transform:translateY(2px)}.answer:disabled,.letter:disabled{opacity:.45}
-.letter{min-width:48px;min-height:54px;font-size:23px}.slot{min-width:45px;min-height:52px;border-style:dashed;font-size:22px;color:var(--gold);padding:8px}
-.slot.filled{border-style:solid;background:#ffffff20}.feedback{min-height:30px;margin:12px 0 0;color:var(--gold);font-weight:900}
-.gear-row{display:flex;justify-content:center;gap:14px;margin:16px auto}.gear{font-size:52px;filter:drop-shadow(0 5px 6px #0005);animation:turn 9s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
-.memory{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:18px auto}.memory-card{padding:16px;border-radius:17px;background:#fff8e9;color:#27334d;text-align:left}.memory-card .emoji{font-size:30px}.memory-card b{display:block;margin:5px 0}.memory-card p{font-size:13px;line-height:1.45;margin:0;color:#536078}
-.final{max-width:700px;margin:20px auto;padding:clamp(23px,5vw,42px);background:var(--cream);color:var(--ink);border-radius:23px;box-shadow:0 18px 45px #07112677}.final h2{font:700 clamp(32px,6vw,52px)/1.05 'Playfair Display',Georgia,serif;color:#a94a55}.final p{font:17px/1.75 'Playfair Display',Georgia,serif;max-width:540px;margin:12px auto}.signature{font:italic 23px 'Playfair Display',Georgia,serif;color:#b54c58;margin-top:18px}
-.small{font-size:12px;color:#b9cbe0;margin-top:16px}
-@media(max-width:560px){.wrap{padding:20px 13px 30px}.dialog{padding:15px 16px;font-size:15px}.memory{grid-template-columns:1fr}.answer{min-width:74px}.gear{font-size:44px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+:root{--gold:#ffe29a;--cream:#fff8e9;--ink:#172744;--ice:#c9efff;--red:#d94d5d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b1930;color:white;font-family:Nunito,system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#game{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#385f91 0,#192f55 42%,#0b1930 100%)}
+#game:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#d7eeff 1px,transparent 2px);background-size:73px 73px,113px 113px;background-position:5px 7px,42px 29px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:5px 480px,42px 620px}}
+.top{position:absolute;z-index:5;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.logo{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#d7e9ff}.stars{border:1px solid #fff5;background:#08172bbd;border-radius:30px;padding:8px 15px;font-weight:900;box-shadow:0 5px 20px #0004}
+.scene{position:relative;z-index:1;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:80px 18px 28px}
+.world{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.moon{position:absolute;width:100px;height:100px;border-radius:50%;background:#fff1c5;box-shadow:0 0 70px 22px #ffdf9a55;right:13%;top:12%}
+.tower{position:absolute;bottom:26%;background:linear-gradient(90deg,#1a3154,#294a70 50%,#172c4c);border:2px solid #7894b34a;box-shadow:inset 0 0 30px #07152a88}
+.tower:after{content:"";position:absolute;inset:18px;background:repeating-linear-gradient(90deg,transparent 0 34px,#ffe7a0 35px 44px,transparent 45px 68px),repeating-linear-gradient(0deg,transparent 0 38px,#ffe7a0 39px 49px,transparent 50px 75px);opacity:.7}
+.t1{left:-3%;width:23%;height:42%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t2{left:22%;width:24%;height:57%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t3{right:16%;width:24%;height:48%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t4{right:-7%;width:24%;height:36%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}
+.snowbank{position:absolute;bottom:-8%;left:-10%;width:120%;height:35%;background:linear-gradient(#f8fdff,#b8d9e8);border-radius:50% 50% 0 0;box-shadow:0 -12px 40px #d9f6ff44}
+.lightstring{position:absolute;top:25%;left:-5%;width:110%;height:100px;border-top:2px solid #f5d58c;border-radius:50%;transform:rotate(-7deg);filter:drop-shadow(0 0 7px #ffd87b)}
+.lightstring:after{content:"";position:absolute;top:-4px;left:4%;width:92%;height:25px;background:radial-gradient(circle,#ffedb0 0 4px,transparent 5px);background-size:48px 28px}
+.castle{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);width:min(560px,85vw);height:46%;filter:drop-shadow(0 20px 35px #06152c99)}
+.castle .hall{position:absolute;bottom:0;left:14%;width:72%;height:65%;border:5px solid #9bb6c7;background:linear-gradient(90deg,#a8bdc9,#f1e6cf 45%,#b1c6d1);border-radius:10px 10px 0 0}
+.castle .roof{position:absolute;bottom:62%;left:10%;width:80%;height:0;border-left:35px solid transparent;border-right:35px solid transparent;border-bottom:105px solid #a83d52}
+.castle .spire{position:absolute;bottom:60%;width:20%;height:70%;background:linear-gradient(90deg,#9fb9c8,#f4e8d0);clip-path:polygon(50% 0,100% 22%,90% 100%,10% 100%,0 22%)}.castle .spire:after{content:"";position:absolute;top:25%;left:35%;width:30%;height:20%;background:#ffd98c;border-radius:50%}
+.castle .s1{left:0}.castle .s2{right:0}.castle .door{position:absolute;bottom:0;left:43%;width:14%;height:38%;border-radius:60% 60% 0 0;background:#533d48;border:4px solid #f6dfb2}.castle .win{position:absolute;bottom:35%;width:9%;height:17%;border-radius:50% 50% 0 0;background:#ffe7a5;box-shadow:0 0 18px #ffe7a5}.castle .w1{left:25%}.castle .w2{right:25%}
+.characters{position:absolute;z-index:2;bottom:20%;left:50%;transform:translateX(-50%);width:min(620px,92vw);height:245px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,2vw,22px);filter:drop-shadow(0 12px 12px #09172a88)}
+.char{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:bob 3s ease-in-out infinite}.char:nth-child(2){animation-delay:-1.1s}.char:nth-child(3){animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.face{position:relative;width:clamp(70px,12vw,112px);height:clamp(75px,12vw,116px);border-radius:48% 48% 45% 45%;background:linear-gradient(135deg,#ffd9b5,#d99a79);border:4px solid #f7e7d2;box-shadow:inset -9px -7px 0 #9d624533}
+.hair{position:absolute;top:-8px;left:-3px;right:-3px;height:38%;background:#6b4938;border-radius:60% 55% 25% 25%;clip-path:polygon(0 0,100% 0,100% 75%,78% 55%,64% 90%,48% 58%,29% 90%,17% 55%,0 80%)}
+.eye{position:absolute;top:47%;width:8px;height:11px;background:#26334b;border-radius:50%}.eye.l{left:27%}.eye.r{right:27%}.smile{position:absolute;top:66%;left:39%;width:24%;height:10px;border-bottom:3px solid #a84f54;border-radius:50%}
+.body{width:clamp(88px,14vw,130px);height:105px;margin-top:-3px;border-radius:35px 35px 15px 15px;background:linear-gradient(90deg,#23628b,#3b8bb1 55%,#174b72);border:4px solid #d9eaf0;position:relative;box-shadow:inset 0 -15px 0 #123c61}
+.body:after{content:"🦖";position:absolute;top:23px;left:50%;transform:translateX(-50%);font-size:31px}
+.scarf{position:absolute;z-index:3;top:calc(clamp(75px,12vw,116px) - 4px);width:90px;height:17px;border-radius:12px;background:#d84958;box-shadow:0 5px 0 #9e3044}
+.santa .face{background:linear-gradient(135deg,#ffd9bb,#d99a79)}.santa .hair{background:#fff}.santa .body{background:linear-gradient(90deg,#b63248,#ec5963,#9d283e);height:130px}.santa .body:after{content:"❄";color:#fff;font-size:27px}
+.robot{width:clamp(76px,11vw,104px);height:clamp(95px,14vw,130px);background:linear-gradient(110deg,#d5e3e9,#fff 45%,#93aebf);border:5px solid #f2f7f8;border-radius:35px 35px 22px 22px;position:relative;box-shadow:inset -10px -8px 0 #6c879a55}
+.robot:before{content:"";position:absolute;top:20%;left:12%;right:12%;height:35%;border-radius:13px;background:#142d4b;box-shadow:inset 0 0 12px #39d7f3}
+.robot:after{content:"◡";position:absolute;top:20%;left:0;right:0;text-align:center;color:#72f3e7;font-size:35px;font-weight:900}
+.robot i{position:absolute;top:-24px;left:45%;height:23px;width:5px;background:#dcebf0}.robot i:after{content:"";position:absolute;top:-7px;left:-5px;width:15px;height:15px;background:#ffd66e;border-radius:50%;box-shadow:0 0 16px #ffd66e}
+.dino{width:clamp(100px,15vw,140px);height:clamp(92px,13vw,125px);position:relative}.dino .rump{position:absolute;bottom:0;left:0;width:100%;height:70%;background:linear-gradient(120deg,#76bd72,#3e8f62);border-radius:60% 50% 40% 35%;border:4px solid #bce3a5}.dino .head{position:absolute;right:-4%;top:0;width:63%;height:65%;background:#7fc878;border:4px solid #bce3a5;border-radius:50% 55% 35% 45%;transform:rotate(-12deg)}.dino .head:before{content:"";position:absolute;top:30%;left:32%;width:9px;height:12px;background:#172c43;border-radius:50%;box-shadow:21px 0 #172c43}.dino .head:after{content:"⌣";position:absolute;bottom:9%;left:39%;font-size:23px;color:#fff}.dino .tail{position:absolute;bottom:20%;left:-25%;width:40%;height:20%;background:#65aa68;border-radius:50%;transform:rotate(-22deg)}
+.panel{position:relative;z-index:4;width:min(760px,100%);margin:0 auto 10px;background:linear-gradient(145deg,#fffaf0,#f1dfbd);color:var(--ink);border:3px solid #f5d58c;border-radius:23px;padding:clamp(17px,3vw,27px);box-shadow:0 18px 55px #06152d99;text-align:left}
+.panel h1,.panel h2{font-family:'Playfair Display',Georgia,serif;margin:0 0 10px;color:#8f3546;line-height:1.06}.panel h1{font-size:clamp(32px,6vw,58px)}.panel h2{font-size:clamp(27px,4.5vw,42px)}.panel p{font-size:clamp(15px,2vw,18px);line-height:1.55;margin:7px 0 14px}.speaker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a64a51;font-weight:900;margin-bottom:7px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 20px;background:linear-gradient(#ffe49a,#ffbd50);color:#50344a;font-weight:900;box-shadow:0 5px 0 #b77a35;transition:transform .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b77a35}.btn.secondary{background:#fff;color:#28405e;box-shadow:0 5px 0 #b9cbd3}.btn:disabled{opacity:.5;cursor:default}
+.hidden{display:none!important}.stage{position:absolute;z-index:3;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:75px 18px 28px}.stage .panel{margin-bottom:0}.scene-title{color:#ffe7a5;text-shadow:0 3px 12px #0a1a32;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.play-area{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}.token{border:2px solid #c7a66a;background:#fff;border-radius:15px;padding:13px 18px;font-size:27px;color:#263b58;min-width:62px;box-shadow:0 4px 0 #c5ad84}.token:active{transform:translateY(2px)}.slots{display:flex;gap:8px;justify-content:center;margin:14px 0}.slot{width:52px;height:54px;border:2px dashed #b58b5b;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:900;color:#9a4251;background:#fff8e8}
+.note{font-size:12px!important;color:#6e7890;margin:7px 0!important}
+@media(max-width:600px){.scene{padding:70px 12px 18px}.panel{border-radius:18px}.characters{bottom:26%;height:175px;gap:0}.body{height:80px}.santa .body{height:96px}.stage{padding:65px 12px 16px}.t2{left:15%;width:32%}.t3{right:7%;width:30%}.castle{bottom:28%;height:38%}.snowbank{height:31%}.panel p{line-height:1.45}.token{min-width:52px;padding:10px 13px}}
 </style>
 </head>
-<body><main class="app"><div class="wrap">
-<section id="intro">
- <div class="brand">Новогоднее чудо · персональная сказка</div>
- <div class="hero-art">
-  <svg viewBox="0 0 760 340" role="img" aria-label="Артём встречает Деда Мороза в волшебной мастерской">
-   <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d3763"/><stop offset="1" stop-color="#b5ddeb"/></linearGradient><linearGradient id="coat" x2="0" y2="1"><stop stop-color="#e85c62"/><stop offset="1" stop-color="#9d2f4b"/></linearGradient></defs>
-   <rect width="760" height="340" fill="url(#sky)"/><circle cx="620" cy="62" r="35" fill="#fff0bd" opacity=".9"/>
-   <path d="M0 250V110h120v140M110 250V72h145v178M570 250V100h100v150M660 250V135h100v115" fill="#263b61"/>
-   <g fill="#ffe6a0"><rect x="132" y="110" width="22" height="29"/><rect x="177" y="110" width="22" height="29"/><rect x="132" y="165" width="22" height="29"/><rect x="177" y="165" width="22" height="29"/><rect x="592" y="135" width="20" height="26"/><rect x="632" y="135" width="20" height="26"/></g>
-   <path d="M0 265q170-28 330 0t430 0v75H0" fill="#f1f9fa"/>
-   <g transform="translate(150 92)"><path d="M10 110Q0 160 12 220h120q12-65-5-110Z" fill="url(#coat)"/><path d="M13 120q58 36 112 0" fill="none" stroke="#fff" stroke-width="13"/><circle cx="70" cy="62" r="55" fill="#f3c9a5"/><path d="M18 55Q25-10 75 0q54 4 54 62-35-25-111-7" fill="#754936"/><circle cx="51" cy="65" r="5" fill="#29334d"/><circle cx="91" cy="65" r="5" fill="#29334d"/><path d="M58 91q14 13 28 0" fill="none" stroke="#a94b54" stroke-width="5" stroke-linecap="round"/><path d="M30 9q40-28 83 2" fill="none" stroke="#f4c44f" stroke-width="13" stroke-linecap="round"/><path d="M15 218h43m30 0h43" stroke="#253452" stroke-width="16" stroke-linecap="round"/><path d="M5 130l-25 52m150-52 28 48" stroke="#f3c9a5" stroke-width="18" stroke-linecap="round"/></g>
-   <g transform="translate(420 78)"><path d="M10 105Q-2 170 10 225h125q13-60-4-120Z" fill="#b83e53"/><circle cx="72" cy="55" r="48" fill="#f0c5a2"/><path d="M25 52Q22 3 75 2q55 0 53 59-40-26-103-9" fill="#6b473b"/><path d="M36 54h24m24 0h24" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="49" cy="55" r="4" fill="#27324b"/><circle cx="98" cy="55" r="4" fill="#27324b"/><path d="M57 78q15 13 29 0" stroke="#a64c50" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M12 126l-30 45m143-45 31 42" stroke="#f0c5a2" stroke-width="17" stroke-linecap="round"/><path d="M18 220h38m32 0h38" stroke="#27324b" stroke-width="15" stroke-linecap="round"/></g>
-   <g transform="translate(590 210)"><rect x="0" y="0" width="55" height="62" rx="12" fill="#e4eaf0"/><rect x="7" y="9" width="41" height="28" rx="7" fill="#203858"/><path d="M16 22q10 11 20 0" fill="none" stroke="#6ee1d0" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="-9" r="8" fill="#e4eaf0"/><path d="M27-18v-12" stroke="#e4eaf0" stroke-width="4"/><circle cx="27" cy="-32" r="4" fill="#ffd66e"/><path d="M12 62l-8 16m39-16 8 16" stroke="#e4eaf0" stroke-width="7" stroke-linecap="round"/></g>
-   <g fill="#fff"><circle cx="58" cy="42" r="3"/><circle cx="340" cy="44" r="4"/><circle cx="520" cy="35" r="3"/><circle cx="700" cy="85" r="3"/></g>
-   <g fill="#ffd66e"><path d="M350 70l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2Z"/></g>
-  </svg>
+<body>
+<main id="game">
+ <div class="top"><div class="logo">НОВОГОДНЕЕ ЧУДО · ЛИЧНАЯ СКАЗКА</div><div class="stars">⭐ <span id="score">0</span> / 5</div></div>
+ <div class="world" id="world"><div class="moon"></div><div class="lightstring"></div><div class="tower t1"></div><div class="tower t2"></div><div class="tower t3"></div><div class="tower t4"></div><div class="castle"><div class="hall"></div><div class="roof"></div><div class="spire s1"></div><div class="spire s2"></div><div class="door"></div><div class="win w1"></div><div class="win w2"></div></div><div class="snowbank"></div></div>
+ <div class="scene" id="intro">
+  <div class="characters">
+   <div class="char santa"><div class="face"><div class="hair"></div><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div><div class="scarf"></div><div class="body"></div></div>
+   <div class="char"><div class="face"><div class="hair"></div><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div><div class="scarf"></div><div class="body"></div></div>
+   <div class="char"><div class="robot"><i></i></div></div><div class="char"><div class="dino"><div class="tail"></div><div class="rump"></div><div class="head"></div></div></div>
+  </div>
+  <div class="panel">
+   <div class="speaker">Дед Мороз · секретное послание</div>
+   <h1>Артём, нам нужна твоя помощь!</h1>
+   <p>Здравствуй, Артём! Я знаю, что тебе 7 лет, ты уже первоклассник, отлично считаешь и обожаешь роботов и динозавров. Сегодня в моей мастерской случилась беда: остановились волшебные часы. Без них подарки не найдут дорогу к детям!</p>
+   <p><b>Бип:</b> «Я нашёл детали, но один без тебя не справлюсь!»</p>
+   <div class="actions"><button class="btn" id="start">Вперёд, в мастерскую! ✨</button></div>
+  </div>
  </div>
- <h1>Артём и <em>затерянная</em><br>мастерская</h1>
- <p class="lead">Однажды перед самым Новым годом главный механизм мастерской Деда Мороза остановился. И только один мальчик, который отлично дружит с цифрами, любит роботов и динозавров, может помочь!</p>
- <div class="dialog"><span class="speaker">Дед Мороз</span>«Здравствуй, Артём! Я давно хотел с тобой познакомиться. Мне рассказали, что ты уже первоклассник и здорово считаешь. А ещё ты любишь динозавров и роботов! Кажется, именно такой помощник мне сегодня и нужен».</div>
- <button class="btn" id="begin">Отправиться в мастерскую ✨</button>
-</section>
-
-<section id="story" class="hidden">
- <div class="progress"><span id="progressText">Глава 1 из 3</span><div class="steps"><i></i><i></i><i></i></div></div>
- <div class="stage-art" id="art"></div>
- <h2 id="heading"></h2>
- <p class="lead" id="description"></p>
- <div class="dialog" id="dialog"></div>
- <div class="gamebox" id="gamebox"></div>
- <p class="feedback" id="feedback" aria-live="polite"></p>
- <button class="btn hidden" id="continue">Дальше →</button>
-</section>
-
-<section id="ending" class="hidden">
- <div class="brand">Миссия выполнена · Новогоднее чудо</div>
- <div class="hero-art">
-  <svg viewBox="0 0 760 340" role="img" aria-label="Дед Мороз, Артём, робот и динозавр празднуют спасение Нового года">
-   <defs><linearGradient id="endSky" x2="0" y2="1"><stop stop-color="#172c54"/><stop offset="1" stop-color="#8ec5df"/></linearGradient></defs><rect width="760" height="340" fill="url(#endSky)"/><circle cx="380" cy="120" r="76" fill="#ffe58a" opacity=".22"/><path d="M0 275q180-50 380 0t380 0v65H0" fill="#f4fbff"/>
-   <g transform="translate(90 95)"><circle cx="60" cy="60" r="42" fill="#f2c7a4"/><path d="M18 51q7-54 48-48 49 0 56 52-40-20-104-4" fill="#70483b"/><path d="M25 105h72v100H25Z" fill="#e65b62"/><path d="M28 110h66" stroke="#fff" stroke-width="10"/></g>
-   <g transform="translate(275 65)"><path d="M12 100Q0 170 12 230h120q12-70-5-130Z" fill="#bd3e56"/><circle cx="72" cy="53" r="49" fill="#f2c7a4"/><path d="M26 45q3-54 51-50 45 4 46 56-50-22-97-6" fill="#70483b"/><path d="M47 53h18m16 0h18" stroke="#fff" stroke-width="6"/><path d="M55 78q17 14 34 0" stroke="#a64b52" stroke-width="5" fill="none"/><path d="M18 225h40m28 0h40" stroke="#273550" stroke-width="15" stroke-linecap="round"/></g>
-   <g transform="translate(485 170)"><rect width="70" height="76" rx="15" fill="#e8eff4"/><rect x="9" y="12" width="52" height="35" rx="9" fill="#1e3555"/><path d="M20 29q15 15 30 0" stroke="#6ee1d0" stroke-width="4" fill="none"/><circle cx="35" cy="-10" r="9" fill="#e8eff4"/></g>
-   <g transform="translate(585 185)"><ellipse cx="50" cy="44" rx="52" ry="37" fill="#76b96d"/><circle cx="78" cy="12" r="33" fill="#86c879"/><circle cx="88" cy="7" r="5" fill="#17233f"/><path d="M100 26q18 12 26 0" stroke="#fff" stroke-width="5" fill="none"/><path d="M10 67l-7 26m70-22 8 24" stroke="#4b8d57" stroke-width="12" stroke-linecap="round"/><path d="M62 54q-10-22-20-5" fill="none" stroke="#e6e7a0" stroke-width="12"/></g>
-   <g fill="#ffdc78"><path d="M376 18l10 24 26 3-19 17 5 25-22-13-22 13 5-25-19-17 26-3Z"/><circle cx="220" cy="35" r="5"/><circle cx="550" cy="50" r="4"/><circle cx="680" cy="100" r="5"/></g>
-  </svg>
- </div>
- <div class="final">
-  <div class="brand" style="color:#9c7540">Особое письмо для Артёма</div>
-  <h2>Ты спас Новый год!</h2>
-  <p>«Артём, сегодня ты помог мне, выручил робота Бипа и подружился с динозавром. Я знаю, что ты отлично считаешь, а с буквами вы ещё обязательно подружитесь — всему своё время.</p>
-  <p>Желаю тебе в новом году удивительных открытий, весёлых приключений, верных друзей и побольше поводов гордиться собой. И помни: волшебство начинается с любопытства!»</p>
-  <div class="signature">Твой Дедушка Мороз 🎅</div>
- </div>
- <button class="btn" id="again">Пройти сказку ещё раз ↻</button>
- <p class="small">Демонстрационный образец · Артём — вымышленный персонаж</p>
-</section>
-</div></main>
+ <section class="stage hidden" id="chapter">
+  <div class="panel">
+   <div class="scene-title" id="chapterTag">ГЛАВА 1 · МАСТЕРСКАЯ</div>
+   <div class="speaker" id="speaker">Робот Бип</div><h2 id="title"></h2><p id="storyText"></p>
+   <div id="activity"></div><p class="note" id="hint"></p>
+   <div class="actions"><button class="btn hidden" id="next">Продолжить приключение →</button></div>
+  </div>
+ </section>
+ <section class="stage hidden" id="ending">
+  <div class="panel">
+   <div class="speaker">Дед Мороз · особое письмо</div><h1>Ты спас Новый год, Артём!</h1>
+   <p>Часы снова идут, огни зажглись, а подарки уже летят к детям. Ты помог Бипу, подружился с Рокки и показал, как здорово умеешь считать и находить решения.</p>
+   <p>Я желаю тебе удивительных открытий, верных друзей, новых динозавров и роботов — и чтобы даже трудные буквы однажды стали твоими друзьями. Не обязательно всё уметь сразу. Главное — не бояться пробовать.</p>
+   <p><b>С Новым годом, Артём!</b> Я тобой горжусь.</p><p style="font-family:'Playfair Display',serif;font-size:24px;color:#a33e50">Твой Дедушка Мороз 🎅</p>
+   <div class="actions"><button class="btn" id="replay">Прожить сказку ещё раз ↻</button></div>
+  </div>
+ </section>
+</main>
 <script>
-const $=id=>document.getElementById(id);
-const art=(inner)=>'<svg viewBox="0 0 700 280" role="img">'+inner+'</svg>';
-const scenes=[
- art('<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#203b68"/><stop offset="1" stop-color="#a9d9e9"/></linearGradient></defs><rect width="700" height="280" fill="url(#a)"/><path d="M0 230h700v50H0" fill="#f4fbff"/><g fill="#263e65"><path d="M20 230V70h110v160M560 230V90h120v140"/></g><g fill="#ffe6a0"><rect x="45" y="100" width="20" height="25"/><rect x="85" y="100" width="20" height="25"/><rect x="585" y="120" width="20" height="25"/></g><g transform="translate(280 70)"><rect x="0" y="75" width="130" height="100" rx="18" fill="#e9edf0"/><rect x="17" y="92" width="96" height="52" rx="12" fill="#203755"/><circle cx="47" cy="118" r="7" fill="#6de3d1"/><circle cx="83" cy="118" r="7" fill="#6de3d1"/><path d="M47 133q18 14 36 0" stroke="#6de3d1" stroke-width="5" fill="none"/><path d="M65 75V48" stroke="#e9edf0" stroke-width="7"/><circle cx="65" cy="39" r="10" fill="#ffd76f"/><path d="M25 175l-10 27m90-27 10 27" stroke="#e9edf0" stroke-width="12" stroke-linecap="round"/></g><g fill="#ffd76f"><circle cx="190" cy="65" r="5"/><circle cx="500" cy="52" r="4"/><path d="M160 110l8 17 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2Z"/></g>'),
- art('<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#1c3a67"/><stop offset="1" stop-color="#b7e1ed"/></linearGradient></defs><rect width="700" height="280" fill="url(#b)"/><path d="M0 240q120-35 250 0t450 0v40H0" fill="#f4fbff"/><g transform="translate(90 65)"><path d="M0 130q20-80 90-65 60-70 130 0 50 0 70 65Z" fill="#dff3f5"/><path d="M25 130q30-60 70-30 35-65 80-10 60-20 80 40Z" fill="#b6dce8"/><path d="M55 140h180" stroke="#8ab8c9" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(390 105)"><ellipse cx="90" cy="85" rx="82" ry="58" fill="#78b96d"/><path d="M105 52q-4-70 55-65 53 4 40 63-10 40-57 42Z" fill="#86c879"/><circle cx="163" cy="12" r="6" fill="#172c4b"/><path d="M179 33q23 12 34-3" stroke="#fff" stroke-width="6" fill="none"/><path d="M25 122l-7 35m115-35 10 35" stroke="#4b8f5a" stroke-width="15" stroke-linecap="round"/><path d="M70 36l-20-28m60 22 20-30" stroke="#78b96d" stroke-width="12" stroke-linecap="round"/></g><g fill="#fff"><circle cx="100" cy="40" r="4"/><circle cx="350" cy="45" r="3"/><circle cx="620" cy="70" r="4"/></g>'),
- art('<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#243c68"/><stop offset="1" stop-color="#a9d7e9"/></linearGradient></defs><rect width="700" height="280" fill="url(#c)"/><path d="M0 235h700v45H0" fill="#f7fbfa"/><g transform="translate(150 45)"><rect x="0" y="70" width="400" height="140" rx="24" fill="#dce9ed" stroke="#91b8c8" stroke-width="8"/><rect x="40" y="105" width="320" height="70" rx="14" fill="#263d5f"/><g fill="#ffd76f"><circle cx="90" cy="140" r="19"/><circle cx="200" cy="140" r="19"/><circle cx="310" cy="140" r="19"/></g><g fill="#fff"><path d="M90 112v56m-28-28h56M200 112v56m-28-28h56M310 112v56m-28-28h56" stroke="#fff" stroke-width="5"/></g><path d="M185 70V22h30v48" fill="#df5960"/><path d="M200 0l12 22h-24Z" fill="#ffd76f"/></g><g fill="#ffd76f"><path d="M75 55l8 17 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2Z"/><circle cx="610" cy="60" r="5"/></g>')
-];
-let chapter=0,chosen=[],gearCount=0;
-function showIntro(){ $('intro').classList.remove('hidden');$('story').classList.add('hidden');$('ending').classList.add('hidden'); }
-function showChapter(){ $('intro').classList.add('hidden');$('ending').classList.add('hidden');$('story').classList.remove('hidden');$('progressText').textContent='Глава '+(chapter+1)+' из 3';document.querySelectorAll('.steps i').forEach((e,i)=>e.classList.toggle('done',i<=chapter));$('feedback').textContent='';$('continue').classList.add('hidden');renderChapter(); }
-function renderChapter(){
- const configs=[
- {title:'Бип и потерянные шестерёнки',desc:'В мастерской Деда Мороза робот Бип пытается починить главный механизм. Но детали рассыпались!',line:'«Артём, я нашёл шестерёнки, но не могу вспомнить, сколько их нужно! Ты ведь отлично считаешь. Поможешь?»',task:0},
- {title:'Динозавр и волшебное слово',desc:'В ледяной пещере живёт добрый динозавр. Он сторожит нужную деталь и хочет убедиться, что гости пришли с миром.',line:'«Я люблю загадки! Если вы поможете мне собрать слово, я отдам вам шестерёнку», — прорычал динозавр.',task:1},
- {title:'Запускаем новогодние часы',desc:'Все детали на месте! Осталось правильно собрать механизм, чтобы часы снова пошли и подарки отправились детям.',line:'«Артём, осталось последнее испытание. Давай поставим шестерёнки по порядку — и праздник будет спасён!»',task:2}
- ];
- const c=configs[chapter];$('heading').textContent=c.title;$('description').textContent=c.desc;$('art').innerHTML=scenes[chapter];$('dialog').innerHTML='<span class="speaker">'+(chapter===0?'Робот Бип':chapter===1?'Динозавр Рокки':'Дед Мороз')+'</span>'+c.line;
- const box=$('gamebox');box.innerHTML='';
- if(c.task===0){
-  box.innerHTML='<div class="instruction">Сколько шестерёнок нужно Бипу?</div><div class="gear-row"><span class="gear">⚙️</span><span class="gear">⚙️</span><span class="gear">⚙️</span><span class="gear">⚙️</span></div><div class="answers"><button class="answer" data-v="3">3</button><button class="answer" data-v="4">4</button><button class="answer" data-v="5">5</button></div>';
-  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(b.dataset.v==='4'){success('Верно! Четыре шестерёнки — и Бип снова улыбается!');box.querySelectorAll('button').forEach(x=>x.disabled=true)}else{$('feedback').textContent='Попробуй пересчитать шестерёнки ещё раз 🙂'}});
- }else if(c.task===1){
-  chosen=[];const target='СНЕГ';const pool=['Г','С','Е','Н'];box.innerHTML='<div class="instruction">Собери слово «СНЕГ»</div><div class="slots" id="slots">'+[0,1,2,3].map(()=>'<div class="slot">·</div>').join('')+'</div><div class="letters">'+pool.map((l,i)=>'<button class="letter" data-i="'+i+'">'+l+'</button>').join('')+'</div><button class="btn alt" id="resetLetters">Начать заново</button>';
-  const paint=()=>{box.querySelectorAll('.slot').forEach((s,i)=>{s.textContent=chosen[i]||'·';s.classList.toggle('filled',!!chosen[i])});box.querySelectorAll('.letter').forEach(b=>b.disabled=chosen.includes(pool[+b.dataset.i]))};
-  box.querySelectorAll('.letter').forEach(b=>b.onclick=()=>{if(chosen.length<4){chosen.push(pool[+b.dataset.i]);paint();if(chosen.length===4){if(chosen.join('')===target){success('Получилось! Рокки доволен: «Вы настоящие друзья!»');box.querySelectorAll('button').forEach(x=>x.disabled=true)}else{$('feedback').textContent='Буквы немного перепутались. Попробуй ещё раз!'}}}});
-  $('resetLetters').onclick=()=>{chosen=[];paint();$('feedback').textContent=''};
+const $=id=>document.getElementById(id);let chapter=0,score=0,word=[],placed=[];
+function addStar(){score=Math.min(5,score+1);$('score').textContent=score}
+function start(){chapter=0;score=0;$('score').textContent='0';$('intro').classList.add('hidden');$('ending').classList.add('hidden');$('chapter').classList.remove('hidden');render()}
+function render(){
+ $('next').classList.add('hidden');$('hint').textContent='';const a=$('activity');a.innerHTML='';
+ const data=[
+  {tag:'ГЛАВА 1 · МАСТЕРСКАЯ',speaker:'Бип',title:'Сколько шестерёнок?',text:'«Артём, смотри! Четыре шестерёнки рассыпались по полу. Помоги мне собрать все детали — ты ведь отлично считаешь!»',hint:'Нажимай на найденные шестерёнки, пока не соберёшь все четыре.'},
+  {tag:'ГЛАВА 2 · ЛЕДЯНАЯ ПЕЩЕРА',speaker:'Рокки',title:'Секретное слово',text:'«Р-р-р! Я не злой, просто охраняю волшебный ключ. Собери слово СНЕГ — и я пойму, что ты друг!»',hint:'Нажимай на буквы в правильном порядке.'},
+  {tag:'ГЛАВА 3 · ЧАСОВАЯ БАШНЯ',speaker:'Дед Мороз',title:'Запусти новогодние часы',text:'«Последнее дело, Артём! Расставь шестерёнки по порядку, и часы снова пойдут!»',hint:'Выбери деталь, а затем нажми на место с таким же номером.'}
+ ];const d=data[chapter];$('chapterTag').textContent=d.tag;$('speaker').textContent=d.speaker;$('title').textContent=d.title;$('storyText').textContent=d.text;$('hint').textContent=d.hint;
+ if(chapter===0){
+  let count=0;a.innerHTML='<div class="play-area" id="gears"></div><div class="note">Собрано: <b id="gearCount">0</b> / 4</div>';
+  const g=$('gears');for(let i=0;i<4;i++){let b=document.createElement('button');b.className='token';b.textContent='⚙️';b.setAttribute('aria-label','Шестерёнка');b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.opacity='.25';count++;$('gearCount').textContent=count;if(count===4){addStar();$('hint').textContent='Бип: «Ура! Все четыре детали у нас. Ты настоящий мастер!»';$('next').classList.remove('hidden')}};g.appendChild(b)}
+ }else if(chapter===1){
+  word=[];const letters=['Г','С','Е','Н'];a.innerHTML='<div class="slots" id="wordSlots"></div><div class="play-area" id="letters"></div>';
+  for(let i=0;i<4;i++){let s=document.createElement('div');s.className='slot';s.textContent='·';$('wordSlots').appendChild(s)}
+  letters.forEach((l)=>{let b=document.createElement('button');b.className='token';b.textContent=l;b.onclick=()=>{if(b.disabled)return;word.push(l);b.disabled=true;b.style.opacity='.25';[...$('wordSlots').children].forEach((s,i)=>s.textContent=word[i]||'·');if(word.length===4){if(word.join('')==='СНЕГ'){addStar();$('hint').textContent='Рокки довольно фыркает: «Ты настоящий друг! Забирай ключ!»';$('next').classList.remove('hidden')}else{$('hint').textContent='Буквы перемешались! Нажми «Сбросить» и попробуй снова.';$('next').classList.add('hidden')}}};$('letters').appendChild(b)});
+  let reset=document.createElement('button');reset.className='btn secondary';reset.textContent='Сбросить буквы';reset.onclick=()=>{word=[];[...$('letters').children].forEach(b=>{b.disabled=false;b.style.opacity='1'});[...$('wordSlots').children].forEach(s=>s.textContent='·');$('hint').textContent='Попробуй ещё раз — ты справишься!'};a.appendChild(reset);
  }else{
-  box.innerHTML='<div class="instruction">Подбери шестерёнки к местам с такими же номерами</div><div class="slots" id="slots"><div class="slot" data-slot="0">1</div><div class="slot" data-slot="1">2</div><div class="slot" data-slot="2">3</div></div><div class="letters"><button class="letter" data-gear="3">⚙️ 3</button><button class="letter" data-gear="1">⚙️ 1</button><button class="letter" data-gear="2">⚙️ 2</button></div><p class="small">Нажми на деталь, затем на подходящее место.</p>';
-  let picked=null;
-  box.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{if(b.disabled)return;picked=b.dataset.gear;$('feedback').textContent='Выбрана шестерёнка '+picked+'. Выбери место с таким же номером.';box.querySelectorAll('[data-gear]').forEach(x=>x.style.outline=x===b?'3px solid #ffd77c':'none')});
-  box.querySelectorAll('[data-slot]').forEach(s=>s.onclick=()=>{if(!picked||s.dataset.done)return;if(picked===s.dataset.slot){s.textContent='⚙️';s.classList.add('filled');s.dataset.done='1';const used=box.querySelector('[data-gear="'+picked+'"]');used.disabled=true;used.style.opacity='.25';picked=null;box.querySelectorAll('[data-gear]').forEach(x=>x.style.outline='none');$('feedback').textContent='Отлично! Одна шестерёнка на месте.';if(box.querySelectorAll('[data-done="1"]').length===3)success('Механизм запущен! Часы снова идут!')}else{$('feedback').textContent='Эта деталь не подходит. Посмотри на номер ещё раз.'}});
+  placed=[];let selected=null;a.innerHTML='<div class="slots" id="gearSlots"></div><div class="play-area" id="gearChoices"></div>';
+  [1,2,3].forEach(n=>{let s=document.createElement('button');s.className='slot';s.textContent=n;s.dataset.slot=n;s.onclick=()=>{if(!selected||s.dataset.done)return;if(selected===n){s.textContent='⚙️';s.dataset.done='1';placed.push(n);let choice=$('gearChoices').querySelector('[data-n="'+n+'"]');choice.disabled=true;choice.style.opacity='.25';selected=null;if(placed.length===3){addStar();$('hint').textContent='Часы зазвенели! Вся мастерская засияла. Новый год спасён!';$('next').textContent='Получить письмо от Деда Мороза →';$('next').classList.remove('hidden')}else $('hint').textContent='Отлично! Ещё одна деталь на месте.'}else $('hint').textContent='Эта шестерёнка не подходит. Сравни номера.'};$('gearSlots').appendChild(s)});
+  [3,1,2].forEach(n=>{let b=document.createElement('button');b.className='token';b.textContent='⚙️ '+n;b.dataset.n=n;b.onclick=()=>{selected=n;$('hint').textContent='Выбрана деталь '+n+'. Теперь найди место с таким же номером.'};$('gearChoices').appendChild(b)});
  }
 }
-function success(message){$('feedback').textContent=message;$('continue').classList.remove('hidden')}
-$('continue').onclick=()=>{chapter++;if(chapter<3)showChapter();else{$('story').classList.add('hidden');$('ending').classList.remove('hidden')}};
-$('begin').onclick=()=>{chapter=0;showChapter()};
-$('again').onclick=()=>showIntro();
+$('start').onclick=start;$('next').onclick=()=>{chapter++;if(chapter<3)render();else{$('chapter').classList.add('hidden');$('ending').classList.remove('hidden')}};$('replay').onclick=()=>{$('ending').classList.add('hidden');$('intro').classList.remove('hidden')};
 </script>
 </body></html>
