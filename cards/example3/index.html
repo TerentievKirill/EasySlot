@@ -2,77 +2,120 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#142744">
-<title>Дед Мороз всё знает · Новый год 2027 | HeartLab</title>
+<meta name="theme-color" content="#101b3d">
+<title>Искра: Спасти Новый год! · HeartLab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--ink:#142744;--blue:#24466d;--ice:#eaf5fb;--gold:#ffd477;--coral:#f27c68;--mint:#9ed9c5;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--white);font-family:'Nunito',sans-serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}.screen{min-height:100svh;display:grid;place-items:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#31577d 0,transparent 60%),linear-gradient(160deg,#1d3b60,#101f39)}.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:74px 74px;opacity:.22}.wrap{width:min(940px,100%);position:relative;z-index:1;margin:auto}.center{text-align:center}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,9vw,92px);line-height:.98;font-weight:900;margin:18px 0;color:#fff}h1 span,h2 span{color:var(--gold)}h2{font-size:clamp(36px,6vw,62px);line-height:1.04;margin:14px 0 16px;font-weight:900}.lead{font-size:clamp(15px,2vw,18px);line-height:1.75;color:#d9e8f4;max-width:650px;margin:0 auto 25px}.art{width:min(720px,100%);margin:24px auto;border:1px solid #ffffff2c;border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #07152c88}.art img{width:100%;display:block}.btn{border:0;border-radius:999px;background:var(--gold);color:#263b56;padding:15px 25px;font-weight:900;box-shadow:0 7px 0 #b77c35;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b77c35}.btn.secondary{background:#eaf5fb;box-shadow:0 7px 0 #9ab9ca}.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff66;box-shadow:none}.small{font-size:12px;color:#b9cfe0;line-height:1.6}.panel{max-width:700px;margin:20px auto;padding:clamp(22px,4vw,38px);border-radius:26px;background:#f3f7f8;color:#19314f;box-shadow:0 22px 60px #06142b66}.panel p{font-size:16px;line-height:1.8}.panel h3{font-size:29px;margin:8px 0 12px}.tag{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#a16d26}.hero-layout{display:grid;grid-template-columns: minmax(190px,.8fr) 1.2fr;gap:24px;align-items:center;max-width:780px;margin:24px auto}.hero-layout img{width:100%;max-height:370px;object-fit:contain;filter:drop-shadow(0 18px 18px #07152c66)}.dialogue{background:#fff;color:#203b5a;border-radius:25px;padding:25px;text-align:left;position:relative;box-shadow:0 14px 30px #06142b44}.dialogue:before{content:"";position:absolute;left:-13px;top:45px;border-width:13px 14px 13px 0;border-style:solid;border-color:transparent #fff transparent transparent}.dialogue p{line-height:1.8;margin:0;font-size:17px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:690px;margin:25px auto}.choice{border:1px solid #ffffff55;border-radius:20px;background:#ffffff12;color:#fff;padding:20px;text-align:left;min-height:130px;transition:.2s}.choice:hover{background:#ffffff22;transform:translateY(-3px);border-color:var(--gold)}.choice strong{display:block;color:var(--gold);font-size:19px;margin-bottom:7px}.choice span{font-size:13px;line-height:1.5;color:#d7e5f1}.progress{display:flex;gap:7px;justify-content:center;margin:0 0 22px}.progress i{width:28px;height:5px;border-radius:9px;background:#ffffff35}.progress i.on{background:var(--gold)}.final-gift{max-width:620px;margin:15px auto}.final-gift img{width:100%;border-radius:24px;box-shadow:0 20px 50px #07152c88}.footer{text-align:center;padding:20px;color:#9fb6ca;font-size:10px;letter-spacing:.2em}
-@media(max-width:650px){.hero-layout{grid-template-columns:1fr;gap:8px;max-width:440px}.hero-layout img{height:210px}.dialogue:before{display:none}.choices{grid-template-columns:1fr}.choice{min-height:auto}.screen{padding:28px 16px}.art{border-radius:18px}}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
+:root{--night:#101b3d;--night2:#1b2c58;--red:#f04459;--gold:#ffd56b;--ice:#e9f6ff;--ink:#19284b;--mint:#8be0c1}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:white;font-family:Nunito,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.game{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -15%,#47649b 0,transparent 55%),linear-gradient(180deg,#17264e,#0d1633)}
+.game:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#b8d7ff 1px,transparent 1px);background-size:53px 53px,91px 91px;background-position:0 0,25px 38px}
+.wrap{width:min(850px,100%);margin:auto;padding:26px 18px 38px;position:relative;z-index:1;text-align:center}
+.brand{font-size:11px;letter-spacing:.2em;font-weight:900;color:#b8cce9;text-transform:uppercase}
+h1{font-size:clamp(43px,9vw,78px);line-height:.98;margin:14px 0;color:white;font-weight:900;text-shadow:0 5px 0 #101a38}
+h1 em{font-style:normal;color:var(--gold)}h2{font-size:clamp(29px,6vw,47px);line-height:1.05;margin:10px 0 12px}
+.lead{max-width:590px;margin:0 auto 20px;color:#d8e7ff;font-size:17px;line-height:1.55}
+.scene{height:clamp(190px,35vw,290px);max-width:640px;margin:18px auto 20px;border:2px solid #ffffff2a;border-radius:28px;overflow:hidden;background:linear-gradient(#344f80,#b9d9ed);box-shadow:0 20px 55px #050c20a6;position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.btn{border:0;border-radius:16px;background:var(--gold);color:#34254b;font-weight:900;padding:15px 25px;box-shadow:0 5px 0 #bd843c;transition:.15s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #bd843c}.btn:disabled{opacity:.45;cursor:not-allowed}
+.name{display:block;width:min(290px,100%);margin:18px auto 16px;padding:13px 16px;border-radius:13px;border:2px solid #ffffff55;background:#ffffff14;color:white;text-align:center;font-weight:800;font-size:17px;outline:none}.name::placeholder{color:#c2d2ed}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto 15px;color:#d4e5ff;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.track{height:9px;display:flex;gap:5px;flex:1}.track i{display:block;flex:1;border-radius:20px;background:#ffffff2b}.track i.done{background:var(--gold)}
+.story{max-width:670px;margin:0 auto 17px;background:#fff;color:var(--ink);padding:18px 22px;border-radius:22px;text-align:left;box-shadow:0 10px 30px #050c2055;font-size:16px;line-height:1.5}
+.story strong{color:#d52f4b}.task{font-size:clamp(28px,6vw,43px);font-weight:900;letter-spacing:.04em;margin:12px 0 20px;color:var(--gold);text-shadow:0 3px 0 #182447}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:570px;margin:0 auto}
+.answer{border:2px solid #ffffff45;border-radius:18px;background:#ffffff13;color:white;min-height:76px;padding:12px 10px;font-size:25px;font-weight:900;box-shadow:0 5px 0 #080f28;transition:.15s}
+.answer:hover{border-color:var(--gold);background:#ffffff25;transform:translateY(-2px)}
+.answer.good{background:#9be3c6;color:#163b3a;border-color:#9be3c6}.answer.bad{background:#ff9a9a;color:#5a1724;border-color:#ff9a9a;animation:shake .25s}
+.hint{min-height:28px;margin:16px auto 0;font-weight:800;color:var(--gold)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sequence{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:18px auto}
+.sequence button{width:clamp(60px,16vw,88px);height:clamp(60px,16vw,88px);border-radius:20px;border:2px solid #ffffff55;background:#ffffff18;color:white;font-size:27px;font-weight:900;box-shadow:0 5px 0 #080f28}
+.sequence button.picked{background:var(--gold);color:#35264c;border-color:var(--gold)}
+.sequence button:disabled{opacity:.45}
+.countrow{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px auto 22px}
+.countrow span{font-size:42px;filter:drop-shadow(0 4px 4px #0b1538)}
+.endcard{max-width:630px;margin:18px auto;padding:24px;border-radius:24px;background:#fff;color:var(--ink);font-size:17px;line-height:1.6}
+.endcard h3{font-size:30px;margin:0 0 10px;color:#d52f4b}
+.footer{padding:18px;text-align:center;color:#9fb4d9;font-size:10px;letter-spacing:.18em}
+@media(max-width:520px){.wrap{padding:20px 14px 30px}.answers{gap:8px}.answer{font-size:21px;min-height:68px}.story{padding:15px 17px}.scene{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<main>
-<section class="screen" id="cover"><div class="wrap center">
-<div class="eyebrow">Секретное послание · Новый год 2027</div>
-<h1>Дед Мороз<br><span>всё знает!</span></h1>
-<p class="lead">В его волшебной книге есть целая история про тебя. Кажется, сегодня откроется одна очень интересная страница…</p>
-<div class="art"><img src="assets/winter-world.svg" alt="Заснеженная сказочная деревня"></div>
-<button class="btn" id="start">Узнать секрет ✨</button>
-<p class="small" style="margin-top:18px">Маленькое новогоднее приключение специально для тебя</p>
-</div></section>
-<section class="screen hidden" id="meet"><div class="wrap center">
-<div class="progress"><i class="on"></i><i></i><i></i><i></i></div>
-<div class="eyebrow">Глава первая · Неожиданный гость</div>
-<h2>Привет, <span>Алиса!</span></h2>
-<div class="hero-layout"><img src="assets/hero.svg" alt="Сказочный кубический путешественник"><div class="dialogue"><p>Привет! Я Снежок, помощник Деда Мороза. Он попросил меня найти тебя. В резиденции сегодня переполох: волшебная книга сама открылась на твоей странице!</p></div></div>
-<button class="btn" id="toSanta">Так что там написано? →</button>
-</div></section>
-<section class="screen hidden" id="book"><div class="wrap center">
-<div class="progress"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-<div class="eyebrow">Глава вторая · Секретная книга</div>
-<h2>Откуда он <span>всё знает?</span></h2>
-<div class="art"><img src="assets/santa-book.svg" alt="Дед Мороз и сияющая волшебная книга"></div>
-<div class="panel"><div class="tag">Дед Мороз шепнул</div><h3>«Я не волшебный сыщик!»</h3><p>«Мне помогают те, кто рядом с тобой каждый день. Родители рассказали мне о твоих маленьких победах, смешных историях и важных моментах. А я бережно записал их в свою книгу».</p></div>
-<button class="btn" id="toChoices">Открыть мою страницу →</button>
-</div></section>
-<section class="screen hidden" id="choices"><div class="wrap center">
-<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-<div class="eyebrow">Глава третья · Записи волшебной книги</div>
-<h2>Что вспомним <span>сначала?</span></h2>
-<p class="lead">В каждом году есть разные страницы. Выбери, какую откроем!</p>
-<div class="choices">
-<button class="choice" data-choice="study"><strong>📚 Уроки и старания</strong><span>Бывали дни, когда совсем не хотелось садиться за уроки. Но ты всё равно училась и справлялась!</span></button>
-<button class="choice" data-choice="kind"><strong>💛 Добрые дела</strong><span>А ещё были моменты, когда ты помогала, заботилась и радовала близких.</span></button>
-</div>
-<div class="panel hidden" id="memory" aria-live="polite"><div class="tag">Страница открыта</div><h3 id="memoryTitle"></h3><p id="memoryText"></p><button class="btn" id="toFinal">Кажется, пора к Деду Морозу →</button></div>
-<p class="small">Это демонстрационный пример. В настоящей открытке родители заменят эти истории на ваши собственные.</p>
-</div></section>
-<section class="screen hidden" id="final"><div class="wrap center">
-<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-<div class="eyebrow">Последняя глава · Самое главное</div>
-<h2>С Новым годом, <span>Алиса!</span></h2>
-<div class="hero-layout"><img src="assets/hero.svg" alt="Снежок поздравляет"><div class="dialogue"><p>«Я горжусь тобой! Не потому, что ты всегда всё делаешь идеально, а потому, что растёшь, пробуешь новое и учишься. Пусть в новом году будет много открытий, смеха, друзей и настоящих чудес. Обнимаю! Твой Дед Мороз»</p></div></div>
-<div class="final-gift"><img src="assets/gift.svg" alt="Новогодний подарок"></div>
-<div class="panel"><h3>А теперь — самое важное!</h3><p>Дед Мороз оставил тебе кое-что под ёлочкой. И, кажется, родители тоже приготовили маленький сюрприз. Беги проверять! 🎁</p><p><strong>С любовью, Дед Мороз и команда HeartLab</strong></p></div>
-<button class="btn secondary" id="again">Начать приключение сначала ↻</button>
-</div></section>
-</main>
-<footer class="footer">HEARTLAB · НОВОГОДНИЕ ИСТОРИИ · 2027</footer>
+<body><main class="game"><div class="wrap">
+<section id="intro">
+<div class="brand">HeartLab · Новогодняя игровая миссия</div>
+<div class="scene">
+<svg viewBox="0 0 700 300" role="img" aria-label="Героиня Искра на заснеженной городской площади">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#253c70"/><stop offset="1" stop-color="#b4d8ec"/></linearGradient></defs>
+<rect width="700" height="300" fill="url(#sky)"/><circle cx="570" cy="55" r="27" fill="#fff0b3"/>
+<path d="M0 210L100 120l80 90 90-130 95 130 95-95 110 95 75-70 55 70v90H0Z" fill="#d7eaf3"/>
+<path d="M0 235h700v65H0z" fill="#f7fbff"/><g fill="#26395f"><path d="M65 235V145h80v90M80 145v-35h50v35M170 235V115h95v120M190 115V80h55v35M470 235V125h90v110M490 125V90h50v35"/></g>
+<g fill="#ffe9a2"><path d="M85 170h15v18H85zm35 0h15v18h-15zM195 145h17v20h-17zm35 0h17v20h-17zM495 155h16v20h-16zm35 0h16v20h-16z"/></g>
+<g transform="translate(320 65)"><path d="M20 90Q-15 155 5 205l65-16 65 16q20-55-5-115Z" fill="#d92e4d"/><path d="M30 98Q65 125 100 98" fill="none" stroke="#101b3d" stroke-width="8"/><circle cx="42" cy="145" r="10" fill="#171d38"/><circle cx="95" cy="145" r="10" fill="#171d38"/><path d="M40 18Q65-5 90 18L105 72Q65 94 25 72Z" fill="#d92e4d" stroke="#101b3d" stroke-width="5"/><path d="M27 42Q65 58 103 42" stroke="#101b3d" stroke-width="9" fill="none"/><path d="M32 42h25m20 0h25" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="72" r="7" fill="#171d38"/><circle cx="90" cy="72" r="7" fill="#171d38"/><path d="M15 104L-5 75M115 104l25-28" stroke="#d92e4d" stroke-width="17" stroke-linecap="round"/><path d="M25 205h25m35 0h25" stroke="#101b3d" stroke-width="12" stroke-linecap="round"/></g>
+<g fill="#fff"><circle cx="40" cy="50" r="3"/><circle cx="230" cy="35" r="4"/><circle cx="640" cy="125" r="3"/><circle cx="280" cy="200" r="3"/></g>
+</svg></div>
+<h1>Спасти <em>Новый год!</em></h1>
+<p class="lead">Злодей похитил волшебную звезду и остановил праздничные часы. Только ты можешь помочь супергероине Искре вернуть праздник!</p>
+<input class="name" id="playerName" maxlength="18" placeholder="Как тебя зовут? (необязательно)" autocomplete="given-name">
+<button class="btn" id="begin">Вперёд, спасать праздник! ✨</button>
+<p class="footer">4 испытания · 2–3 минуты · Играй сам!</p>
+</section>
+
+<section id="stage" class="hidden">
+<div class="topline"><span id="stageLabel">Испытание 1 из 4</span><div class="track"><i></i><i></i><i></i><i></i></div></div>
+<div class="scene" id="stageArt"></div>
+<h2 id="stageTitle"></h2>
+<div class="story" id="stageStory"></div>
+<div id="challenge"></div>
+<div class="hint" id="feedback" aria-live="polite"></div>
+</section>
+
+<section id="victory" class="hidden">
+<div class="brand">Миссия выполнена!</div>
+<div class="scene">
+<svg viewBox="0 0 700 300" role="img" aria-label="Зажглась большая новогодняя ёлка">
+<defs><linearGradient id="winSky" x2="0" y2="1"><stop stop-color="#182b5a"/><stop offset="1" stop-color="#678eb2"/></linearGradient></defs><rect width="700" height="300" fill="url(#winSky)"/>
+<path d="M0 250Q180 200 350 250T700 240v60H0Z" fill="#f2f9ff"/>
+<path d="M350 30L260 135h45l-65 70h65l-75 60h240l-75-60h65l-65-70h45Z" fill="#167b68"/><path d="M335 255h30v30h-30Z" fill="#805137"/>
+<g fill="#ffdf76"><circle cx="350" cy="45" r="13"/><circle cx="300" cy="150" r="8"/><circle cx="400" cy="150" r="8"/><circle cx="280" cy="220" r="8"/><circle cx="420" cy="220" r="8"/><circle cx="350" cy="190" r="8"/></g>
+<g fill="#f04459"><circle cx="325" cy="120" r="9"/><circle cx="380" cy="190" r="9"/><circle cx="330" cy="230" r="9"/></g><g fill="#fff"><circle cx="100" cy="70" r="3"/><circle cx="550" cy="60" r="4"/><circle cx="600" cy="150" r="3"/></g>
+<text x="350" y="290" text-anchor="middle" fill="#fff" font-size="15" font-family="Nunito">С НОВЫМ ГОДОМ!</text></svg></div>
+<h1>Ты спас(ла) <em>Новый год!</em></h1>
+<p class="lead" id="victoryLead">Звезда снова сияет, часы идут, а подарки уже в пути!</p>
+<div class="endcard"><h3 id="victoryName">Ты настоящий герой!</h3><p>Искра благодарит тебя за смелость, сообразительность и помощь. Пусть в новом году тебя ждут открытия, весёлые приключения и много чудес! 🎄</p><p><strong>С праздником! Команда HeartLab</strong></p></div>
+<button class="btn" id="replay">Сыграть ещё раз ↻</button>
+</section>
+</div></main><div class="footer">HEARTLAB · НОВОГОДНЯЯ ИГРА · 2027</div>
 <script>
-const screens=['cover','meet','book','choices','final'];
-function go(id){screens.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('start').addEventListener('click',()=>go('meet'));
-document.getElementById('toSanta').addEventListener('click',()=>go('book'));
-document.getElementById('toChoices').addEventListener('click',()=>go('choices'));
-const memory=document.getElementById('memory');
-document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
- const study=b.dataset.choice==='study';
- document.getElementById('memoryTitle').textContent=study?'Даже маленькие шаги — это победа!':'Доброта всегда возвращается!';
- document.getElementById('memoryText').textContent=study?'«Я знаю, что иногда уроки хотелось отложить на потом. Но ты училась справляться с задачами, даже если сначала они казались сложными. Это и есть настоящее старание!»':'«Я записал в книгу не только большие поступки. Иногда улыбка, помощь по дому или доброе слово делают чей-то день намного лучше. Спасибо, что делишься теплом!»';
- memory.classList.remove('hidden');document.querySelectorAll('[data-choice]').forEach(x=>x.style.borderColor=x===b?'#ffd477':'');memory.scrollIntoView({behavior:'smooth',block:'nearest'});
-}));
-document.getElementById('toFinal').addEventListener('click',()=>go('final'));
-document.getElementById('again').addEventListener('click',()=>go('cover'));
-</script>
-</body></html>
+const $=id=>document.getElementById(id);
+let player='',step=0,route=[];
+const art=[
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#b8d8eb"/><path d="M0 220h700v80H0" fill="#f8fcff"/><g fill="#263d69"><path d="M70 220V80h100v140M90 80V45h60v35M520 220V90h100v130M540 90V55h60v35"/></g><g fill="#ffe5a0"><path d="M95 115h18v24H95zm35 0h18v24h-18zM545 125h18v24h-18z"/></g><g transform="translate(300 42)"><path d="M20 90Q0 150 15 205h100q15-60-5-115Z" fill="#e83d56"/><circle cx="65" cy="48" r="43" fill="#e83d56" stroke="#152447" stroke-width="6"/><path d="M22 40q43 20 86 0" stroke="#152447" stroke-width="12" fill="none"/><path d="M38 42h20m14 0h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="78" r="7" fill="#152447"/><circle cx="94" cy="78" r="7" fill="#152447"/><path d="M20 108L-5 145m125-37 25 37" stroke="#e83d56" stroke-width="18" stroke-linecap="round"/></g><g fill="#f04459"><circle cx="210" cy="65" r="15"/><circle cx="460" cy="100" r="15"/></g><path d="M210 65l15-25 15 25" stroke="#263d69" stroke-width="6" fill="none"/></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#243e71"/><path d="M0 235h700v65H0" fill="#edf8ff"/><path d="M80 235V95h120v140M100 95V60h80v35M500 235V95h120v140M520 95V60h80v35" fill="#334d7b"/><g transform="translate(285 50)"><circle cx="65" cy="45" r="42" fill="#e83d56" stroke="#111e3d" stroke-width="6"/><path d="M24 38q41 17 82 0" stroke="#111e3d" stroke-width="12" fill="none"/><path d="M40 39h18m14 0h18" stroke="#fff" stroke-width="5"/><path d="M30 92h70l25 130H5Z" fill="#e83d56" stroke="#111e3d" stroke-width="6"/><circle cx="48" cy="80" r="7" fill="#111e3d"/><circle cx="83" cy="80" r="7" fill="#111e3d"/></g><g fill="#ffdf76"><path d="M205 90l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z"/><path d="M470 70l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z"/></g><text x="350" y="275" fill="#fff" font-size="20" text-anchor="middle">СЕКРЕТНЫЙ КОД</text></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#a8d0e6"/><path d="M0 230h700v70H0" fill="#f7fbff"/><path d="M0 210l140-90 100 90 120-125 120 125 110-80 110 80" fill="#d8edf7"/><path d="M350 90v160" stroke="#e5a64e" stroke-width="10" stroke-dasharray="10 12"/><g fill="#e83d56" stroke="#17264c" stroke-width="5"><circle cx="210" cy="160" r="28"/><circle cx="350" cy="115" r="28"/><circle cx="490" cy="160" r="28"/></g><g fill="#fff"><circle cx="200" cy="151" r="6"/><circle cx="220" cy="170" r="6"/><circle cx="340" cy="106" r="6"/><circle cx="360" cy="124" r="6"/><circle cx="480" cy="151" r="6"/><circle cx="500" cy="170" r="6"/></g><path d="M180 205h340" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#1c315f"/><path d="M0 240h700v60H0" fill="#f6fbff"/><path d="M350 28L250 145h55l-80 75h250l-80-75h55Z" fill="#16816b"/><path d="M340 218h20v45h-20" fill="#80533a"/><g fill="#ffdc71"><circle cx="350" cy="37" r="14"/><circle cx="300" cy="155" r="10"/><circle cx="400" cy="155" r="10"/><circle cx="280" cy="205" r="10"/><circle cx="420" cy="205" r="10"/><circle cx="350" cy="190" r="10"/></g><g fill="#f04459"><circle cx="325" cy="120" r="9"/><circle cx="380" cy="185" r="9"/><circle cx="330" cy="220" r="9"/></g><g fill="#fff"><circle cx="80" cy="70" r="3"/><circle cx="150" cy="35" r="3"/><circle cx="550" cy="70" r="4"/><circle cx="610" cy="130" r="3"/></g></svg>'
+];
+const stages=[
+{title:'Запусти праздничные часы!',story:'Ой! Часы на главной площади остановились. Искра добралась до механизма, но для запуска нужно решить пример. Поможешь?',task:'6 + 3 = ?',answers:['8','9','10'],correct:1,success:'Точно! Механизм загудел, стрелки снова двигаются!'},
+{title:'Разгадай снежный шифр!',story:'На двери башни появился пароль. В нём пропала последняя буква. Прочитай слово и выбери нужную букву.',task:'СНЕ_',answers:['Г','К','Т'],correct:0,success:'Верно! Получилось слово «СНЕГ». Тайная дверь открыта!'},
+{title:'Проложи путь к звезде!',story:'До крыши можно добраться только по волшебным платформам. Нажимай числа по порядку — от самого маленького к самому большому.',task:'Найди путь: 1 → 2 → 3 → 4',sequence:[3,1,4,2],success:'Отлично! Искра ловко перепрыгнула по платформам и добралась до крыши!'},
+{title:'Зажги новогоднюю ёлку!',story:'Звезда почти вернулась, но ёлке не хватает пяти волшебных огоньков. Посчитай их и выбери правильный ответ.',task:'Сколько огоньков нужно зажечь?',count:5,answers:['4','5','6'],correct:1,success:'Пять огоньков вспыхнули! Звезда вернулась на верхушку ёлки!'}
+];
+function begin(){player=$('playerName').value.trim();step=0;showStage();}
+function showStage(){
+$('intro').classList.add('hidden');$('victory').classList.add('hidden');$('stage').classList.remove('hidden');
+const s=stages[step];$('stageLabel').textContent='Испытание '+(step+1)+' из 4';
+document.querySelectorAll('.track i').forEach((x,i)=>x.classList.toggle('done',i<step));
+$('stageArt').innerHTML=art[step];$('stageTitle').textContent=s.title;$('stageStory').textContent=s.story;$('feedback').textContent='';
+const c=$('challenge');c.innerHTML='<div class="task">'+s.task+'</div>';
+if(step===2){route=[];const seq=[2,4,1,3];const box=document.createElement('div');box.className='sequence';seq.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pickRoute(n,b);box.appendChild(b)});c.appendChild(box);}
+else{if(step===3){const row=document.createElement('div');row.className='countrow';row.innerHTML='<span>✨</span><span>✨</span><span>✨</span><span>✨</span><span>✨</span>';c.appendChild(row)}
+const ans=document.createElement('div');ans.className='answers';s.answers.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>pickAnswer(i,b);ans.appendChild(b)});c.appendChild(ans);}
+}
+function success(){const s=stages[step];$('feedback').textContent=s.success+' ⭐';$('feedback').style.color='#9be3c6';setTimeout(()=>{step++;if(step<4)showStage();else finish()},1250);}
+function pickAnswer(i,b){const s=stages[step];if(i===s.correct){b.classList.add('good');$('challenge').querySelectorAll('button').forEach(x=>x.disabled=true);success()}else{b.classList.add('bad');$('feedback').textContent='Почти! Попробуй ещё раз 🙂';$('feedback').style.color='#ffd56b';setTimeout(()=>b.classList.remove('bad'),400)}}
+function pickRoute(n,b){const expected=route.length+1;if(n===expected){route.push(n);b.classList.add('picked');b.disabled=true;if(route.length===4)success()}else{$('feedback').textContent='Начни с числа 1 и двигайся по порядку!';$('feedback').style.color='#ffd56b';}}
+function finish(){$('stage').classList.add('hidden');$('victory').classList.remove('hidden');$('victoryName').textContent=player?'Ты настоящий герой, '+player+'!':'Ты настоящий герой!';$('victoryLead').textContent=(player?player+', ':'')+'звезда снова сияет, часы идут, а Новый год спасён!';window.scrollTo({top:0,behavior:'smooth'});}
+$('begin').onclick=begin;$('replay').onclick=()=>{$('victory').classList.add('hidden');$('stage').classList.add('hidden');$('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});};
+</script></body></html>
