@@ -1,116 +1,1513 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102343">
-<title>Артём и затерянная мастерская — Новогоднее чудо</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
-:root{--gold:#ffe29a;--cream:#fff8e9;--ink:#172744;--ice:#c9efff;--red:#d94d5d}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b1930;color:white;font-family:Nunito,system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-#game{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#385f91 0,#192f55 42%,#0b1930 100%)}
-#game:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#d7eeff 1px,transparent 2px);background-size:73px 73px,113px 113px;background-position:5px 7px,42px 29px;animation:snow 22s linear infinite}
-@keyframes snow{to{background-position:5px 480px,42px 620px}}
-.top{position:absolute;z-index:5;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.logo{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#d7e9ff}.stars{border:1px solid #fff5;background:#08172bbd;border-radius:30px;padding:8px 15px;font-weight:900;box-shadow:0 5px 20px #0004}
-.scene{position:relative;z-index:1;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:80px 18px 28px}
-.world{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.moon{position:absolute;width:100px;height:100px;border-radius:50%;background:#fff1c5;box-shadow:0 0 70px 22px #ffdf9a55;right:13%;top:12%}
-.tower{position:absolute;bottom:26%;background:linear-gradient(90deg,#1a3154,#294a70 50%,#172c4c);border:2px solid #7894b34a;box-shadow:inset 0 0 30px #07152a88}
-.tower:after{content:"";position:absolute;inset:18px;background:repeating-linear-gradient(90deg,transparent 0 34px,#ffe7a0 35px 44px,transparent 45px 68px),repeating-linear-gradient(0deg,transparent 0 38px,#ffe7a0 39px 49px,transparent 50px 75px);opacity:.7}
-.t1{left:-3%;width:23%;height:42%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t2{left:22%;width:24%;height:57%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t3{right:16%;width:24%;height:48%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}.t4{right:-7%;width:24%;height:36%;clip-path:polygon(0 15%,50% 0,100% 15%,100% 100%,0 100%)}
-.snowbank{position:absolute;bottom:-8%;left:-10%;width:120%;height:35%;background:linear-gradient(#f8fdff,#b8d9e8);border-radius:50% 50% 0 0;box-shadow:0 -12px 40px #d9f6ff44}
-.lightstring{position:absolute;top:25%;left:-5%;width:110%;height:100px;border-top:2px solid #f5d58c;border-radius:50%;transform:rotate(-7deg);filter:drop-shadow(0 0 7px #ffd87b)}
-.lightstring:after{content:"";position:absolute;top:-4px;left:4%;width:92%;height:25px;background:radial-gradient(circle,#ffedb0 0 4px,transparent 5px);background-size:48px 28px}
-.castle{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);width:min(560px,85vw);height:46%;filter:drop-shadow(0 20px 35px #06152c99)}
-.castle .hall{position:absolute;bottom:0;left:14%;width:72%;height:65%;border:5px solid #9bb6c7;background:linear-gradient(90deg,#a8bdc9,#f1e6cf 45%,#b1c6d1);border-radius:10px 10px 0 0}
-.castle .roof{position:absolute;bottom:62%;left:10%;width:80%;height:0;border-left:35px solid transparent;border-right:35px solid transparent;border-bottom:105px solid #a83d52}
-.castle .spire{position:absolute;bottom:60%;width:20%;height:70%;background:linear-gradient(90deg,#9fb9c8,#f4e8d0);clip-path:polygon(50% 0,100% 22%,90% 100%,10% 100%,0 22%)}.castle .spire:after{content:"";position:absolute;top:25%;left:35%;width:30%;height:20%;background:#ffd98c;border-radius:50%}
-.castle .s1{left:0}.castle .s2{right:0}.castle .door{position:absolute;bottom:0;left:43%;width:14%;height:38%;border-radius:60% 60% 0 0;background:#533d48;border:4px solid #f6dfb2}.castle .win{position:absolute;bottom:35%;width:9%;height:17%;border-radius:50% 50% 0 0;background:#ffe7a5;box-shadow:0 0 18px #ffe7a5}.castle .w1{left:25%}.castle .w2{right:25%}
-.characters{position:absolute;z-index:2;bottom:20%;left:50%;transform:translateX(-50%);width:min(620px,92vw);height:245px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(0px,2vw,22px);filter:drop-shadow(0 12px 12px #09172a88)}
-.char{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;animation:bob 3s ease-in-out infinite}.char:nth-child(2){animation-delay:-1.1s}.char:nth-child(3){animation-delay:-2s}
-@keyframes bob{50%{transform:translateY(-7px)}}
-.face{position:relative;width:clamp(70px,12vw,112px);height:clamp(75px,12vw,116px);border-radius:48% 48% 45% 45%;background:linear-gradient(135deg,#ffd9b5,#d99a79);border:4px solid #f7e7d2;box-shadow:inset -9px -7px 0 #9d624533}
-.hair{position:absolute;top:-8px;left:-3px;right:-3px;height:38%;background:#6b4938;border-radius:60% 55% 25% 25%;clip-path:polygon(0 0,100% 0,100% 75%,78% 55%,64% 90%,48% 58%,29% 90%,17% 55%,0 80%)}
-.eye{position:absolute;top:47%;width:8px;height:11px;background:#26334b;border-radius:50%}.eye.l{left:27%}.eye.r{right:27%}.smile{position:absolute;top:66%;left:39%;width:24%;height:10px;border-bottom:3px solid #a84f54;border-radius:50%}
-.body{width:clamp(88px,14vw,130px);height:105px;margin-top:-3px;border-radius:35px 35px 15px 15px;background:linear-gradient(90deg,#23628b,#3b8bb1 55%,#174b72);border:4px solid #d9eaf0;position:relative;box-shadow:inset 0 -15px 0 #123c61}
-.body:after{content:"🦖";position:absolute;top:23px;left:50%;transform:translateX(-50%);font-size:31px}
-.scarf{position:absolute;z-index:3;top:calc(clamp(75px,12vw,116px) - 4px);width:90px;height:17px;border-radius:12px;background:#d84958;box-shadow:0 5px 0 #9e3044}
-.santa .face{background:linear-gradient(135deg,#ffd9bb,#d99a79)}.santa .hair{background:#fff}.santa .body{background:linear-gradient(90deg,#b63248,#ec5963,#9d283e);height:130px}.santa .body:after{content:"❄";color:#fff;font-size:27px}
-.robot{width:clamp(76px,11vw,104px);height:clamp(95px,14vw,130px);background:linear-gradient(110deg,#d5e3e9,#fff 45%,#93aebf);border:5px solid #f2f7f8;border-radius:35px 35px 22px 22px;position:relative;box-shadow:inset -10px -8px 0 #6c879a55}
-.robot:before{content:"";position:absolute;top:20%;left:12%;right:12%;height:35%;border-radius:13px;background:#142d4b;box-shadow:inset 0 0 12px #39d7f3}
-.robot:after{content:"◡";position:absolute;top:20%;left:0;right:0;text-align:center;color:#72f3e7;font-size:35px;font-weight:900}
-.robot i{position:absolute;top:-24px;left:45%;height:23px;width:5px;background:#dcebf0}.robot i:after{content:"";position:absolute;top:-7px;left:-5px;width:15px;height:15px;background:#ffd66e;border-radius:50%;box-shadow:0 0 16px #ffd66e}
-.dino{width:clamp(100px,15vw,140px);height:clamp(92px,13vw,125px);position:relative}.dino .rump{position:absolute;bottom:0;left:0;width:100%;height:70%;background:linear-gradient(120deg,#76bd72,#3e8f62);border-radius:60% 50% 40% 35%;border:4px solid #bce3a5}.dino .head{position:absolute;right:-4%;top:0;width:63%;height:65%;background:#7fc878;border:4px solid #bce3a5;border-radius:50% 55% 35% 45%;transform:rotate(-12deg)}.dino .head:before{content:"";position:absolute;top:30%;left:32%;width:9px;height:12px;background:#172c43;border-radius:50%;box-shadow:21px 0 #172c43}.dino .head:after{content:"⌣";position:absolute;bottom:9%;left:39%;font-size:23px;color:#fff}.dino .tail{position:absolute;bottom:20%;left:-25%;width:40%;height:20%;background:#65aa68;border-radius:50%;transform:rotate(-22deg)}
-.panel{position:relative;z-index:4;width:min(760px,100%);margin:0 auto 10px;background:linear-gradient(145deg,#fffaf0,#f1dfbd);color:var(--ink);border:3px solid #f5d58c;border-radius:23px;padding:clamp(17px,3vw,27px);box-shadow:0 18px 55px #06152d99;text-align:left}
-.panel h1,.panel h2{font-family:'Playfair Display',Georgia,serif;margin:0 0 10px;color:#8f3546;line-height:1.06}.panel h1{font-size:clamp(32px,6vw,58px)}.panel h2{font-size:clamp(27px,4.5vw,42px)}.panel p{font-size:clamp(15px,2vw,18px);line-height:1.55;margin:7px 0 14px}.speaker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a64a51;font-weight:900;margin-bottom:7px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:14px;padding:13px 20px;background:linear-gradient(#ffe49a,#ffbd50);color:#50344a;font-weight:900;box-shadow:0 5px 0 #b77a35;transition:transform .12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b77a35}.btn.secondary{background:#fff;color:#28405e;box-shadow:0 5px 0 #b9cbd3}.btn:disabled{opacity:.5;cursor:default}
-.hidden{display:none!important}.stage{position:absolute;z-index:3;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:75px 18px 28px}.stage .panel{margin-bottom:0}.scene-title{color:#ffe7a5;text-shadow:0 3px 12px #0a1a32;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
-.play-area{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0}.token{border:2px solid #c7a66a;background:#fff;border-radius:15px;padding:13px 18px;font-size:27px;color:#263b58;min-width:62px;box-shadow:0 4px 0 #c5ad84}.token:active{transform:translateY(2px)}.slots{display:flex;gap:8px;justify-content:center;margin:14px 0}.slot{width:52px;height:54px;border:2px dashed #b58b5b;border-radius:12px;display:grid;place-items:center;font-size:23px;font-weight:900;color:#9a4251;background:#fff8e8}
-.note{font-size:12px!important;color:#6e7890;margin:7px 0!important}
-@media(max-width:600px){.scene{padding:70px 12px 18px}.panel{border-radius:18px}.characters{bottom:26%;height:175px;gap:0}.body{height:80px}.santa .body{height:96px}.stage{padding:65px 12px 16px}.t2{left:15%;width:32%}.t3{right:7%;width:30%}.castle{bottom:28%;height:38%}.snowbank{height:31%}.panel p{line-height:1.45}.token{min-width:52px;padding:10px 13px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогоднее чудо: Письмо от Деда Мороза для Артёма</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-night: #071024;
+            --gold-warm: #FFD166;
+            --amber-glow: #F59E0B;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1b3164 0%, #0b1633 58%, #050a18 100%);
+            color: #F8FAFC;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-hand {
+            font-family: 'Bad Script', cursive;
+        }
+
+        /* Падающий снег и искры */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Тёплое сияние фонарей и северного неба */
+        .aurora-glow {
+            position: fixed;
+            top: -12%;
+            left: -10%;
+            width: 120%;
+            height: 55%;
+            background: radial-gradient(ellipse at 25% 35%, rgba(251, 191, 36, 0.14), transparent 55%),
+                        radial-gradient(ellipse at 75% 30%, rgba(56, 189, 248, 0.15), transparent 55%),
+                        radial-gradient(ellipse at 50% 60%, rgba(16, 185, 129, 0.10), transparent 60%);
+            filter: blur(40px);
+            animation: driftGlow 14s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes driftGlow {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(20px) scale(1.05); }
+        }
+
+        /* Уютные стеклянные карточки */
+        .story-card {
+            background: rgba(16, 29, 62, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 209, 102, 0.32);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Конверт с сургучной печатью */
+        .envelope-paper {
+            background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 55%, #FDE68A 100%);
+            color: #1E293B;
+            border: 3px solid #D97706;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 35px rgba(217, 119, 6, 0.18);
+            position: relative;
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 35% 30%, #EF4444, #B91C1C 65%, #7F1D1D 100%);
+            box-shadow: 0 6px 18px rgba(153, 27, 27, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            border: 3px dashed rgba(254, 202, 202, 0.45);
+            animation: sealPulse 2.6s infinite ease-in-out;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1) rotate(-3deg); }
+            50% { transform: scale(1.06) rotate(2deg); }
+        }
+
+        /* Волшебная книга */
+        .magic-book-cover {
+            background: linear-gradient(145deg, #7F1D1D 0%, #991B1B 50%, #581111 100%);
+            border: 4px solid #FBBF24;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(251, 191, 36, 0.25);
+        }
+
+        /* Кнопки */
+        .btn-gold {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 55%, #B45309 100%);
+            color: #FFFBEB;
+            border: 2px solid #FDE68A;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.4);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 28px rgba(251, 191, 36, 0.65);
+        }
+
+        .btn-gold:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Интерактивный снежный шар */
+        .snow-globe-big {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45), rgba(147, 197, 253, 0.14) 62%, rgba(15, 23, 42, 0.65) 100%);
+            border: 5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: inset -12px -12px 28px rgba(15, 23, 42, 0.65),
+                        inset 10px 10px 24px rgba(255, 255, 255, 0.55),
+                        0 16px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .snow-globe-big {
+                width: 270px;
+                height: 270px;
+            }
+        }
+
+        .snow-globe-big:hover {
+            transform: scale(1.03);
+        }
+
+        .globe-shaking {
+            animation: shakeGlobe 0.7s ease-in-out;
+        }
+
+        @keyframes shakeGlobe {
+            0%, 100% { transform: rotate(0deg) scale(1.04); }
+            20% { transform: rotate(-10deg) scale(1.07); }
+            40% { transform: rotate(10deg) scale(1.07); }
+            60% { transform: rotate(-6deg) scale(1.05); }
+            80% { transform: rotate(6deg) scale(1.05); }
+        }
+
+        .globe-snow-layer {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, #fff 2px, transparent 2.5px),
+                              radial-gradient(circle, #fff 1.5px, transparent 2px);
+            background-size: 32px 32px, 21px 21px;
+            background-position: 0 0, 12px 14px;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .globe-shaking .globe-snow-layer {
+            opacity: 0.95;
+            animation: swirlFlakes 1.2s linear;
+        }
+
+        @keyframes swirlFlakes {
+            0% { background-position: 0 0, 12px 14px; }
+            100% { background-position: 45px 110px, -35px 90px; }
+        }
+
+        /* Плавное появление сцен */
+        .scene-enter {
+            animation: sceneFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes sceneFadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .float-gentle {
+            animation: floatGentle 3.4s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .pop-in {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .star-glow {
+            filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85));
+        }
+    </style>
 </head>
-<body>
-<main id="game">
- <div class="top"><div class="logo">НОВОГОДНЕЕ ЧУДО · ЛИЧНАЯ СКАЗКА</div><div class="stars">⭐ <span id="score">0</span> / 5</div></div>
- <div class="world" id="world"><div class="moon"></div><div class="lightstring"></div><div class="tower t1"></div><div class="tower t2"></div><div class="tower t3"></div><div class="tower t4"></div><div class="castle"><div class="hall"></div><div class="roof"></div><div class="spire s1"></div><div class="spire s2"></div><div class="door"></div><div class="win w1"></div><div class="win w2"></div></div><div class="snowbank"></div></div>
- <div class="scene" id="intro">
-  <div class="characters">
-   <div class="char santa"><div class="face"><div class="hair"></div><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div><div class="scarf"></div><div class="body"></div></div>
-   <div class="char"><div class="face"><div class="hair"></div><i class="eye l"></i><i class="eye r"></i><i class="smile"></i></div><div class="scarf"></div><div class="body"></div></div>
-   <div class="char"><div class="robot"><i></i></div></div><div class="char"><div class="dino"><div class="tail"></div><div class="rump"></div><div class="head"></div></div></div>
-  </div>
-  <div class="panel">
-   <div class="speaker">Дед Мороз · секретное послание</div>
-   <h1>Артём, нам нужна твоя помощь!</h1>
-   <p>Здравствуй, Артём! Я знаю, что тебе 7 лет, ты уже первоклассник, отлично считаешь и обожаешь роботов и динозавров. Сегодня в моей мастерской случилась беда: остановились волшебные часы. Без них подарки не найдут дорогу к детям!</p>
-   <p><b>Бип:</b> «Я нашёл детали, но один без тебя не справлюсь!»</p>
-   <div class="actions"><button class="btn" id="start">Вперёд, в мастерскую! ✨</button></div>
-  </div>
- </div>
- <section class="stage hidden" id="chapter">
-  <div class="panel">
-   <div class="scene-title" id="chapterTag">ГЛАВА 1 · МАСТЕРСКАЯ</div>
-   <div class="speaker" id="speaker">Робот Бип</div><h2 id="title"></h2><p id="storyText"></p>
-   <div id="activity"></div><p class="note" id="hint"></p>
-   <div class="actions"><button class="btn hidden" id="next">Продолжить приключение →</button></div>
-  </div>
- </section>
- <section class="stage hidden" id="ending">
-  <div class="panel">
-   <div class="speaker">Дед Мороз · особое письмо</div><h1>Ты спас Новый год, Артём!</h1>
-   <p>Часы снова идут, огни зажглись, а подарки уже летят к детям. Ты помог Бипу, подружился с Рокки и показал, как здорово умеешь считать и находить решения.</p>
-   <p>Я желаю тебе удивительных открытий, верных друзей, новых динозавров и роботов — и чтобы даже трудные буквы однажды стали твоими друзьями. Не обязательно всё уметь сразу. Главное — не бояться пробовать.</p>
-   <p><b>С Новым годом, Артём!</b> Я тобой горжусь.</p><p style="font-family:'Playfair Display',serif;font-size:24px;color:#a33e50">Твой Дедушка Мороз 🎅</p>
-   <div class="actions"><button class="btn" id="replay">Прожить сказку ещё раз ↻</button></div>
-  </div>
- </section>
-</main>
-<script>
-const $=id=>document.getElementById(id);let chapter=0,score=0,word=[],placed=[];
-function addStar(){score=Math.min(5,score+1);$('score').textContent=score}
-function start(){chapter=0;score=0;$('score').textContent='0';$('intro').classList.add('hidden');$('ending').classList.add('hidden');$('chapter').classList.remove('hidden');render()}
-function render(){
- $('next').classList.add('hidden');$('hint').textContent='';const a=$('activity');a.innerHTML='';
- const data=[
-  {tag:'ГЛАВА 1 · МАСТЕРСКАЯ',speaker:'Бип',title:'Сколько шестерёнок?',text:'«Артём, смотри! Четыре шестерёнки рассыпались по полу. Помоги мне собрать все детали — ты ведь отлично считаешь!»',hint:'Нажимай на найденные шестерёнки, пока не соберёшь все четыре.'},
-  {tag:'ГЛАВА 2 · ЛЕДЯНАЯ ПЕЩЕРА',speaker:'Рокки',title:'Секретное слово',text:'«Р-р-р! Я не злой, просто охраняю волшебный ключ. Собери слово СНЕГ — и я пойму, что ты друг!»',hint:'Нажимай на буквы в правильном порядке.'},
-  {tag:'ГЛАВА 3 · ЧАСОВАЯ БАШНЯ',speaker:'Дед Мороз',title:'Запусти новогодние часы',text:'«Последнее дело, Артём! Расставь шестерёнки по порядку, и часы снова пойдут!»',hint:'Выбери деталь, а затем нажми на место с таким же номером.'}
- ];const d=data[chapter];$('chapterTag').textContent=d.tag;$('speaker').textContent=d.speaker;$('title').textContent=d.title;$('storyText').textContent=d.text;$('hint').textContent=d.hint;
- if(chapter===0){
-  let count=0;a.innerHTML='<div class="play-area" id="gears"></div><div class="note">Собрано: <b id="gearCount">0</b> / 4</div>';
-  const g=$('gears');for(let i=0;i<4;i++){let b=document.createElement('button');b.className='token';b.textContent='⚙️';b.setAttribute('aria-label','Шестерёнка');b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.opacity='.25';count++;$('gearCount').textContent=count;if(count===4){addStar();$('hint').textContent='Бип: «Ура! Все четыре детали у нас. Ты настоящий мастер!»';$('next').classList.remove('hidden')}};g.appendChild(b)}
- }else if(chapter===1){
-  word=[];const letters=['Г','С','Е','Н'];a.innerHTML='<div class="slots" id="wordSlots"></div><div class="play-area" id="letters"></div>';
-  for(let i=0;i<4;i++){let s=document.createElement('div');s.className='slot';s.textContent='·';$('wordSlots').appendChild(s)}
-  letters.forEach((l)=>{let b=document.createElement('button');b.className='token';b.textContent=l;b.onclick=()=>{if(b.disabled)return;word.push(l);b.disabled=true;b.style.opacity='.25';[...$('wordSlots').children].forEach((s,i)=>s.textContent=word[i]||'·');if(word.length===4){if(word.join('')==='СНЕГ'){addStar();$('hint').textContent='Рокки довольно фыркает: «Ты настоящий друг! Забирай ключ!»';$('next').classList.remove('hidden')}else{$('hint').textContent='Буквы перемешались! Нажми «Сбросить» и попробуй снова.';$('next').classList.add('hidden')}}};$('letters').appendChild(b)});
-  let reset=document.createElement('button');reset.className='btn secondary';reset.textContent='Сбросить буквы';reset.onclick=()=>{word=[];[...$('letters').children].forEach(b=>{b.disabled=false;b.style.opacity='1'});[...$('wordSlots').children].forEach(s=>s.textContent='·');$('hint').textContent='Попробуй ещё раз — ты справишься!'};a.appendChild(reset);
- }else{
-  placed=[];let selected=null;a.innerHTML='<div class="slots" id="gearSlots"></div><div class="play-area" id="gearChoices"></div>';
-  [1,2,3].forEach(n=>{let s=document.createElement('button');s.className='slot';s.textContent=n;s.dataset.slot=n;s.onclick=()=>{if(!selected||s.dataset.done)return;if(selected===n){s.textContent='⚙️';s.dataset.done='1';placed.push(n);let choice=$('gearChoices').querySelector('[data-n="'+n+'"]');choice.disabled=true;choice.style.opacity='.25';selected=null;if(placed.length===3){addStar();$('hint').textContent='Часы зазвенели! Вся мастерская засияла. Новый год спасён!';$('next').textContent='Получить письмо от Деда Мороза →';$('next').classList.remove('hidden')}else $('hint').textContent='Отлично! Ещё одна деталь на месте.'}else $('hint').textContent='Эта шестерёнка не подходит. Сравни номера.'};$('gearSlots').appendChild(s)});
-  [3,1,2].forEach(n=>{let b=document.createElement('button');b.className='token';b.textContent='⚙️ '+n;b.dataset.n=n;b.onclick=()=>{selected=n;$('hint').textContent='Выбрана деталь '+n+'. Теперь найди место с таким же номером.'};$('gearChoices').appendChild(b)});
- }
-}
-$('start').onclick=start;$('next').onclick=()=>{chapter++;if(chapter<3)render();else{$('chapter').classList.add('hidden');$('ending').classList.remove('hidden')}};$('replay').onclick=()=>{$('ending').classList.add('hidden');$('intro').classList.remove('hidden')};
-</script>
-</body></html>
+<body class="relative flex flex-col justify-between">
+
+    <!-- Атмосферный фон и падающий снег -->
+    <div class="aurora-glow"></div>
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Верхняя панель прогресса -->
+    <header class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 bg-slate-900/70 border border-amber-300/30 rounded-full px-4 py-1.5 backdrop-blur-md shadow">
+            <span class="text-xl">🦖</span>
+            <div>
+                <div class="text-[11px] uppercase tracking-wider text-amber-300/90 font-extrabold">Сказка для первоклассника</div>
+                <div class="text-sm sm:text-base font-black text-white leading-tight">Артём, 7 лет</div>
+            </div>
+        </div>
+
+        <!-- Прогресс 5 золотых звёзд -->
+        <div class="flex items-center gap-2 bg-slate-900/80 border border-amber-400/40 rounded-full px-4 py-1.5 shadow-lg">
+            <span class="text-xs sm:text-sm font-bold text-amber-200 hidden sm:inline">Звёзды:</span>
+            <div id="hudStars" class="flex items-center gap-1 text-lg sm:text-xl">
+                <span class="opacity-25">⭐</span>
+                <span class="opacity-25">⭐</span>
+                <span class="opacity-25">⭐</span>
+                <span class="opacity-25">⭐</span>
+                <span class="opacity-25">⭐</span>
+            </div>
+            <span id="hudStarText" class="text-xs sm:text-sm font-black text-amber-300 ml-1">0/5</span>
+        </div>
+
+        <!-- Кнопка звука -->
+        <button id="soundBtn" onclick="toggleSound()" title="Включить или выключить волшебные звуки"
+            class="w-11 h-11 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-amber-300/35 flex items-center justify-center text-xl shadow cursor-pointer transition">
+            <span id="soundIcon">🔊</span>
+        </button>
+    </header>
+
+    <!-- Главный экран сцен -->
+    <main id="stageContainer" class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-4 sm:py-6 flex flex-col items-center justify-center">
+        <!-- Сцены рендерятся сюда -->
+    </main>
+
+    <!-- Подпись внизу -->
+    <footer class="relative z-10 text-center text-xs text-slate-400/80 py-3 px-4">
+        Новогоднее чудо: Личное письмо от Деда Мороза для Артёма ✨
+    </footer>
+
+    <!-- Мягкое всплывающее сообщение (вместо alert) -->
+    <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-slate-900/95 border-2 border-amber-400 text-amber-100 px-5 py-3 rounded-2xl shadow-2xl font-bold text-sm sm:text-base flex items-center gap-2.5">
+            <span id="toastEmoji">✨</span>
+            <span id="toastLabel">Волшебство!</span>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. СОСТОЯНИЕ ИСТОРИИ ПРО АРТЁМА (7 ЛЕТ, 1 КЛАСС)
+           ========================================================================= */
+        const state = {
+            scene: 1, // 1: Конверт, 2: Волшебная книга, 3: 5 испытаний, 4: Снежный шар, 5: Желания, 6: Открытка
+            stars: [false, false, false, false, false],
+            gameStep: 0,
+            soundOn: true,
+
+            // Игра 1: 3 звёздочки на поляне
+            forestStars: [false, false, false],
+
+            // Игра 2: Математика (7 + 5 = 12)
+            mathSolved: false,
+            mathWrongChoice: null,
+
+            // Игра 3: Слово ДИНОЗАВР
+            dinoWordTarget: ['Д', 'И', 'Н', 'О', 'З', 'А', 'В', 'Р'],
+            dinoLettersPool: [
+                { id: 0, char: 'О', used: false },
+                { id: 1, char: 'Д', used: false },
+                { id: 2, char: 'Р', used: false },
+                { id: 3, char: 'И', used: false },
+                { id: 4, char: 'З', used: false },
+                { id: 5, char: 'Н', used: false },
+                { id: 6, char: 'В', used: false },
+                { id: 7, char: 'А', used: false }
+            ],
+            dinoCollected: [],
+
+            // Игра 4: Украшаем ёлку (выбрать 3 игрушки)
+            treeOrnaments: [
+                { id: 'dino', icon: '🦖', name: 'Динозаврик', placed: false },
+                { id: 'star', icon: '🌟', name: 'Звезда', placed: false },
+                { id: 'mandarin', icon: '🍊', name: 'Мандаринка', placed: false },
+                { id: 'rocket', icon: '🚀', name: 'Ракета', placed: false },
+                { id: 'ball', icon: '🔮', name: 'Шар', placed: false }
+            ],
+
+            // Игра 5: Ключ от сундука (правильный — золотой ключ с звездой, индекс 1)
+            chestOpened: false,
+            wrongKeys: [false, false, false],
+
+            // Сцена 4: Снежный шар (3 воспоминания года)
+            globeIndex: 0,
+
+            // Сцена 5: Выбранные желания Артёма
+            selectedWishes: ['Настоящую экспедицию за костями динозавров']
+        };
+
+        const MEMORY_SLIDES = [
+            {
+                id: 'school',
+                badge: 'Воспоминание 1 из 3 • Осень',
+                title: '1 сентября — первый раз в первый класс!',
+                text: 'Новый рюкзак, первый звонок и целая большая школа впереди. Ты шагнул в новый мир смело и по-взрослому!'
+            },
+            {
+                id: 'math',
+                badge: 'Воспоминание 2 из 3 • Суперсила',
+                title: 'Король математики в 1 классе!',
+                text: 'Как легко и быстро ты щёлкаешь задачки и примеры! Даже мои снеговики-счетоводы в Великом Устюге тебе по-доброму завидуют.'
+            },
+            {
+                id: 'dinos',
+                badge: 'Воспоминание 3 из 3 • Любимый мир',
+                title: 'Настоящий знаток динозавров!',
+                text: 'Твои рисунки, фигурки и знания о том, чем тираннозавр отличается от трицератопса. Настоящий юный палеонтолог!'
+            }
+        ];
+
+        const WISH_OPTIONS = [
+            { icon: '🦴', text: 'Настоящую экспедицию за костями динозавров' },
+            { icon: '🤖', text: 'Крутой конструктор или робота' },
+            { icon: '🚀', text: 'Научиться чему-то новому и удивить всех' },
+            { icon: '🎄', text: 'Весёлых приключений с друзьями и семьёй' }
+        ];
+
+        /* =========================================================================
+           2. ВОЛШЕБНЫЙ ЗВУК НА WEB AUDIO API (КОЛОКОЛЬЧИКИ, АККОРДЫ, МЕЛОДИЯ)
+           ========================================================================= */
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(mode = 'bell') {
+            if (!state.soundOn) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                let freqs = [880, 1174.66]; // лёгкий перезвон колокольчика
+                let step = 0.07;
+
+                if (mode === 'star') {
+                    // Волшебный аккорд при получении звезды
+                    freqs = [523.25, 659.25, 783.99, 1046.50];
+                    step = 0.08;
+                } else if (mode === 'finale') {
+                    // Новогодняя мелодия («В лесу родилась ёлочка» / праздничный перезвон)
+                    freqs = [523.25, 659.25, 659.25, 587.33, 659.25, 523.25, 783.99, 1046.50];
+                    step = 0.16;
+                } else if (mode === 'soft') {
+                    freqs = [440, 392];
+                    step = 0.09;
+                }
+
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + idx * step);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * step);
+                    gain.gain.exponentialRampToValueAtTime(0.13, now + idx * step + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * step + 0.55);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * step);
+                    osc.stop(now + idx * step + 0.6);
+                });
+            } catch (e) {
+                // Игнорируем до первого жеста пользователя
+            }
+        }
+
+        function toggleSound() {
+            state.soundOn = !state.soundOn;
+            document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+            if (state.soundOn) playSound('bell');
+        }
+
+        function showToast(text, emoji = '✨') {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastLabel').textContent = text;
+            document.getElementById('toastEmoji').textContent = emoji;
+            banner.classList.remove('opacity-0', 'translate-y-4');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('opacity-0', 'translate-y-4');
+                banner.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function updateTopStars() {
+            const count = state.stars.filter(Boolean).length;
+            const box = document.getElementById('hudStars');
+            box.innerHTML = state.stars.map(earned =>
+                `<span class="${earned ? 'opacity-100 scale-110 star-glow' : 'opacity-25'} transition-all duration-300">⭐</span>`
+            ).join('');
+            document.getElementById('hudStarText').textContent = `${count}/5`;
+        }
+
+        function awardStar(index, message) {
+            if (!state.stars[index]) {
+                state.stars[index] = true;
+                updateTopStars();
+                playSound('star');
+                showToast(message, '⭐');
+            }
+        }
+
+        /* =========================================================================
+           3. КАСТОМНЫЕ SVG-ИЛЛЮСТРАЦИИ (ДЕД МОРОЗ, ДИНОЗАВРИК, СНЕЖНЫЙ ШАР, СУНДУК)
+           ========================================================================= */
+        function svgDedMoroz(sizeClass = "w-28 h-28 sm:w-36 sm:h-36") {
+            return `
+            <svg viewBox="0 0 180 180" class="${sizeClass} mx-auto drop-shadow-xl float-gentle">
+                <circle cx="90" cy="90" r="84" fill="#1E3A8A" stroke="#FBBF24" stroke-width="4"/>
+                <!-- Шапка Деда Мороза -->
+                <path d="M40 76 Q90 12 140 76 Z" fill="#DC2626"/>
+                <circle cx="138" cy="43" r="12" fill="#FFFFFF"/>
+                <!-- Лицо -->
+                <circle cx="90" cy="88" r="34" fill="#FDE6D8"/>
+                <!-- Добрые глаза -->
+                <circle cx="78" cy="81" r="4.2" fill="#1E293B"/>
+                <circle cx="102" cy="81" r="4.2" fill="#1E293B"/>
+                <circle cx="79.5" cy="79.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="103.5" cy="79.5" r="1.5" fill="#FFFFFF"/>
+                <!-- Румянец -->
+                <circle cx="68" cy="92" r="6" fill="#FCA5A5" opacity="0.75"/>
+                <circle cx="112" cy="92" r="6" fill="#FCA5A5" opacity="0.75"/>
+                <circle cx="90" cy="91" r="5" fill="#F87171"/>
+                <!-- Меховая опушка -->
+                <rect x="38" y="61" width="104" height="19" rx="9.5" fill="#FFFFFF"/>
+                <!-- Борода -->
+                <path d="M50 94 Q44 150 90 160 Q136 150 130 94 Q108 107 90 102 Q72 107 50 94 Z" fill="#FFFFFF"/>
+                <!-- Усы и тёплая улыбка -->
+                <path d="M67 99 Q80 92 90 99 Q100 92 113 99" fill="none" stroke="#E2E8F0" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M81 108 Q90 116 99 108" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        function svgFestiveDino(sizeClass = "w-28 h-28 sm:w-32 sm:h-32") {
+            return `
+            <svg viewBox="0 0 180 180" class="${sizeClass} mx-auto drop-shadow-xl">
+                <!-- Хвост и тело тираннозаврика -->
+                <path d="M32 132 Q18 118 26 105 Q38 116 55 118 Z" fill="#10B981"/>
+                <ellipse cx="86" cy="118" rx="36" ry="34" fill="#10B981"/>
+                <ellipse cx="94" cy="122" rx="22" ry="24" fill="#A7F3D0"/>
+                <!-- Спинные шипы -->
+                <polygon points="52,96 44,86 58,86" fill="#F59E0B"/>
+                <polygon points="50,112 40,104 54,102" fill="#F59E0B"/>
+                <!-- Лапки -->
+                <path d="M112 108 Q128 106 130 114" stroke="#059669" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <rect x="68" y="144" width="14" height="18" rx="6" fill="#059669"/>
+                <rect x="94" y="144" width="14" height="18" rx="6" fill="#059669"/>
+                <!-- Голова динозавра -->
+                <rect x="68" y="54" width="58" height="44" rx="20" fill="#10B981"/>
+                <!-- Новогодний колпак Санты -->
+                <path d="M72 56 Q92 18 122 46 Z" fill="#DC2626"/>
+                <rect x="68" y="50" width="48" height="11" rx="5.5" fill="#FFFFFF"/>
+                <circle cx="124" cy="46" r="7" fill="#FFFFFF"/>
+                <!-- Глаз и улыбка -->
+                <circle cx="106" cy="70" r="5" fill="#0F172A"/>
+                <circle cx="107.5" cy="68.5" r="1.8" fill="#FFFFFF"/>
+                <path d="M96 84 Q112 91 124 82" stroke="#064E3B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Шарфик -->
+                <rect x="68" y="93" width="46" height="10" rx="5" fill="#EF4444"/>
+                <path d="M76 102 L70 122 L82 122 Z" fill="#DC2626"/>
+            </svg>`;
+        }
+
+        function svgMemoryArt(slideId) {
+            if (slideId === 'school') {
+                return `
+                <svg viewBox="0 0 240 240" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="skySch" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1E3A8A"/>
+                            <stop offset="100%" stop-color="#38BDF8"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="240" height="240" fill="url(#skySch)"/>
+                    <circle cx="185" cy="48" r="18" fill="#FEF08A"/>
+                    <path d="M0 175 Q120 158 240 175 L240 240 L0 240 Z" fill="#F1F5F9"/>
+                    <!-- Здание школы -->
+                    <rect x="48" y="88" width="144" height="92" rx="8" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+                    <polygon points="40,90 120,46 200,90" fill="#DC2626"/>
+                    <circle cx="120" cy="72" r="11" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+                    <rect x="104" y="135" width="32" height="45" rx="4" fill="#92400E"/>
+                    <rect x="64" y="106" width="24" height="22" rx="3" fill="#E0F2FE"/>
+                    <rect x="152" y="106" width="24" height="22" rx="3" fill="#E0F2FE"/>
+                    <text x="103" y="38" font-size="22">🔔</text>
+                    <text x="26" y="165" font-size="26">🎒</text>
+                </svg>`;
+            }
+            if (slideId === 'math') {
+                return `
+                <svg viewBox="0 0 240 240" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="skyMath" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#312E81"/>
+                            <stop offset="100%" stop-color="#1E1B4B"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="240" height="240" fill="url(#skyMath)"/>
+                    <!-- Школьная доска с цифрами -->
+                    <rect x="34" y="54" width="172" height="114" rx="12" fill="#065F46" stroke="#F59E0B" stroke-width="5"/>
+                    <text x="52" y="96" fill="#FEF08A" font-size="24" font-weight="bold" font-family="Nunito">7 + 5 = 12 ⭐</text>
+                    <text x="56" y="134" fill="#A7F3D0" font-size="20" font-weight="bold" font-family="Nunito">10 + 10 = 20!</text>
+                    <text x="165" y="152" font-size="26">🏆</text>
+                    <text x="35" y="205" font-size="24">✨</text>
+                    <text x="180" y="205" font-size="24">⛄</text>
+                </svg>`;
+            }
+            return `
+            <svg viewBox="0 0 240 240" class="w-full h-full">
+                <defs>
+                    <linearGradient id="skyDino" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0F172A"/>
+                        <stop offset="100%" stop-color="#064E3B"/>
+                    </linearGradient>
+                </defs>
+                <rect width="240" height="240" fill="url(#skyDino)"/>
+                <circle cx="55" cy="52" r="14" fill="#FDE68A"/>
+                <path d="M0 175 Q120 155 240 175 L240 240 L0 240 Z" fill="#ECFDF5"/>
+                <g transform="translate(32, 32) scale(0.95)">
+                    ${svgFestiveDino("w-40 h-40")}
+                </g>
+                <text x="172" y="75" font-size="24">🌋</text>
+                <text x="168" y="162" font-size="24">🦴</text>
+            </svg>`;
+        }
+
+        /* =========================================================================
+           4. ПЕРЕКЛЮЧЕНИЕ И РЕНДЕР ВСЕХ 6 СЦЕН СКАЗКИ
+           ========================================================================= */
+        function goScene(num) {
+            state.scene = num;
+            playSound('bell');
+            renderScene();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderScene() {
+            const root = document.getElementById('stageContainer');
+            updateTopStars();
+
+            switch (state.scene) {
+                case 1: renderScene1Envelope(root); break;
+                case 2: renderScene2MagicBook(root); break;
+                case 3: renderScene3FiveTrials(root); break;
+                case 4: renderScene4SnowGlobe(root); break;
+                case 5: renderScene5Wishes(root); break;
+                case 6: renderScene6Postcard(root); break;
+            }
+        }
+
+        /* --- СЦЕНА 1: Конверт с сургучной печатью --- */
+        function renderScene1Envelope(root) {
+            root.innerHTML = `
+                <div class="w-full max-w-xl scene-enter">
+                    <div class="envelope-paper rounded-3xl p-6 sm:p-10 text-center">
+                        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-amber-800/80 border-b border-amber-700/20 pb-3 mb-6">
+                            <span>❄️ Почта Великого Устюга</span>
+                            <span>Срочно • Зимняя сказка</span>
+                        </div>
+
+                        <div class="text-sm sm:text-base font-bold text-amber-900/80 uppercase tracking-widest mb-1">
+                            Волшебное письмо
+                        </div>
+                        <h1 class="font-hand text-4xl sm:text-5xl text-red-700 font-bold leading-snug mb-3">
+                            Лично в руки Артёму (7 лет)
+                        </h1>
+                        <p class="text-base sm:text-lg font-extrabold text-slate-800 mb-6">
+                            От Дедушки Мороза 🎅✨
+                        </p>
+
+                        <!-- Сургучная печать -->
+                        <div class="my-5 flex justify-center">
+                            <button onclick="goScene(2)" aria-label="Открыть письмо"
+                                class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-amber-100 cursor-pointer">
+                                <span class="text-3xl sm:text-4xl">❄️</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider mt-0.5">Д. Мороз</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-amber-900/80 font-semibold mb-6">
+                            Нажми на красную сургучную печать или кнопку ниже, чтобы распечатать конверт
+                        </p>
+
+                        <button onclick="goScene(2)" class="btn-gold px-8 py-4 rounded-2xl text-lg sm:text-xl font-black inline-flex items-center gap-2.5">
+                            <span>✉️</span>
+                            <span>Открыть письмо</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* --- СЦЕНА 2: Встреча с Дедом Морозом и Волшебная книга --- */
+        function renderScene2MagicBook(root) {
+            root.innerHTML = `
+                <div class="w-full max-w-2xl scene-enter">
+                    <div class="magic-book-cover rounded-3xl p-6 sm:p-10 text-center relative">
+                        <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-4">
+                            Большая Волшебная Книга
+                        </div>
+
+                        ${svgDedMoroz()}
+
+                        <h2 class="font-hand text-4xl sm:text-5xl text-amber-300 mt-3 mb-4">
+                            Здравствуй, Артём!
+                        </h2>
+
+                        <div class="bg-slate-950/60 border border-amber-300/25 rounded-2xl p-5 sm:p-6 text-base sm:text-lg leading-relaxed text-amber-50 text-left sm:text-center shadow-inner">
+                            <p class="mb-3">
+                                «Это я — <span class="text-amber-300 font-extrabold">Дедушка Мороз</span>. Наконец-то мы встретились!
+                                Я открыл свою Большую Волшебную Книгу и сразу нашёл страницу про тебя.»
+                            </p>
+                            <p class="text-amber-200/95">
+                                «Ого, сколько всего интересного ты успел за этот год — даже в <span class="text-amber-300 font-extrabold">первый класс</span> пошёл!
+                                Давай вместе проверим твою смекалку в пяти сказочных испытаниях!»
+                            </p>
+                        </div>
+
+                        <div class="mt-7">
+                            <button onclick="goScene(3)" class="btn-gold px-8 py-4 rounded-2xl text-lg sm:text-xl font-black inline-flex items-center gap-2.5">
+                                <span>📖</span>
+                                <span>Заглянуть в книгу</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* --- СЦЕНА 3: Пять волшебных испытаний --- */
+        function renderScene3FiveTrials(root) {
+            const step = state.gameStep;
+
+            // Вкладки 5 испытаний
+            const tabs = [0, 1, 2, 3, 4].map(i => {
+                const done = state.stars[i];
+                const active = step === i;
+                return `
+                    <button onclick="switchGame(${i})"
+                        class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5
+                        ${active ? 'bg-amber-400 text-slate-950 scale-105 shadow-lg' : done ? 'bg-emerald-600/85 text-white' : 'bg-slate-800/85 text-slate-300 border border-white/15'}">
+                        <span>${done ? '⭐' : (i + 1)}</span>
+                        <span class="hidden sm:inline">Задание ${i + 1}</span>
+                    </button>
+                `;
+            }).join('');
+
+            let innerGame = '';
+
+            if (step === 0) {
+                // ИСПЫТАНИЕ 1: Спрятанные звёздочки
+                const foundCount = state.forestStars.filter(Boolean).length;
+                innerGame = `
+                    <div class="text-center mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black text-amber-300">1. Спрятанные звёздочки</h3>
+                        <p class="text-sm sm:text-base text-slate-200 mt-1">
+                            На ночной поляне среди ёлок и сугробов спрятались 3 звёздочки. Нажимай на них! Найдено: <b class="text-amber-300">${foundCount} из 3</b>
+                        </p>
+                    </div>
+                    <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-sky-300/35 bg-gradient-to-b from-indigo-950 via-slate-900 to-sky-950">
+                        <div class="absolute top-5 right-8 w-14 h-14 rounded-full bg-amber-100 shadow-[0_0_30px_#fef08a]"></div>
+                        <div class="absolute bottom-0 inset-x-0 h-24 bg-sky-100 rounded-t-[50%]"></div>
+                        <div class="absolute bottom-0 -left-8 w-2/3 h-28 bg-white rounded-t-[60%]"></div>
+
+                        <div class="absolute bottom-14 left-6 text-6xl sm:text-7xl pointer-events-none">🌲</div>
+                        <div class="absolute bottom-16 left-24 text-5xl pointer-events-none">🎄</div>
+                        <div class="absolute bottom-14 right-8 text-6xl sm:text-7xl pointer-events-none">🏠</div>
+                        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-5xl pointer-events-none">⛄</div>
+
+                        <!-- Звезда 1 -->
+                        <button onclick="clickForestStar(0)" aria-label="Звёздочка на ёлке"
+                            class="absolute bottom-28 left-10 text-3xl sm:text-4xl transition-all duration-300 cursor-pointer ${state.forestStars[0] ? 'scale-150 opacity-100 star-glow' : 'opacity-60 hover:opacity-100 hover:scale-125'}">
+                            ${state.forestStars[0] ? '🌟' : '⭐'}
+                        </button>
+                        <!-- Звезда 2 -->
+                        <button onclick="clickForestStar(1)" aria-label="Звёздочка в сугробе"
+                            class="absolute bottom-8 left-[44%] text-3xl sm:text-4xl transition-all duration-300 cursor-pointer ${state.forestStars[1] ? 'scale-150 opacity-100 star-glow' : 'opacity-55 hover:opacity-100 hover:scale-125'}">
+                            ${state.forestStars[1] ? '🌟' : '⭐'}
+                        </button>
+                        <!-- Звезда 3 -->
+                        <button onclick="clickForestStar(2)" aria-label="Звёздочка у домика"
+                            class="absolute bottom-28 right-12 text-3xl sm:text-4xl transition-all duration-300 cursor-pointer ${state.forestStars[2] ? 'scale-150 opacity-100 star-glow' : 'opacity-60 hover:opacity-100 hover:scale-125'}">
+                            ${state.forestStars[2] ? '🌟' : '⭐'}
+                        </button>
+                    </div>
+                `;
+            } else if (step === 1) {
+                // ИСПЫТАНИЕ 2: Математика для Деда Мороза
+                innerGame = `
+                    <div class="text-center mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black text-amber-300">2. Математика для Деда Мороза</h3>
+                        <div class="mt-3 bg-slate-900/80 border border-amber-300/30 rounded-2xl p-4 sm:p-5 text-base sm:text-lg text-amber-50 leading-relaxed">
+                            «Мне сороки нашептали, что с цифрами ты на «ты» и считаешь быстрее всех в классе!
+                            Помоги пересчитать гостинцы для зверят: <span class="text-amber-300 font-black">в мешке было 7 шишек, а белочка принесла ещё 5</span>. Сколько стало?»
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 my-6">
+                        ${[11, 12, 13].map(ans => {
+                            const isCorrect = ans === 12;
+                            const isPickedCorrect = state.mathSolved && isCorrect;
+                            const isPickedWrong = state.mathWrongChoice === ans;
+                            return `
+                                <button onclick="checkMath(${ans})"
+                                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl text-3xl sm:text-4xl font-black border-3 transition cursor-pointer flex items-center justify-center shadow-xl
+                                    ${isPickedCorrect
+                                        ? 'bg-emerald-600 border-emerald-300 text-white scale-110'
+                                        : isPickedWrong
+                                        ? 'bg-rose-900/70 border-rose-400 text-rose-200'
+                                        : 'bg-indigo-950/90 hover:bg-indigo-900 border-amber-300/50 text-amber-300 hover:scale-105'}">
+                                    ${ans}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${state.mathSolved ? `
+                        <div class="pop-in bg-emerald-900/50 border border-emerald-400/50 rounded-2xl p-4 text-center text-emerald-100 font-bold text-base sm:text-lg">
+                            🎉 Точно, 12 шишек! Вот это скорость настоящего математика!
+                        </div>
+                    ` : ''}
+                `;
+            } else if (step === 2) {
+                // ИСПЫТАНИЕ 3: Секрет про буквы (собираем слово ДИНОЗАВР)
+                const isWordComplete = state.dinoCollected.length === state.dinoWordTarget.length;
+
+                innerGame = `
+                    <div class="text-center mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black text-amber-300">3. Секрет про буквы</h3>
+                        <p class="mt-2 bg-slate-900/75 border border-sky-300/25 rounded-2xl p-3.5 sm:p-4 text-sm sm:text-base text-sky-100 leading-relaxed">
+                            «Я знаю, что длинные книжки читать бывает скучновато, а с русским иногда приходится повозиться.
+                            Давай соберём всего одно, но самое крутое слово! Нажимай на ледяные кубики по порядку: <b class="text-amber-300">Д-И-Н-О-З-А-В-Р</b>»
+                        </p>
+                    </div>
+
+                    <!-- Слоты для слова ДИНОЗАВР -->
+                    <div class="flex flex-wrap justify-center gap-1.5 sm:gap-2.5 my-5">
+                        ${state.dinoWordTarget.map((targetChar, slotIdx) => {
+                            const filled = state.dinoCollected[slotIdx];
+                            return `
+                                <div class="w-10 h-12 sm:w-12 sm:h-14 rounded-xl border-2 flex items-center justify-center text-xl sm:text-2xl font-black transition-all
+                                    ${filled
+                                        ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-md scale-105'
+                                        : 'bg-slate-950/70 text-slate-500 border-dashed border-sky-300/40'}">
+                                    ${filled || targetChar}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${isWordComplete ? `
+                        <div class="pop-in bg-emerald-900/45 border-2 border-emerald-400/60 rounded-3xl p-5 text-center my-3">
+                            ${svgFestiveDino("w-28 h-28 sm:w-32 sm:h-32")}
+                            <div class="text-lg sm:text-xl font-black text-amber-300 mt-2">
+                                Р-Р-Р-Р! Привет, Артём! 🦖🎄
+                            </div>
+                            <p class="text-sm sm:text-base text-emerald-100 mt-1">
+                                Даже тираннозавр надел новогоднюю шапку, чтобы тебя поздравить!
+                            </p>
+                        </div>
+                    ` : `
+                        <!-- Перемешанные ледяные кубики -->
+                        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 my-4">
+                            ${state.dinoLettersPool.map(item => `
+                                <button onclick="pickDinoLetter(${item.id})" ${item.used ? 'disabled' : ''}
+                                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl text-xl sm:text-2xl font-black border-2 transition cursor-pointer
+                                    ${item.used
+                                        ? 'opacity-20 bg-slate-800 border-slate-700 scale-90'
+                                        : 'bg-sky-900/80 hover:bg-sky-700 border-sky-300 text-white shadow-lg hover:scale-110'}">
+                                    ${item.char}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `}
+                `;
+            } else if (step === 3) {
+                // ИСПЫТАНИЕ 4: Украшаем ёлку (выбрать 3 игрушки)
+                const placedList = state.treeOrnaments.filter(o => o.placed);
+                innerGame = `
+                    <div class="text-center mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black text-amber-300">4. Украшаем новогоднюю ёлку</h3>
+                        <p class="text-sm sm:text-base text-slate-200 mt-1">
+                            Выбери любые <b class="text-amber-300">3 волшебные игрушки</b> и повесь их на ёлочку! Повешено: <b class="text-amber-300">${placedList.length} из 3</b>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center my-3">
+                        <!-- Пушистая ёлка с игрушками -->
+                        <div class="relative h-64 rounded-2xl bg-slate-950/70 border border-emerald-400/30 flex flex-col items-center justify-center overflow-hidden">
+                            <div class="text-[145px] leading-none select-none">🎄</div>
+                            <!-- Размещённые игрушки поверх ёлки -->
+                            ${placedList[0] ? `<div class="pop-in absolute top-14 left-1/2 -translate-x-1/2 text-4xl drop-shadow">${placedList[0].icon}</div>` : ''}
+                            ${placedList[1] ? `<div class="pop-in absolute top-28 left-[38%] text-4xl drop-shadow">${placedList[1].icon}</div>` : ''}
+                            ${placedList[2] ? `<div class="pop-in absolute top-28 right-[36%] text-4xl drop-shadow">${placedList[2].icon}</div>` : ''}
+                        </div>
+
+                        <!-- Коробка с игрушками -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            ${state.treeOrnaments.map(orn => `
+                                <button onclick="toggleOrnament('${orn.id}')"
+                                    class="p-3 rounded-2xl border-2 transition cursor-pointer flex items-center gap-2.5 text-left
+                                    ${orn.placed
+                                        ? 'bg-emerald-600/35 border-emerald-400 text-white'
+                                        : 'bg-slate-900/80 hover:bg-slate-800 border-white/15 text-slate-200'}">
+                                    <span class="text-3xl">${orn.icon}</span>
+                                    <span class="text-xs sm:text-sm font-extrabold">${orn.name}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (step === 4) {
+                // ИСПЫТАНИЕ 5: Ключ от сундука
+                const keys = [
+                    { id: 0, icon: '🗝️', color: 'Бронзовый ключ с круглой ручкой', shape: '⚪' },
+                    { id: 1, icon: '🔑', color: 'Золотой ключ со звёздочкой', shape: '⭐', correct: true },
+                    { id: 2, icon: '🗝️', color: 'Серебряный ключ с ромбиком', shape: '🔷' }
+                ];
+
+                innerGame = `
+                    <div class="text-center mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black text-amber-300">5. Ключ от волшебного сундука</h3>
+                        <p class="text-sm sm:text-base text-slate-200 mt-1">
+                            На замке сундука светится <b class="text-amber-300">золотая звёздочка ⭐</b>. Выбери подходящий ключ, чтобы открыть сундук!
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center my-4">
+                        <div class="w-40 h-32 rounded-3xl border-4 flex flex-col items-center justify-center mb-5 transition-all
+                            ${state.chestOpened
+                                ? 'bg-amber-500/25 border-amber-300 scale-105 shadow-[0_0_30px_rgba(251,191,36,0.4)]'
+                                : 'bg-amber-950/70 border-amber-500/60'}">
+                            <span class="text-6xl">${state.chestOpened ? '🎁' : '🧰'}</span>
+                            <span class="text-xs font-black text-amber-200 mt-1">
+                                ${state.chestOpened ? 'Сундук открыт!' : 'Замок со звездой ⭐'}
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+                            ${keys.map((k, kIdx) => `
+                                <button onclick="tryChestKey(${kIdx}, ${!!k.correct})"
+                                    class="p-4 rounded-2xl border-2 transition cursor-pointer flex flex-col items-center gap-1.5
+                                    ${state.chestOpened && k.correct
+                                        ? 'bg-emerald-600/40 border-emerald-400 scale-105'
+                                        : state.wrongKeys[kIdx]
+                                        ? 'bg-rose-950/50 border-rose-500/40 opacity-60'
+                                        : 'bg-slate-900/80 hover:bg-slate-800 border-amber-300/35 hover:border-amber-300'}">
+                                    <div class="text-3xl flex items-center gap-1">${k.icon} <span class="text-xl">${k.shape}</span></div>
+                                    <span class="text-xs font-extrabold text-center text-amber-100">${k.color}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const allFiveStars = state.stars.every(Boolean);
+
+            root.innerHTML = `
+                <div class="w-full max-w-3xl scene-enter">
+                    <div class="text-center mb-4">
+                        <span class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-2">
+                            Пять волшебных испытаний
+                        </span>
+                        <div class="flex flex-wrap justify-center gap-2 mt-1">
+                            ${tabs}
+                        </div>
+                    </div>
+
+                    <div class="story-card rounded-3xl p-5 sm:p-7">
+                        ${innerGame}
+
+                        <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="prevTrial()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold cursor-pointer">
+                                ← Назад
+                            </button>
+
+                            ${allFiveStars ? `
+                                <button onclick="goScene(4)" class="btn-gold px-6 py-3 rounded-xl text-base font-black">
+                                    Все 5 звёзд собраны! К Снежному шару ✨
+                                </button>
+                            ` : `
+                                <button onclick="nextTrial()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-extrabold cursor-pointer">
+                                    Дальше →
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchGame(i) {
+            state.gameStep = i;
+            playSound('bell');
+            renderScene();
+        }
+
+        function prevTrial() {
+            if (state.gameStep > 0) {
+                state.gameStep--;
+                renderScene();
+            } else {
+                goScene(2);
+            }
+        }
+
+        function nextTrial() {
+            if (state.gameStep < 4) {
+                state.gameStep++;
+                renderScene();
+            } else {
+                const missing = state.stars.findIndex(s => !s);
+                if (missing !== -1) {
+                    state.gameStep = missing;
+                    showToast(`Давай ещё заглянем в Задание ${missing + 1} за звёздочкой!`, '🌟');
+                    renderScene();
+                } else {
+                    goScene(4);
+                }
+            }
+        }
+
+        // Логика 5 испытаний
+        function clickForestStar(idx) {
+            if (!state.forestStars[idx]) {
+                state.forestStars[idx] = true;
+                playSound('bell');
+                if (state.forestStars.every(Boolean)) {
+                    awardStar(0, 'Звезда №1 твоя! Все звёздочки найдены!');
+                }
+                renderScene();
+            }
+        }
+
+        function checkMath(ans) {
+            if (ans === 12) {
+                state.mathSolved = true;
+                state.mathWrongChoice = null;
+                awardStar(1, 'Звезда №2 твоя! Отличный счёт!');
+                renderScene();
+            } else {
+                state.mathWrongChoice = ans;
+                playSound('soft');
+                showToast('Попробуй сложить ещё раз: 7 + 5 😊', '🔢');
+                renderScene();
+            }
+        }
+
+        function pickDinoLetter(poolId) {
+            const item = state.dinoLettersPool.find(x => x.id === poolId);
+            if (!item || item.used) return;
+
+            const nextExpectedChar = state.dinoWordTarget[state.dinoCollected.length];
+            if (item.char === nextExpectedChar) {
+                item.used = true;
+                state.dinoCollected.push(item.char);
+                playSound('bell');
+                if (state.dinoCollected.length === state.dinoWordTarget.length) {
+                    awardStar(2, 'Звезда №3 твоя! Слово ДИНОЗАВР собрано!');
+                }
+                renderScene();
+            } else {
+                playSound('soft');
+                showToast(`Следующая буква в слове — «${nextExpectedChar}»!`, '🦖');
+            }
+        }
+
+        function toggleOrnament(id) {
+            const target = state.treeOrnaments.find(o => o.id === id);
+            if (!target) return;
+
+            if (target.placed) {
+                target.placed = false;
+                playSound('bell');
+            } else {
+                const currentCount = state.treeOrnaments.filter(o => o.placed).length;
+                if (currentCount >= 3) {
+                    showToast('На ёлке уже 3 игрушки! Можешь заменить любую из них.', '🎄');
+                    return;
+                }
+                target.placed = true;
+                playSound('bell');
+                if (currentCount + 1 === 3) {
+                    awardStar(3, 'Звезда №4 твоя! Какая нарядная ёлочка!');
+                }
+            }
+            renderScene();
+        }
+
+        function tryChestKey(idx, isCorrect) {
+            if (state.chestOpened) return;
+            if (isCorrect) {
+                state.chestOpened = true;
+                awardStar(4, 'Звезда №5 твоя! Золотой ключ подошёл!');
+                renderScene();
+            } else {
+                state.wrongKeys[idx] = true;
+                playSound('soft');
+                showToast('Этот ключ не подошёл. Ищи ключ со звёздочкой ⭐!', '🔑');
+                renderScene();
+            }
+        }
+
+        /* --- СЦЕНА 4: «Мой волшебный год» — Снежный шар воспоминаний --- */
+        function renderScene4SnowGlobe(root) {
+            const slide = MEMORY_SLIDES[state.globeIndex];
+
+            root.innerHTML = `
+                <div class="w-full max-w-3xl scene-enter">
+                    <div class="text-center mb-5">
+                        <span class="inline-block px-4 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-xs font-extrabold uppercase tracking-wider mb-2">
+                            Мой волшебный год
+                        </span>
+                        <h2 class="font-hand text-4xl sm:text-5xl text-amber-300">
+                            Волшебный снежный шар, Артём!
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200 mt-1">
+                            Нажми на шар или встряхни его, чтобы увидеть все 3 воспоминания твоего года!
+                        </p>
+                    </div>
+
+                    <div class="story-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+                        <!-- Снежный шар -->
+                        <div class="flex flex-col items-center shrink-0">
+                            <div id="bigSnowGlobe" onclick="nextGlobeMemory()" title="Нажми, чтобы встряхнуть шар!"
+                                class="snow-globe-big flex items-center justify-center">
+                                ${svgMemoryArt(slide.id)}
+                                <div class="globe-snow-layer"></div>
+                            </div>
+                            <!-- Подставка шара -->
+                            <div class="w-40 h-6 -mt-2 rounded-b-2xl bg-gradient-to-r from-amber-800 via-amber-600 to-amber-800 border-t-2 border-amber-300 shadow-lg"></div>
+
+                            <button onclick="nextGlobeMemory()"
+                                class="mt-4 px-4 py-2 rounded-xl bg-sky-600/80 hover:bg-sky-500 border border-sky-300/40 text-xs sm:text-sm font-extrabold text-white cursor-pointer transition">
+                                ❄️ Встряхнуть шар (${state.globeIndex + 1}/3)
+                            </button>
+                        </div>
+
+                        <!-- Текст воспоминания и поддержка Деда Мороза -->
+                        <div class="flex-1 text-center md:text-left">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold mb-2">
+                                ${slide.badge}
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white mb-2">
+                                ${slide.title}
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-4">
+                                ${slide.text}
+                            </p>
+
+                            <div class="p-4 rounded-2xl bg-indigo-950/75 border-l-4 border-amber-400 text-amber-100 text-sm sm:text-base leading-relaxed">
+                                «Я видел, как ты старался в первом классе. Да, с буквами и чтением пока непросто — и это абсолютно нормально!
+                                Не обязательно любить толстые книжки с первого дня, чтобы быть большим молодцом. Главное, что ты любознательный и не сдаёшься».
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center justify-between">
+                        <button onclick="goScene(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold cursor-pointer">
+                            ← К испытаниям
+                        </button>
+                        <button onclick="goScene(5)" class="btn-gold px-7 py-3.5 rounded-2xl text-base sm:text-lg font-black">
+                            Загадать желание →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextGlobeMemory() {
+            state.globeIndex = (state.globeIndex + 1) % MEMORY_SLIDES.length;
+            playSound('bell');
+            renderScene();
+            const globe = document.getElementById('bigSnowGlobe');
+            if (globe) {
+                globe.classList.remove('globe-shaking');
+                void globe.offsetWidth;
+                globe.classList.add('globe-shaking');
+            }
+        }
+
+        /* --- СЦЕНА 5: «О чём ты мечтаешь в новом году?» --- */
+        function renderScene5Wishes(root) {
+            root.innerHTML = `
+                <div class="w-full max-w-2xl scene-enter">
+                    <div class="story-card rounded-3xl p-6 sm:p-9 text-center">
+                        <span class="inline-block px-4 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-200 text-xs font-extrabold uppercase tracking-wider mb-3">
+                            Волшебный мешок желаний
+                        </span>
+
+                        <h2 class="font-hand text-4xl sm:text-5xl text-amber-300 mb-2">
+                            А о чём ты сам мечтаешь в новом году, Артём?
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200 mb-6">
+                            Нажми на одну или несколько карточек — твои мечты сразу отправятся в волшебный мешок Деда Мороза!
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-6">
+                            ${WISH_OPTIONS.map(opt => {
+                                const active = state.selectedWishes.includes(opt.text);
+                                return `
+                                    <button onclick="toggleWish('${opt.text}')"
+                                        class="p-4 rounded-2xl border-2 transition cursor-pointer flex items-center gap-3.5
+                                        ${active
+                                            ? 'bg-amber-400/25 border-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.25)] scale-[1.02]'
+                                            : 'bg-slate-900/75 hover:bg-slate-800 border-white/15'}">
+                                        <span class="text-3xl sm:text-4xl">${opt.icon}</span>
+                                        <span class="text-sm sm:text-base font-extrabold text-white leading-snug">${opt.text}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-red-900/45 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-6">
+                            <span class="text-xl">🎒</span>
+                            <span>В мешке Деда Мороза желаний: ${state.selectedWishes.length}</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button onclick="goScene(4)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-bold cursor-pointer">
+                                ← Назад
+                            </button>
+                            <button onclick="finishToPostcard()" class="btn-gold px-7 py-4 rounded-2xl text-base sm:text-lg font-black">
+                                Получить личную открытку ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleWish(text) {
+            const idx = state.selectedWishes.indexOf(text);
+            if (idx === -1) {
+                state.selectedWishes.push(text);
+                playSound('star');
+                showToast('Желание отправлено в волшебный мешок!', '🎁');
+            } else if (state.selectedWishes.length > 1) {
+                state.selectedWishes.splice(idx, 1);
+                playSound('bell');
+            } else {
+                showToast('Оставь хотя бы одно заветное желание ✨', '⭐');
+            }
+            renderScene();
+        }
+
+        function finishToPostcard() {
+            state.scene = 6;
+            playSound('finale');
+            renderScene();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* --- СЦЕНА 6: Главное пожелание и Финальная персональная открытка --- */
+        function renderScene6Postcard(root) {
+            const starsCount = state.stars.filter(Boolean).length;
+            const wishSummary = state.selectedWishes[0] || 'Новых приключений и открытий';
+
+            root.innerHTML = `
+                <div class="w-full max-w-3xl scene-enter space-y-6">
+                    <!-- Самая трогательная финальная фраза Деда Мороза -->
+                    <div class="story-card rounded-3xl p-6 sm:p-8 border-2 border-amber-400/55 text-center">
+                        ${svgDedMoroz("w-24 h-24 sm:w-28 sm:h-28")}
+                        <p class="mt-4 text-base sm:text-xl leading-relaxed text-amber-50 font-bold">
+                            «Знаешь, Артём, я горжусь тобой не за пятёрки и не за количество прочитанных страниц.
+                            Я горжусь тобой просто за то, что ты растёшь, стараешься, задаёшь смелые вопросы и остаёшься собой.
+                            <span class="text-amber-300 font-black">С Новым годом, первоклассник!</span>»
+                        </p>
+                    </div>
+
+                    <!-- Оформленная персональная открытка -->
+                    <div class="relative rounded-3xl p-6 sm:p-9 bg-gradient-to-br from-red-900 via-indigo-950 to-slate-950 border-4 border-amber-400 shadow-[0_25px_70px_rgba(0,0,0,0.75)] overflow-hidden text-center">
+                        <!-- Декоративные уголки -->
+                        <div class="absolute top-3 left-4 text-2xl opacity-75">❄️</div>
+                        <div class="absolute top-3 right-4 text-2xl opacity-75">❄️</div>
+                        <div class="absolute bottom-3 left-4 text-2xl opacity-75">🎄</div>
+                        <div class="absolute bottom-3 right-4 text-2xl opacity-75">🎁</div>
+
+                        <div class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-black uppercase tracking-widest mb-3">
+                            Официальная грамота Деда Мороза
+                        </div>
+
+                        <h2 class="font-hand text-3xl sm:text-5xl text-amber-300 drop-shadow mb-2">
+                            Ты — главный герой своего волшебного года!
+                        </h2>
+
+                        <div class="my-4">
+                            ${svgFestiveDino("w-28 h-28 sm:w-36 sm:h-36")}
+                        </div>
+
+                        <div class="text-2xl sm:text-3xl font-black text-white">
+                            Артём, 7 лет
+                        </div>
+                        <div class="text-sm sm:text-base text-amber-200 font-bold mt-1">
+                            Ученик 1 класса • Юный математик и исследователь динозавров
+                        </div>
+
+                        <!-- Собранные звёзды -->
+                        <div class="my-4 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-900/80 border border-amber-300/40">
+                            <span class="text-lg">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs sm:text-sm font-black text-amber-300">Собрано звёзд: ${starsCount} из 5</span>
+                        </div>
+
+                        <!-- Выбранное желание -->
+                        <div class="max-w-lg mx-auto bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 mt-2">
+                            <div class="text-xs uppercase tracking-wider text-amber-300 font-extrabold mb-1">
+                                Заветное желание на Новый год:
+                            </div>
+                            <div class="text-sm sm:text-base font-bold text-white">
+                                «${wishSummary}»
+                            </div>
+                        </div>
+
+                        <div class="mt-5 font-hand text-2xl text-amber-200">
+                            С любовью, твой Дедушка Мороз 🎅✨
+                        </div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pb-4">
+                        <button onclick="downloadPostcardPNG()" class="btn-gold w-full sm:w-auto px-7 py-4 rounded-2xl text-base sm:text-lg font-black inline-flex items-center justify-center gap-2.5">
+                            <span>📥</span>
+                            <span>Скачать открытку на память</span>
+                        </button>
+                        <button onclick="restartAdventure()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-white/20 text-sm sm:text-base font-extrabold text-slate-200 cursor-pointer transition">
+                            ↺ Пройти сказку ещё раз
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           5. ГЕНЕРАЦИЯ И СКАЧИВАНИЕ PNG-ОТКРЫТКИ НА HTML5 CANVAS
+           ========================================================================= */
+        function downloadPostcardPNG() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 1000;
+                canvas.height = 1300;
+                const ctx = canvas.getContext('2d');
+
+                // Глубокий ночной фон открытки
+                const grad = ctx.createLinearGradient(0, 0, 1000, 1300);
+                grad.addColorStop(0, '#7F1D1D');
+                grad.addColorStop(0.45, '#172554');
+                grad.addColorStop(1, '#090D16');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 1000, 1300);
+
+                // Снежинки на фоне открытки
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+                for (let i = 0; i < 90; i++) {
+                    const x = (i * 137) % 960 + 20;
+                    const y = (i * 251) % 1260 + 20;
+                    const r = (i % 4) + 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Золотая рамка
+                ctx.strokeStyle = '#FBBF24';
+                ctx.lineWidth = 14;
+                ctx.strokeRect(36, 36, 928, 1228);
+
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(56, 56, 888, 1188);
+
+                // Заголовки
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#FDE68A';
+                ctx.font = 'bold 28px Nunito, sans-serif';
+                ctx.fillText('ВОЛШЕБНОЕ ПИСЬМО ОТ ДЕДА МОРОЗА', 500, 135);
+
+                ctx.fillStyle = '#FBBF24';
+                ctx.font = 'bold 54px Nunito, sans-serif';
+                ctx.fillText('Ты — главный герой', 500, 220);
+                ctx.fillText('своего волшебного года!', 500, 285);
+
+                // Рисуем весёлого динозаврика в шапке Санты в центре открытки
+                drawCanvasFestiveDino(ctx, 500, 470);
+
+                // Имя и возраст
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '900 56px Nunito, sans-serif';
+                ctx.fillText('Артём, 7 лет', 500, 680);
+
+                ctx.fillStyle = '#BAE6FD';
+                ctx.font = 'bold 28px Nunito, sans-serif';
+                ctx.fillText('Ученик 1 класса • Король математики и знаток динозавров', 500, 730);
+
+                // Звёзды
+                const starsCount = state.stars.filter(Boolean).length;
+                ctx.fillStyle = '#FCD34D';
+                ctx.font = 'bold 34px Nunito, sans-serif';
+                ctx.fillText(`⭐⭐⭐⭐⭐   Собрано волшебных звёзд: ${starsCount} из 5`, 500, 800);
+
+                // Тёплая цитата Деда Мороза
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+                ctx.beginPath();
+                ctx.roundRect(100, 845, 800, 210, 28);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                ctx.fillStyle = '#FEF3C7';
+                ctx.font = 'bold 26px Nunito, sans-serif';
+                ctx.fillText('«Я горжусь тобой не за пятёрки и прочитанные страницы.', 500, 905);
+                ctx.fillText('Я горжусь тобой за то, что ты растёшь, стараешься,', 500, 948);
+                ctx.fillText('задаёшь смелые вопросы и остаёшься собой!»', 500, 991);
+
+                // Желание
+                const wishText = state.selectedWishes[0] || 'Новых приключений и открытий';
+                ctx.fillStyle = '#FDE68A';
+                ctx.font = 'bold 24px Nunito, sans-serif';
+                ctx.fillText(`Заветная мечта: «${wishText}»`, 500, 1115);
+
+                // Подпись
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'italic 36px Georgia, serif';
+                ctx.fillText('С Новым годом, первоклассник! Твой Дедушка Мороз', 500, 1195);
+
+                // Скачивание файла otkrytka-artem.png
+                const link = document.createElement('a');
+                link.download = 'otkrytka-artem.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                playSound('star');
+                showToast('Открытка otkrytka-artem.png сохранена!', '📥');
+            } catch (err) {
+                showToast('Не удалось скачать файл в этом браузере', '⚠️');
+            }
+        }
+
+        function drawCanvasFestiveDino(ctx, cx, cy) {
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            // Ореол
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 135, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Тело
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.ellipse(-5, 35, 58, 54, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Животик
+            ctx.fillStyle = '#A7F3D0';
+            ctx.beginPath();
+            ctx.ellipse(8, 40, 35, 38, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Голова
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.roundRect(-34, -62, 92, 70, 32);
+            ctx.fill();
+
+            // Колпак Санты
+            ctx.fillStyle = '#DC2626';
+            ctx.beginPath();
+            ctx.moveTo(-28, -58);
+            ctx.quadraticCurveTo(5, -125, 55, -75);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.roundRect(-34, -68, 78, 18, 9);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(58, -75, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Глаз и улыбка
+            ctx.fillStyle = '#0F172A';
+            ctx.beginPath();
+            ctx.arc(26, -34, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(28, -37, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#064E3B';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(25, -16, 18, 0.15 * Math.PI, 0.85 * Math.PI);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function restartAdventure() {
+            state.scene = 1;
+            state.stars = [false, false, false, false, false];
+            state.gameStep = 0;
+            state.forestStars = [false, false, false];
+            state.mathSolved = false;
+            state.mathWrongChoice = null;
+            state.dinoCollected = [];
+            state.dinoLettersPool.forEach(x => x.used = false);
+            state.treeOrnaments.forEach(o => o.placed = false);
+            state.chestOpened = false;
+            state.wrongKeys = [false, false, false];
+            state.globeIndex = 0;
+            playSound('bell');
+            renderScene();
+        }
+
+        /* =========================================================================
+           6. АНИМАЦИЯ ПАДАЮЩЕГО СНЕГА И ЗОЛОТЫХ ИСКР НА ФОНЕ
+           ========================================================================= */
+        function initSnowfall() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 75 }, (_, i) => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.8 + 1,
+                speedY: Math.random() * 1.1 + 0.4,
+                speedX: (Math.random() - 0.5) * 0.5,
+                isGold: i % 7 === 0
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (const f of flakes) {
+                    f.y += f.speedY;
+                    f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+
+                    if (f.y > height) {
+                        f.y = -6;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.isGold ? 'rgba(253, 224, 71, 0.65)' : 'rgba(255, 255, 255, 0.65)';
+                    ctx.fill();
+                }
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        }
+
+        window.onload = function () {
+            initSnowfall();
+            renderScene();
+        };
+    </script>
+</body>
+</html>
