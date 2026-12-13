@@ -123,10 +123,9 @@ function renderChapter(){
   $('resetLetters').onclick=()=>{chosen=[];paint();$('feedback').textContent=''};
  }else{
   box.innerHTML='<div class="instruction">Поставь шестерёнки от меньшей к большей</div><div class="slots" id="slots"><div class="slot" data-slot="0">1</div><div class="slot" data-slot="1">2</div><div class="slot" data-slot="2">3</div></div><div class="letters"><button class="letter" data-gear="3">⚙️ 3</button><button class="letter" data-gear="1">⚙️ 1</button><button class="letter" data-gear="2">⚙️ 2</button></div><p class="small">Нажми на деталь, затем на подходящее место.</p>';
-  let picked=null;box.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{picked=b.dataset.gear;$('feedback').textContent='Выбрана шестерёнка '+picked+'. Теперь выбери место.';box.querySelectorAll('[data-gear]').forEach(x=>x.style.outline=x===b?'3px solid #ffd77c':'none')});
-  box.querySelectorAll('[data-slot]').forEach(s=>s.onclick=()=>{if(!picked)return;if(picked===s.dataset.slot){s.textContent='⚙️';s.classList.add('filled');s.dataset.done='1';picked=null;box.querySelectorAll('[data-gear]').forEach(x=>x.disabled=true);box.querySelectorAll('[data-slot]').forEach(x=>x.style.pointerEvents=x.dataset.done?'none':'auto');if(box.querySelectorAll('[data-done="1"]').length===3)success('Механизм запущен! Часы снова идут!')}else{$('feedback').textContent='Эта деталь не подходит. Посмотри на номер ещё раз.'}});
-  // The three numbered positions are a matching activity: select the corresponding gear for each slot.
-  box.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{picked=b.dataset.gear;$('feedback').textContent='Выбрана шестерёнка '+picked+'. Выбери место с таким же номером.'});
+  let picked=null;
+  box.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>{if(b.disabled)return;picked=b.dataset.gear;$('feedback').textContent='Выбрана шестерёнка '+picked+'. Выбери место с таким же номером.';box.querySelectorAll('[data-gear]').forEach(x=>x.style.outline=x===b?'3px solid #ffd77c':'none')});
+  box.querySelectorAll('[data-slot]').forEach(s=>s.onclick=()=>{if(!picked||s.dataset.done)return;if(picked===s.dataset.slot){s.textContent='⚙️';s.classList.add('filled');s.dataset.done='1';const used=box.querySelector('[data-gear="'+picked+'"]');used.disabled=true;used.style.opacity='.25';picked=null;box.querySelectorAll('[data-gear]').forEach(x=>x.style.outline='none');$('feedback').textContent='Отлично! Одна шестерёнка на месте.';if(box.querySelectorAll('[data-done="1"]').length===3)success('Механизм запущен! Часы снова идут!')}else{$('feedback').textContent='Эта деталь не подходит. Посмотри на номер ещё раз.'}});
  }
 }
 function success(message){$('feedback').textContent=message;$('continue').classList.remove('hidden')}
