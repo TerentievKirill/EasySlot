@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142744">
+<title>Дед Мороз всё знает · Новый год 2027 | HeartLab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#142744;--blue:#24466d;--ice:#eaf5fb;--gold:#ffd477;--coral:#f27c68;--mint:#9ed9c5;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--white);font-family:'Nunito',sans-serif}button{font:inherit;cursor:pointer}.hidden{display:none!important}.screen{min-height:100svh;display:grid;place-items:center;padding:30px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#31577d 0,transparent 60%),linear-gradient(160deg,#1d3b60,#101f39)}.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:74px 74px;opacity:.22}.wrap{width:min(940px,100%);position:relative;z-index:1;margin:auto}.center{text-align:center}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(48px,9vw,92px);line-height:.98;font-weight:900;margin:18px 0;color:#fff}h1 span,h2 span{color:var(--gold)}h2{font-size:clamp(36px,6vw,62px);line-height:1.04;margin:14px 0 16px;font-weight:900}.lead{font-size:clamp(15px,2vw,18px);line-height:1.75;color:#d9e8f4;max-width:650px;margin:0 auto 25px}.art{width:min(720px,100%);margin:24px auto;border:1px solid #ffffff2c;border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #07152c88}.art img{width:100%;display:block}.btn{border:0;border-radius:999px;background:var(--gold);color:#263b56;padding:15px 25px;font-weight:900;box-shadow:0 7px 0 #b77c35;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b77c35}.btn.secondary{background:#eaf5fb;box-shadow:0 7px 0 #9ab9ca}.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff66;box-shadow:none}.small{font-size:12px;color:#b9cfe0;line-height:1.6}.panel{max-width:700px;margin:20px auto;padding:clamp(22px,4vw,38px);border-radius:26px;background:#f3f7f8;color:#19314f;box-shadow:0 22px 60px #06142b66}.panel p{font-size:16px;line-height:1.8}.panel h3{font-size:29px;margin:8px 0 12px}.tag{font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#a16d26}.hero-layout{display:grid;grid-template-columns: minmax(190px,.8fr) 1.2fr;gap:24px;align-items:center;max-width:780px;margin:24px auto}.hero-layout img{width:100%;max-height:370px;object-fit:contain;filter:drop-shadow(0 18px 18px #07152c66)}.dialogue{background:#fff;color:#203b5a;border-radius:25px;padding:25px;text-align:left;position:relative;box-shadow:0 14px 30px #06142b44}.dialogue:before{content:"";position:absolute;left:-13px;top:45px;border-width:13px 14px 13px 0;border-style:solid;border-color:transparent #fff transparent transparent}.dialogue p{line-height:1.8;margin:0;font-size:17px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:690px;margin:25px auto}.choice{border:1px solid #ffffff55;border-radius:20px;background:#ffffff12;color:#fff;padding:20px;text-align:left;min-height:130px;transition:.2s}.choice:hover{background:#ffffff22;transform:translateY(-3px);border-color:var(--gold)}.choice strong{display:block;color:var(--gold);font-size:19px;margin-bottom:7px}.choice span{font-size:13px;line-height:1.5;color:#d7e5f1}.progress{display:flex;gap:7px;justify-content:center;margin:0 0 22px}.progress i{width:28px;height:5px;border-radius:9px;background:#ffffff35}.progress i.on{background:var(--gold)}.final-gift{max-width:620px;margin:15px auto}.final-gift img{width:100%;border-radius:24px;box-shadow:0 20px 50px #07152c88}.footer{text-align:center;padding:20px;color:#9fb6ca;font-size:10px;letter-spacing:.2em}
+@media(max-width:650px){.hero-layout{grid-template-columns:1fr;gap:8px;max-width:440px}.hero-layout img{height:210px}.dialogue:before{display:none}.choices{grid-template-columns:1fr}.choice{min-height:auto}.screen{padding:28px 16px}.art{border-radius:18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="cover"><div class="wrap center">
+<div class="eyebrow">Секретное послание · Новый год 2027</div>
+<h1>Дед Мороз<br><span>всё знает!</span></h1>
+<p class="lead">В его волшебной книге есть целая история про тебя. Кажется, сегодня откроется одна очень интересная страница…</p>
+<div class="art"><img src="assets/winter-world.svg" alt="Заснеженная сказочная деревня"></div>
+<button class="btn" id="start">Узнать секрет ✨</button>
+<p class="small" style="margin-top:18px">Маленькое новогоднее приключение специально для тебя</p>
+</div></section>
+<section class="screen hidden" id="meet"><div class="wrap center">
+<div class="progress"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="eyebrow">Глава первая · Неожиданный гость</div>
+<h2>Привет, <span>Алиса!</span></h2>
+<div class="hero-layout"><img src="assets/hero.svg" alt="Сказочный кубический путешественник"><div class="dialogue"><p>Привет! Я Снежок, помощник Деда Мороза. Он попросил меня найти тебя. В резиденции сегодня переполох: волшебная книга сама открылась на твоей странице!</p></div></div>
+<button class="btn" id="toSanta">Так что там написано? →</button>
+</div></section>
+<section class="screen hidden" id="book"><div class="wrap center">
+<div class="progress"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+<div class="eyebrow">Глава вторая · Секретная книга</div>
+<h2>Откуда он <span>всё знает?</span></h2>
+<div class="art"><img src="assets/santa-book.svg" alt="Дед Мороз и сияющая волшебная книга"></div>
+<div class="panel"><div class="tag">Дед Мороз шепнул</div><h3>«Я не волшебный сыщик!»</h3><p>«Мне помогают те, кто рядом с тобой каждый день. Родители рассказали мне о твоих маленьких победах, смешных историях и важных моментах. А я бережно записал их в свою книгу».</p></div>
+<button class="btn" id="toChoices">Открыть мою страницу →</button>
+</div></section>
+<section class="screen hidden" id="choices"><div class="wrap center">
+<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+<div class="eyebrow">Глава третья · Записи волшебной книги</div>
+<h2>Что вспомним <span>сначала?</span></h2>
+<p class="lead">В каждом году есть разные страницы. Выбери, какую откроем!</p>
+<div class="choices">
+<button class="choice" data-choice="study"><strong>📚 Уроки и старания</strong><span>Бывали дни, когда совсем не хотелось садиться за уроки. Но ты всё равно училась и справлялась!</span></button>
+<button class="choice" data-choice="kind"><strong>💛 Добрые дела</strong><span>А ещё были моменты, когда ты помогала, заботилась и радовала близких.</span></button>
+</div>
+<div class="panel hidden" id="memory" aria-live="polite"><div class="tag">Страница открыта</div><h3 id="memoryTitle"></h3><p id="memoryText"></p><button class="btn" id="toFinal">Кажется, пора к Деду Морозу →</button></div>
+<p class="small">Это демонстрационный пример. В настоящей открытке родители заменят эти истории на ваши собственные.</p>
+</div></section>
+<section class="screen hidden" id="final"><div class="wrap center">
+<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="eyebrow">Последняя глава · Самое главное</div>
+<h2>С Новым годом, <span>Алиса!</span></h2>
+<div class="hero-layout"><img src="assets/hero.svg" alt="Снежок поздравляет"><div class="dialogue"><p>«Я горжусь тобой! Не потому, что ты всегда всё делаешь идеально, а потому, что растёшь, пробуешь новое и учишься. Пусть в новом году будет много открытий, смеха, друзей и настоящих чудес. Обнимаю! Твой Дед Мороз»</p></div></div>
+<div class="final-gift"><img src="assets/gift.svg" alt="Новогодний подарок"></div>
+<div class="panel"><h3>А теперь — самое важное!</h3><p>Дед Мороз оставил тебе кое-что под ёлочкой. И, кажется, родители тоже приготовили маленький сюрприз. Беги проверять! 🎁</p><p><strong>С любовью, Дед Мороз и команда HeartLab</strong></p></div>
+<button class="btn secondary" id="again">Начать приключение сначала ↻</button>
+</div></section>
+</main>
+<footer class="footer">HEARTLAB · НОВОГОДНИЕ ИСТОРИИ · 2027</footer>
+<script>
+const screens=['cover','meet','book','choices','final'];
+function go(id){screens.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('start').addEventListener('click',()=>go('meet'));
+document.getElementById('toSanta').addEventListener('click',()=>go('book'));
+document.getElementById('toChoices').addEventListener('click',()=>go('choices'));
+const memory=document.getElementById('memory');
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
+ const study=b.dataset.choice==='study';
+ document.getElementById('memoryTitle').textContent=study?'Даже маленькие шаги — это победа!':'Доброта всегда возвращается!';
+ document.getElementById('memoryText').textContent=study?'«Я знаю, что иногда уроки хотелось отложить на потом. Но ты училась справляться с задачами, даже если сначала они казались сложными. Это и есть настоящее старание!»':'«Я записал в книгу не только большие поступки. Иногда улыбка, помощь по дому или доброе слово делают чей-то день намного лучше. Спасибо, что делишься теплом!»';
+ memory.classList.remove('hidden');document.querySelectorAll('[data-choice]').forEach(x=>x.style.borderColor=x===b?'#ffd477':'');memory.scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
+document.getElementById('toFinal').addEventListener('click',()=>go('final'));
+document.getElementById('again').addEventListener('click',()=>go('cover'));
+</script>
+</body></html>
