@@ -2,120 +2,94 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b3d">
-<title>Искра: Спасти Новый год! · HeartLab</title>
+<meta name="theme-color" content="#111b3d">
+<title>Операция «Спасти Новый год!» · HeartLab</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
-:root{--night:#101b3d;--night2:#1b2c58;--red:#f04459;--gold:#ffd56b;--ice:#e9f6ff;--ink:#19284b;--mint:#8be0c1}
-*{box-sizing:border-box}body{margin:0;background:var(--night);color:white;font-family:Nunito,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.game{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% -15%,#47649b 0,transparent 55%),linear-gradient(180deg,#17264e,#0d1633)}
-.game:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#b8d7ff 1px,transparent 1px);background-size:53px 53px,91px 91px;background-position:0 0,25px 38px}
-.wrap{width:min(850px,100%);margin:auto;padding:26px 18px 38px;position:relative;z-index:1;text-align:center}
-.brand{font-size:11px;letter-spacing:.2em;font-weight:900;color:#b8cce9;text-transform:uppercase}
-h1{font-size:clamp(43px,9vw,78px);line-height:.98;margin:14px 0;color:white;font-weight:900;text-shadow:0 5px 0 #101a38}
-h1 em{font-style:normal;color:var(--gold)}h2{font-size:clamp(29px,6vw,47px);line-height:1.05;margin:10px 0 12px}
-.lead{max-width:590px;margin:0 auto 20px;color:#d8e7ff;font-size:17px;line-height:1.55}
-.scene{height:clamp(190px,35vw,290px);max-width:640px;margin:18px auto 20px;border:2px solid #ffffff2a;border-radius:28px;overflow:hidden;background:linear-gradient(#344f80,#b9d9ed);box-shadow:0 20px 55px #050c20a6;position:relative}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
+:root{--night:#111b3d;--blue:#263c70;--red:#ed4560;--gold:#ffd56e;--ice:#eaf7ff;--ink:#172449;--mint:#9be4c5}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:white;font-family:Nunito,system-ui,sans-serif}button{font:inherit;cursor:pointer}
+main{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% -15%,#47649b,transparent 55%),linear-gradient(#17264e,#0c1531)}
+.wrap{width:min(850px,100%);margin:auto;padding:22px 16px 34px;text-align:center;position:relative}
+.brand{font-size:11px;letter-spacing:.2em;font-weight:900;color:#b9ccec;text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,70px);line-height:.98;margin:12px 0;color:white;text-shadow:0 5px 0 #0b1430}h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:10px 0}
+.lead{max-width:620px;margin:0 auto 18px;color:#dce9ff;font-size:17px;line-height:1.5}
+.scene{height:clamp(190px,37vw,300px);max-width:680px;margin:18px auto;border:2px solid #ffffff30;border-radius:24px;overflow:hidden;background:linear-gradient(#253c70,#a9d1e7);box-shadow:0 18px 45px #050b20a6}
 .scene svg{width:100%;height:100%;display:block}
-.btn{border:0;border-radius:16px;background:var(--gold);color:#34254b;font-weight:900;padding:15px 25px;box-shadow:0 5px 0 #bd843c;transition:.15s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #bd843c}.btn:disabled{opacity:.45;cursor:not-allowed}
-.name{display:block;width:min(290px,100%);margin:18px auto 16px;padding:13px 16px;border-radius:13px;border:2px solid #ffffff55;background:#ffffff14;color:white;text-align:center;font-weight:800;font-size:17px;outline:none}.name::placeholder{color:#c2d2ed}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto 15px;color:#d4e5ff;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.track{height:9px;display:flex;gap:5px;flex:1}.track i{display:block;flex:1;border-radius:20px;background:#ffffff2b}.track i.done{background:var(--gold)}
-.story{max-width:670px;margin:0 auto 17px;background:#fff;color:var(--ink);padding:18px 22px;border-radius:22px;text-align:left;box-shadow:0 10px 30px #050c2055;font-size:16px;line-height:1.5}
-.story strong{color:#d52f4b}.task{font-size:clamp(28px,6vw,43px);font-weight:900;letter-spacing:.04em;margin:12px 0 20px;color:var(--gold);text-shadow:0 3px 0 #182447}
-.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:570px;margin:0 auto}
-.answer{border:2px solid #ffffff45;border-radius:18px;background:#ffffff13;color:white;min-height:76px;padding:12px 10px;font-size:25px;font-weight:900;box-shadow:0 5px 0 #080f28;transition:.15s}
-.answer:hover{border-color:var(--gold);background:#ffffff25;transform:translateY(-2px)}
-.answer.good{background:#9be3c6;color:#163b3a;border-color:#9be3c6}.answer.bad{background:#ff9a9a;color:#5a1724;border-color:#ff9a9a;animation:shake .25s}
-.hint{min-height:28px;margin:16px auto 0;font-weight:800;color:var(--gold)}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.sequence{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:18px auto}
-.sequence button{width:clamp(60px,16vw,88px);height:clamp(60px,16vw,88px);border-radius:20px;border:2px solid #ffffff55;background:#ffffff18;color:white;font-size:27px;font-weight:900;box-shadow:0 5px 0 #080f28}
-.sequence button.picked{background:var(--gold);color:#35264c;border-color:var(--gold)}
-.sequence button:disabled{opacity:.45}
-.countrow{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px auto 22px}
-.countrow span{font-size:42px;filter:drop-shadow(0 4px 4px #0b1538)}
-.endcard{max-width:630px;margin:18px auto;padding:24px;border-radius:24px;background:#fff;color:var(--ink);font-size:17px;line-height:1.6}
-.endcard h3{font-size:30px;margin:0 0 10px;color:#d52f4b}
-.footer{padding:18px;text-align:center;color:#9fb4d9;font-size:10px;letter-spacing:.18em}
-@media(max-width:520px){.wrap{padding:20px 14px 30px}.answers{gap:8px}.answer{font-size:21px;min-height:68px}.story{padding:15px 17px}.scene{border-radius:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dialog{max-width:680px;margin:14px auto 18px;padding:17px 20px;background:#fff;color:var(--ink);border-radius:20px;text-align:left;font-size:16px;line-height:1.5;box-shadow:0 8px 25px #050b2055}
+.dialog b{color:#d53250}
+.btn{border:0;border-radius:15px;background:var(--gold);color:#39294b;font-weight:900;padding:14px 23px;box-shadow:0 5px 0 #bd843c;transition:.12s}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #bd843c}
+.btn.secondary{background:#fff;color:#26375f;box-shadow:0 5px 0 #b7cbe0}
+.hidden{display:none!important}
+.progress{display:flex;align-items:center;gap:12px;max-width:670px;margin:0 auto 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d6e6ff;font-weight:900}
+.track{display:flex;gap:5px;flex:1}.track i{height:8px;flex:1;background:#ffffff30;border-radius:20px}.track i.done{background:var(--gold)}
+.action{max-width:620px;margin:16px auto 0}
+.prompt{font-size:clamp(22px,5vw,34px);font-weight:900;color:var(--gold);margin:12px 0}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.choice{min-width:85px;min-height:68px;border:2px solid #ffffff55;border-radius:17px;background:#ffffff18;color:#fff;font-size:25px;font-weight:900;padding:12px 18px;box-shadow:0 4px 0 #080f28}
+.choice:active{transform:translateY(2px)}.choice.good{background:var(--mint);color:#143c36;border-color:var(--mint)}.choice:disabled{opacity:.55}
+.hint{min-height:30px;margin:15px auto 0;color:var(--gold);font-weight:900}
+.energy{height:14px;max-width:420px;margin:14px auto;background:#ffffff28;border-radius:20px;overflow:hidden}.energy span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb34f,#fff17b);transition:width .2s}
+.orbs{display:flex;justify-content:center;gap:12px;margin:18px auto}.orb{width:62px;height:62px;border:2px solid #ffffff66;border-radius:50%;background:#ffffff18;color:#fff;font-size:27px}.orb.on{background:#ffe17a;color:#5a3b2c;box-shadow:0 0 22px #ffe17a}
+.symbols{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto}.symbol{width:66px;height:66px;border-radius:17px;border:2px solid #ffffff55;background:#ffffff18;color:#fff;font-size:27px;font-weight:900}.symbol:disabled{opacity:.45}.symbol.good{background:var(--mint);color:#143c36}
+.end{max-width:630px;margin:18px auto;padding:22px;border-radius:22px;background:white;color:var(--ink);font-size:17px;line-height:1.55}.end h3{margin:0 0 8px;font-size:30px;color:#d53250}
+.footer{padding:18px;color:#9fb4d9;font-size:10px;letter-spacing:.16em}
+@media(max-width:520px){.wrap{padding:18px 13px 28px}.dialog{padding:15px 16px}.choice{min-width:75px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body><main class="game"><div class="wrap">
+<body><main><div class="wrap">
 <section id="intro">
-<div class="brand">HeartLab · Новогодняя игровая миссия</div>
+<div class="brand">HeartLab · Новогодняя супергеройская миссия</div>
 <div class="scene">
-<svg viewBox="0 0 700 300" role="img" aria-label="Героиня Искра на заснеженной городской площади">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#253c70"/><stop offset="1" stop-color="#b4d8ec"/></linearGradient></defs>
-<rect width="700" height="300" fill="url(#sky)"/><circle cx="570" cy="55" r="27" fill="#fff0b3"/>
-<path d="M0 210L100 120l80 90 90-130 95 130 95-95 110 95 75-70 55 70v90H0Z" fill="#d7eaf3"/>
-<path d="M0 235h700v65H0z" fill="#f7fbff"/><g fill="#26395f"><path d="M65 235V145h80v90M80 145v-35h50v35M170 235V115h95v120M190 115V80h55v35M470 235V125h90v110M490 125V90h50v35"/></g>
-<g fill="#ffe9a2"><path d="M85 170h15v18H85zm35 0h15v18h-15zM195 145h17v20h-17zm35 0h17v20h-17zM495 155h16v20h-16zm35 0h16v20h-16z"/></g>
-<g transform="translate(320 65)"><path d="M20 90Q-15 155 5 205l65-16 65 16q20-55-5-115Z" fill="#d92e4d"/><path d="M30 98Q65 125 100 98" fill="none" stroke="#101b3d" stroke-width="8"/><circle cx="42" cy="145" r="10" fill="#171d38"/><circle cx="95" cy="145" r="10" fill="#171d38"/><path d="M40 18Q65-5 90 18L105 72Q65 94 25 72Z" fill="#d92e4d" stroke="#101b3d" stroke-width="5"/><path d="M27 42Q65 58 103 42" stroke="#101b3d" stroke-width="9" fill="none"/><path d="M32 42h25m20 0h25" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="72" r="7" fill="#171d38"/><circle cx="90" cy="72" r="7" fill="#171d38"/><path d="M15 104L-5 75M115 104l25-28" stroke="#d92e4d" stroke-width="17" stroke-linecap="round"/><path d="M25 205h25m35 0h25" stroke="#101b3d" stroke-width="12" stroke-linecap="round"/></g>
-<g fill="#fff"><circle cx="40" cy="50" r="3"/><circle cx="230" cy="35" r="4"/><circle cx="640" cy="125" r="3"/><circle cx="280" cy="200" r="3"/></g>
+<svg viewBox="0 0 700 300" role="img" aria-label="Два юных супергероя на крыше зимнего Парижа">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b3266"/><stop offset="1" stop-color="#a9d1e7"/></linearGradient></defs><rect width="700" height="300" fill="url(#sky)"/><circle cx="570" cy="55" r="25" fill="#fff0b6"/>
+<path d="M0 230V140h90v90M80 230V95h110v135M500 230V120h95v110M590 230V150h110v80" fill="#26395f"/><g fill="#ffe9a4"><path d="M105 130h18v24h-18zm40 0h18v24h-18zM520 150h18v22h-18zm40 0h18v22h-18z"/></g><path d="M0 235h700v65H0" fill="#f4fbff"/>
+<g transform="translate(230 54)"><path d="M15 90Q0 155 10 205h110q10-65-8-115Z" fill="#e83e59"/><circle cx="66" cy="47" r="43" fill="#e83e59" stroke="#111e3d" stroke-width="6"/><path d="M24 40q42 18 84 0" stroke="#111e3d" stroke-width="12" fill="none"/><path d="M39 41h20m14 0h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="39" cy="78" r="7" fill="#111e3d"/><circle cx="93" cy="78" r="7" fill="#111e3d"/><path d="M20 110L-4 145m128-35 25 35" stroke="#e83e59" stroke-width="18" stroke-linecap="round"/><path d="M22 205h30m35 0h30" stroke="#111e3d" stroke-width="12" stroke-linecap="round"/></g>
+<g transform="translate(405 80)"><path d="M20 70h90l18 130H0Z" fill="#d93652"/><circle cx="65" cy="42" r="37" fill="#d9a36f"/><path d="M27 34q38-55 76 0" fill="#533b35"/><path d="M30 38h70" stroke="#f8c94d" stroke-width="12"/><path d="M42 39h15m15 0h15" stroke="#fff" stroke-width="6"/><path d="M42 105l24 25 24-25" fill="none" stroke="#ffd34d" stroke-width="9"/><path d="M15 195l-15 35m110-35 20 35" stroke="#111e3d" stroke-width="13" stroke-linecap="round"/></g>
+<g fill="none" stroke="#ffe16d" stroke-width="5" stroke-linecap="round"><path d="M470 65l-15 24h17l-12 25"/><path d="M495 88l-10 16h12l-8 18"/></g><g fill="#fff"><circle cx="45" cy="40" r="3"/><circle cx="205" cy="35" r="4"/><circle cx="650" cy="80" r="3"/></g>
 </svg></div>
-<h1>Спасти <em>Новый год!</em></h1>
-<p class="lead">Злодей похитил волшебную звезду и остановил праздничные часы. Только ты можешь помочь супергероине Искре вернуть праздник!</p>
-<input class="name" id="playerName" maxlength="18" placeholder="Как тебя зовут? (необязательно)" autocomplete="given-name">
-<button class="btn" id="begin">Вперёд, спасать праздник! ✨</button>
-<p class="footer">4 испытания · 2–3 минуты · Играй сам!</p>
+<h1>Операция: <em>Спасти Новый год!</em></h1>
+<p class="lead">Злодей Морозец похитил волшебную звезду и заморозил праздничные часы. Героиня в красном полосатом костюме уже ждёт тебя. Пора выходить на крышу!</p>
+<div class="dialog"><b>Героиня:</b> «Миша! Как хорошо, что ты здесь! Я слышала, ты умеешь управлять электричеством. Сегодня эта суперсила нам очень пригодится. Готов стать моим напарником?»</div>
+<button class="btn" id="start">Вперёд! ⚡</button>
 </section>
-
-<section id="stage" class="hidden">
-<div class="topline"><span id="stageLabel">Испытание 1 из 4</span><div class="track"><i></i><i></i><i></i><i></i></div></div>
-<div class="scene" id="stageArt"></div>
-<h2 id="stageTitle"></h2>
-<div class="story" id="stageStory"></div>
-<div id="challenge"></div>
-<div class="hint" id="feedback" aria-live="polite"></div>
+<section id="game" class="hidden">
+<div class="progress"><span id="counter">Эпизод 1 из 4</span><div class="track"><i></i><i></i><i></i><i></i></div></div>
+<div class="scene" id="art"></div><h2 id="title"></h2><div class="dialog" id="dialog"></div>
+<div class="action" id="action"></div><div class="hint" id="hint" aria-live="polite"></div>
 </section>
-
-<section id="victory" class="hidden">
-<div class="brand">Миссия выполнена!</div>
-<div class="scene">
-<svg viewBox="0 0 700 300" role="img" aria-label="Зажглась большая новогодняя ёлка">
-<defs><linearGradient id="winSky" x2="0" y2="1"><stop stop-color="#182b5a"/><stop offset="1" stop-color="#678eb2"/></linearGradient></defs><rect width="700" height="300" fill="url(#winSky)"/>
-<path d="M0 250Q180 200 350 250T700 240v60H0Z" fill="#f2f9ff"/>
-<path d="M350 30L260 135h45l-65 70h65l-75 60h240l-75-60h65l-65-70h45Z" fill="#167b68"/><path d="M335 255h30v30h-30Z" fill="#805137"/>
-<g fill="#ffdf76"><circle cx="350" cy="45" r="13"/><circle cx="300" cy="150" r="8"/><circle cx="400" cy="150" r="8"/><circle cx="280" cy="220" r="8"/><circle cx="420" cy="220" r="8"/><circle cx="350" cy="190" r="8"/></g>
-<g fill="#f04459"><circle cx="325" cy="120" r="9"/><circle cx="380" cy="190" r="9"/><circle cx="330" cy="230" r="9"/></g><g fill="#fff"><circle cx="100" cy="70" r="3"/><circle cx="550" cy="60" r="4"/><circle cx="600" cy="150" r="3"/></g>
-<text x="350" y="290" text-anchor="middle" fill="#fff" font-size="15" font-family="Nunito">С НОВЫМ ГОДОМ!</text></svg></div>
-<h1>Ты спас(ла) <em>Новый год!</em></h1>
-<p class="lead" id="victoryLead">Звезда снова сияет, часы идут, а подарки уже в пути!</p>
-<div class="endcard"><h3 id="victoryName">Ты настоящий герой!</h3><p>Искра благодарит тебя за смелость, сообразительность и помощь. Пусть в новом году тебя ждут открытия, весёлые приключения и много чудес! 🎄</p><p><strong>С праздником! Команда HeartLab</strong></p></div>
-<button class="btn" id="replay">Сыграть ещё раз ↻</button>
+<section id="finish" class="hidden">
+<div class="brand">Миссия выполнена · Париж спасён!</div>
+<div class="scene"><svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#1b3266"/><path d="M0 245h700v55H0" fill="#f4fbff"/><path d="M350 25L250 145h55l-80 80h250l-80-80h55Z" fill="#16816b"/><path d="M338 225h24v40h-24" fill="#80533a"/><g fill="#ffdf76"><circle cx="350" cy="34" r="15"/><circle cx="300" cy="155" r="9"/><circle cx="400" cy="155" r="9"/><circle cx="280" cy="215" r="9"/><circle cx="420" cy="215" r="9"/><circle cx="350" cy="190" r="9"/></g><g fill="#f04459"><circle cx="325" cy="120" r="9"/><circle cx="380" cy="190" r="9"/></g><g fill="#fff"><circle cx="90" cy="65" r="3"/><circle cx="560" cy="55" r="4"/><circle cx="610" cy="140" r="3"/></g></svg></div>
+<h1>Ты спас <em>Новый год!</em></h1><p class="lead" id="finalLine">Миша, ты настоящий супергерой!</p>
+<div class="end"><h3>Спасибо, напарник!</h3>«Я бы не справилась без тебя! Ты был смелым, быстрым и очень сообразительным. Пусть в новом году тебя ждут настоящие чудеса, весёлые приключения и много-много радости!»<p><b>С Новым годом! ✨</b></p></div>
+<button class="btn secondary" id="again">Пройти миссию ещё раз</button>
 </section>
-</div></main><div class="footer">HEARTLAB · НОВОГОДНЯЯ ИГРА · 2027</div>
+</div></main><div class="footer">HEARTLAB · ДЕМО ИНТЕРАКТИВНОЙ НОВОГОДНЕЙ ИГРЫ</div>
 <script>
-const $=id=>document.getElementById(id);
-let player='',step=0,route=[];
-const art=[
-'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#b8d8eb"/><path d="M0 220h700v80H0" fill="#f8fcff"/><g fill="#263d69"><path d="M70 220V80h100v140M90 80V45h60v35M520 220V90h100v130M540 90V55h60v35"/></g><g fill="#ffe5a0"><path d="M95 115h18v24H95zm35 0h18v24h-18zM545 125h18v24h-18z"/></g><g transform="translate(300 42)"><path d="M20 90Q0 150 15 205h100q15-60-5-115Z" fill="#e83d56"/><circle cx="65" cy="48" r="43" fill="#e83d56" stroke="#152447" stroke-width="6"/><path d="M22 40q43 20 86 0" stroke="#152447" stroke-width="12" fill="none"/><path d="M38 42h20m14 0h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="78" r="7" fill="#152447"/><circle cx="94" cy="78" r="7" fill="#152447"/><path d="M20 108L-5 145m125-37 25 37" stroke="#e83d56" stroke-width="18" stroke-linecap="round"/></g><g fill="#f04459"><circle cx="210" cy="65" r="15"/><circle cx="460" cy="100" r="15"/></g><path d="M210 65l15-25 15 25" stroke="#263d69" stroke-width="6" fill="none"/></svg>',
-'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#243e71"/><path d="M0 235h700v65H0" fill="#edf8ff"/><path d="M80 235V95h120v140M100 95V60h80v35M500 235V95h120v140M520 95V60h80v35" fill="#334d7b"/><g transform="translate(285 50)"><circle cx="65" cy="45" r="42" fill="#e83d56" stroke="#111e3d" stroke-width="6"/><path d="M24 38q41 17 82 0" stroke="#111e3d" stroke-width="12" fill="none"/><path d="M40 39h18m14 0h18" stroke="#fff" stroke-width="5"/><path d="M30 92h70l25 130H5Z" fill="#e83d56" stroke="#111e3d" stroke-width="6"/><circle cx="48" cy="80" r="7" fill="#111e3d"/><circle cx="83" cy="80" r="7" fill="#111e3d"/></g><g fill="#ffdf76"><path d="M205 90l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z"/><path d="M470 70l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z"/></g><text x="350" y="275" fill="#fff" font-size="20" text-anchor="middle">СЕКРЕТНЫЙ КОД</text></svg>',
-'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#a8d0e6"/><path d="M0 230h700v70H0" fill="#f7fbff"/><path d="M0 210l140-90 100 90 120-125 120 125 110-80 110 80" fill="#d8edf7"/><path d="M350 90v160" stroke="#e5a64e" stroke-width="10" stroke-dasharray="10 12"/><g fill="#e83d56" stroke="#17264c" stroke-width="5"><circle cx="210" cy="160" r="28"/><circle cx="350" cy="115" r="28"/><circle cx="490" cy="160" r="28"/></g><g fill="#fff"><circle cx="200" cy="151" r="6"/><circle cx="220" cy="170" r="6"/><circle cx="340" cy="106" r="6"/><circle cx="360" cy="124" r="6"/><circle cx="480" cy="151" r="6"/><circle cx="500" cy="170" r="6"/></g><path d="M180 205h340" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg>',
-'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#1c315f"/><path d="M0 240h700v60H0" fill="#f6fbff"/><path d="M350 28L250 145h55l-80 75h250l-80-75h55Z" fill="#16816b"/><path d="M340 218h20v45h-20" fill="#80533a"/><g fill="#ffdc71"><circle cx="350" cy="37" r="14"/><circle cx="300" cy="155" r="10"/><circle cx="400" cy="155" r="10"/><circle cx="280" cy="205" r="10"/><circle cx="420" cy="205" r="10"/><circle cx="350" cy="190" r="10"/></g><g fill="#f04459"><circle cx="325" cy="120" r="9"/><circle cx="380" cy="185" r="9"/><circle cx="330" cy="220" r="9"/></g><g fill="#fff"><circle cx="80" cy="70" r="3"/><circle cx="150" cy="35" r="3"/><circle cx="550" cy="70" r="4"/><circle cx="610" cy="130" r="3"/></g></svg>'
+const $=id=>document.getElementById(id);const HERO='Миша';let stage=0,charge=0,sequence=[],seqPos=0,taps=0;
+const scenes=[
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#263e70"/><path d="M0 230h700v70H0" fill="#f2f9ff"/><path d="M60 230V100h120v130M520 230V100h120v130" fill="#354f7d"/><path d="M180 200h340" stroke="#e8f6ff" stroke-width="15" stroke-dasharray="12 12"/><g transform="translate(285 50)"><circle cx="65" cy="45" r="40" fill="#d9a36f"/><path d="M25 40q40-55 80 0" fill="#533b35"/><path d="M28 42h74" stroke="#f6cb4f" stroke-width="12"/><path d="M25 90h80l25 130H0Z" fill="#d93652"/><path d="M45 130l20 20 20-20" fill="none" stroke="#ffdf70" stroke-width="8"/></g><path d="M200 200l-18-28h36zM500 200l-18-28h36z" fill="#ffe17a"/></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#1b315e"/><path d="M80 250V70h540v180" fill="#334d7b" stroke="#eaf7ff" stroke-width="9"/><path d="M140 120h420" stroke="#9bb8d7" stroke-width="5"/><g fill="#ffdf76"><circle cx="180" cy="185" r="9"/><circle cx="520" cy="185" r="9"/></g><text x="350" y="155" fill="#fff" font-size="55" text-anchor="middle" font-weight="bold">? ? ?</text><text x="350" y="220" fill="#ffdf76" font-size="20" text-anchor="middle">КОД ДОСТУПА</text></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#9dc9e2"/><path d="M0 240h700v60H0" fill="#f4fbff"/><g fill="#314b79"><path d="M90 240V95h120v145M490 240V95h120v145"/></g><path d="M190 205L350 120l160 85" fill="none" stroke="#ffe17a" stroke-width="12" stroke-dasharray="14 12"/><g transform="translate(300 45)"><circle cx="50" cy="40" r="35" fill="#d9a36f"/><path d="M15 35q35-50 70 0" fill="#533b35"/><path d="M10 82h80l15 135H-5Z" fill="#d93652"/><path d="M25 35h50" stroke="#f5cc4c" stroke-width="10"/></g><g fill="#ffe17a"><circle cx="190" cy="205" r="12"/><circle cx="350" cy="120" r="12"/><circle cx="510" cy="205" r="12"/></g></svg>',
+'<svg viewBox="0 0 700 300"><rect width="700" height="300" fill="#1b3266"/><path d="M0 245h700v55H0" fill="#f4fbff"/><path d="M350 25L250 145h55l-80 80h250l-80-80h55Z" fill="#16816b"/><path d="M338 225h24v40h-24" fill="#80533a"/><g fill="#ffdf76"><circle cx="350" cy="34" r="15"/><circle cx="300" cy="155" r="9"/><circle cx="400" cy="155" r="9"/><circle cx="280" cy="215" r="9"/><circle cx="420" cy="215" r="9"/><circle cx="350" cy="190" r="9"/></g></svg>'
 ];
-const stages=[
-{title:'Запусти праздничные часы!',story:'Ой! Часы на главной площади остановились. Искра добралась до механизма, но для запуска нужно решить пример. Поможешь?',task:'6 + 3 = ?',answers:['8','9','10'],correct:1,success:'Точно! Механизм загудел, стрелки снова двигаются!'},
-{title:'Разгадай снежный шифр!',story:'На двери башни появился пароль. В нём пропала последняя буква. Прочитай слово и выбери нужную букву.',task:'СНЕ_',answers:['Г','К','Т'],correct:0,success:'Верно! Получилось слово «СНЕГ». Тайная дверь открыта!'},
-{title:'Проложи путь к звезде!',story:'До крыши можно добраться только по волшебным платформам. Нажимай числа по порядку — от самого маленького к самому большому.',task:'Найди путь: 1 → 2 → 3 → 4',sequence:[3,1,4,2],success:'Отлично! Искра ловко перепрыгнула по платформам и добралась до крыши!'},
-{title:'Зажги новогоднюю ёлку!',story:'Звезда почти вернулась, но ёлке не хватает пяти волшебных огоньков. Посчитай их и выбери правильный ответ.',task:'Сколько огоньков нужно зажечь?',count:5,answers:['4','5','6'],correct:1,success:'Пять огоньков вспыхнули! Звезда вернулась на верхушку ёлки!'}
+const stories=[
+['Мост между крышами','Морозец уже на соседней крыше! Между нами пропасть. Миша, заряди три энергетических узла — и я смогу развернуть мост. Нажимай на молнии!'],
+['Код ледяной двери','Мы добрались до башни, но дверь заперта. На панели простой код: реши пример, и замок откроется. Я прикрою тебя!'],
+['Выручи напарницу','Ой! Морозец поймал меня в ледяную сеть. Миша, повтори световую последовательность на замке — только не перепутай символы!'],
+['Верни звезду','Вот она, новогодняя звезда! Морозец пытается её заморозить. Дай три мощных электрических импульса, чтобы зарядить звезду!']
 ];
-function begin(){player=$('playerName').value.trim();step=0;showStage();}
-function showStage(){
-$('intro').classList.add('hidden');$('victory').classList.add('hidden');$('stage').classList.remove('hidden');
-const s=stages[step];$('stageLabel').textContent='Испытание '+(step+1)+' из 4';
-document.querySelectorAll('.track i').forEach((x,i)=>x.classList.toggle('done',i<step));
-$('stageArt').innerHTML=art[step];$('stageTitle').textContent=s.title;$('stageStory').textContent=s.story;$('feedback').textContent='';
-const c=$('challenge');c.innerHTML='<div class="task">'+s.task+'</div>';
-if(step===2){route=[];const seq=[2,4,1,3];const box=document.createElement('div');box.className='sequence';seq.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pickRoute(n,b);box.appendChild(b)});c.appendChild(box);}
-else{if(step===3){const row=document.createElement('div');row.className='countrow';row.innerHTML='<span>✨</span><span>✨</span><span>✨</span><span>✨</span><span>✨</span>';c.appendChild(row)}
-const ans=document.createElement('div');ans.className='answers';s.answers.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>pickAnswer(i,b);ans.appendChild(b)});c.appendChild(ans);}
+function progress(){document.querySelectorAll('.track i').forEach((e,i)=>e.classList.toggle('done',i<stage));$('counter').textContent='Эпизод '+(stage+1)+' из 4'}
+function say(t,good=false){$('hint').textContent=t;$('hint').style.color=good?'#9be4c5':'#ffd56e'}
+function next(){stage++;if(stage===4){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('finalLine').textContent=HERO+', ты настоящий супергерой! Париж и Новый год спасены благодаря тебе!';return}render()}
+function render(){progress();$('art').innerHTML=scenes[stage];$('title').textContent=stories[stage][0];$('dialog').innerHTML='<b>Героиня:</b> «'+stories[stage][1]+'»';$('action').innerHTML='';say('');
+if(stage===0){charge=0;$('action').innerHTML='<div class="prompt">Заряди 3 узла ⚡</div><div class="energy"><span id="bar"></span></div><div class="orbs"><button class="orb">⚡</button><button class="orb">⚡</button><button class="orb">⚡</button></div>';$('action').querySelectorAll('.orb').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');charge++;$('bar').style.width=(charge/3*100)+'%';if(charge===3){say('Мост выдвинулся! Прыгаем!',true);setTimeout(next,1100)}})}
+if(stage===1){$('action').innerHTML='<div class="prompt">7 + 5 = ?</div><div class="controls"><button class="choice">11</button><button class="choice">12</button><button class="choice">13</button></div>';$('action').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===1){b.classList.add('good');$('action').querySelectorAll('button').forEach(x=>x.disabled=true);say('Замок щёлкнул! Дверь открыта!',true);setTimeout(next,1100)}else say('Почти! Посчитай ещё раз. Я верю в тебя!')})}
+if(stage===2){sequence=[2,1,3];seqPos=0;$('action').innerHTML='<div class="prompt">Сначала повтори: ★ → ⚡ → ❄</div><div class="symbols"><button class="symbol">★</button><button class="symbol">⚡</button><button class="symbol">❄</button></div>';$('action').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const expected=sequence[seqPos]-1;if(i===expected){b.classList.add('good');seqPos++;if(seqPos===3){say('Сеть исчезла! Ты меня спас!',true);setTimeout(next,1100)}}else{seqPos=0;$('action').querySelectorAll('button').forEach(x=>x.classList.remove('good'));say('Не страшно! Посмотри на подсказку и попробуй снова.')}})}
+if(stage===3){taps=0;$('action').innerHTML='<div class="prompt">Нажми на разряд 3 раза!</div><div class="energy"><span id="bar"></span></div><button class="btn" id="zap">УДАР МОЛНИИ ⚡</button>';$('zap').onclick=()=>{taps++;$('bar').style.width=(taps/3*100)+'%';$('zap').textContent=taps<3?'ЕЩЁ РАЗ! ⚡':'ЗВЕЗДА ЗАГОРЕЛАСЬ! ✨';if(taps===3){say('Получилось! Звезда снова сияет!',true);setTimeout(next,1200)}}}
 }
-function success(){const s=stages[step];$('feedback').textContent=s.success+' ⭐';$('feedback').style.color='#9be3c6';setTimeout(()=>{step++;if(step<4)showStage();else finish()},1250);}
-function pickAnswer(i,b){const s=stages[step];if(i===s.correct){b.classList.add('good');$('challenge').querySelectorAll('button').forEach(x=>x.disabled=true);success()}else{b.classList.add('bad');$('feedback').textContent='Почти! Попробуй ещё раз 🙂';$('feedback').style.color='#ffd56b';setTimeout(()=>b.classList.remove('bad'),400)}}
-function pickRoute(n,b){const expected=route.length+1;if(n===expected){route.push(n);b.classList.add('picked');b.disabled=true;if(route.length===4)success()}else{$('feedback').textContent='Начни с числа 1 и двигайся по порядку!';$('feedback').style.color='#ffd56b';}}
-function finish(){$('stage').classList.add('hidden');$('victory').classList.remove('hidden');$('victoryName').textContent=player?'Ты настоящий герой, '+player+'!':'Ты настоящий герой!';$('victoryLead').textContent=(player?player+', ':'')+'звезда снова сияет, часы идут, а Новый год спасён!';window.scrollTo({top:0,behavior:'smooth'});}
-$('begin').onclick=begin;$('replay').onclick=()=>{$('victory').classList.add('hidden');$('stage').classList.add('hidden');$('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});};
+$('start').onclick=()=>{$('intro').classList.add('hidden');$('game').classList.remove('hidden');stage=0;render()};
+$('again').onclick=()=>{$('finish').classList.add('hidden');$('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})};
 </script></body></html>
