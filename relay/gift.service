@@ -1,0 +1,14 @@
+[Unit]
+Description=Card Factory Telegram relay
+After=network-online.target
+
+[Service]
+WorkingDirectory=/EasySlot/relay
+EnvironmentFile=/EasySlot/.env
+ExecStart=/opt/card-gift/bin/gunicorn --bind 127.0.0.1:8765 app:app
+DynamicUser=yes
+NoNewPrivileges=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
