@@ -90,6 +90,7 @@ body.play-mode{background:radial-gradient(ellipse at 50% 0%,#244c83 0%,#101d40 3
 .catch-piece:active{filter:brightness(1.15)}
 .catch-progress{color:#ffe4a2;font-size:21px;font-weight:900}
 @media(prefers-reduced-motion:reduce){.catch-piece{transition:none}}
+.victory-art{display:block;width:min(100%,440px);height:auto;margin:12px auto 20px;border-radius:22px;box-shadow:0 12px 40px #02081780;object-fit:contain}
 </style>
 </head>
 <body>
@@ -158,11 +159,11 @@ panel('<div class="eyebrow">Третья звезда · Ледяной стад
 panel('<div class="eyebrow">Бонус · Волшебный мяч</div><div class="seal">⚡</div><h2>Матвей, лови мяч!</h2><div class="readable-letter"><p>Ой! Мяч ожил и скачет сам!</p><p>Поймай его 7 раз. Нажимай только на мяч!</p></div><div class="catch-progress" id="catchScore">Поймано: '+catchHits+' / 7</div><div class="catch-arena" id="catchArena"><button class="catch-piece target" data-action="catch" id="catchBall" aria-label="Поймать мяч">⚽</button><button class="catch-piece" data-action="decoy" id="catchGift" aria-label="Подарок">🎁</button><button class="catch-piece" data-action="decoy" id="catchSnow" aria-label="Снежинка">❄️</button></div><div class="feedback" id="feedback" role="status"></div>');
 moveCatch();catchTimer=setInterval(moveCatch,1350);
 }else if(scene===5){
-panel('<div class="eyebrow">Все три звезды зажглись!</div><div class="seal">🏆</div><h2>Ура, Матвей! Мы победили!</h2><div class="finale-art" id="finaleArt" role="img" aria-label="Матвей — герой-футболист"></div><div class="readable-letter"><p class="greeting">Спасибо, мой друг!</p><p>Ты вернул звёзды и спас Новый год!</p><p>А теперь расскажи, о каком подарке ты мечтаешь.</p><div class="letter-sign">Твой Дед Мороз</div></div><label class="wish-label" for="wish">Моё желание</label><textarea id="wish" maxlength="1500" placeholder="Дедушка Мороз, я хочу…"></textarea><p class="muted">Если нужна помощь, позови взрослого.</p>'+button('Отправить письмо','finish')+'<div id="feedback" class="feedback" role="status"></div>');
-$('finaleArt').style.backgroundImage='url("'+asset('poster.webp')+'")';$('wish').value='';
+panel('<div class="eyebrow">Все три звезды зажглись!</div><div class="seal">🏆</div><h2>Ура, Матвей! Мы победили!</h2><div class="readable-letter"><p class="greeting">Спасибо, мой друг!</p><p>Ты вернул звёзды и спас Новый год!</p><p>А теперь расскажи, о каком подарке ты мечтаешь.</p><div class="letter-sign">Твой Дед Мороз</div></div><label class="wish-label" for="wish">Моё желание</label><textarea id="wish" maxlength="1500" placeholder="Дедушка Мороз, я хочу…"></textarea><p class="muted">Если нужна помощь, позови взрослого.</p>'+button('Отправить письмо','finish')+'<div id="feedback" class="feedback" role="status"></div>');
+$('wish').value='';
 }else if(scene===6){
-panel('<div class="eyebrow">С Новым годом, Матвей!</div><div class="seal">🎄</div><h2>Ты настоящий герой!</h2><div class="readable-letter"><p class="greeting">Матвей, это тебе!</p><p>Спасибо за помощь и твоё письмо.</p><p>Желаю тебе новых друзей, весёлых игр и красивых голов!</p><p>Вот твоя грамота. Ты её заслужил!</p><div class="letter-sign">Твой Дед Мороз</div></div><canvas id="cert" class="certificate" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту','download')+button('Сыграть ещё раз','restart','secondary')+'<div class="notice" id="feedback"></div>');
-drawCertificate();
+panel('<div class="eyebrow">С Новым годом, Матвей!</div><div class="seal">🎄</div><h2>Ты настоящий герой!</h2><img class="victory-art" id="victoryArt" alt="Матвей с волшебным кубком, Дедом Морозом и новогодним оленёнком" width="959" height="1200"><div class="readable-letter"><p class="greeting">Матвей, это тебе!</p><p>Спасибо за помощь и твоё письмо.</p><p>Желаю тебе новых друзей, весёлых игр и красивых голов!</p><p>Вот твоя грамота. Ты её заслужил!</p><div class="letter-sign">Твой Дед Мороз</div></div><canvas id="cert" class="certificate" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту','download')+button('Сыграть ещё раз','restart','secondary')+'<div class="notice" id="feedback"></div>');
+$('victoryArt').src=asset('victory.webp');drawCertificate();
 }}
 function stopCatch(){if(catchTimer!==null){clearInterval(catchTimer);catchTimer=null}}
 function moveCatch(){
