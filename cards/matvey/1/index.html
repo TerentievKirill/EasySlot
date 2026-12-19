@@ -96,7 +96,7 @@ body.play-mode{background:radial-gradient(ellipse at 50% 0%,#244c83 0%,#101d40 3
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
-<main class="shell"><div class="music-control hidden" id="musicControl"><span class="music-status" id="musicStatus" role="status"></span><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Включить музыку">🔇 Музыка</button></div><audio id="bgMusic" loop preload="none" aria-hidden="true"></audio><header class="top" id="top"><div class="identity"><img class="avatar" id="avatar" alt="">Матвей</div><div class="counter" id="counter">✦ 0 / 3</div></header><nav class="map" id="map" aria-label="Карта приключения"></nav><section id="stage" class="panel" aria-live="polite"></section></main>
+<main class="shell"><div class="music-control hidden" id="musicControl"><span class="music-status" id="musicStatus" role="status"></span><button class="music-toggle" id="musicToggle" type="button" aria-pressed="true" aria-label="Выключить музыку">🔊 Музыка</button></div><audio id="bgMusic" loop preload="none" aria-hidden="true"></audio><header class="top" id="top"><div class="identity"><img class="avatar" id="avatar" alt="">Матвей</div><div class="counter" id="counter">✦ 0 / 3</div></header><nav class="map" id="map" aria-label="Карта приключения"></nav><section id="stage" class="panel" aria-live="polite"></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -104,29 +104,43 @@ const parent=/\/1(?:\/|\/index\.html)?$/.test(location.pathname);
 const base=new URL(parent?(location.pathname.endsWith('/1')?'./':'../'):'./',location.href);
 const asset=name=>new URL(name,base).href;
 const KEY='heartlab:matvey:2027:v1';
-const MUSIC_KEY='heartlab:matvey:music-enabled';
-const music=$('bgMusic');let musicEnabled=true,musicRequest=0;
-try{musicEnabled=localStorage.getItem(MUSIC_KEY)!=='off'}catch{}
+const music=$('bgMusic');let musicEnabled=true,musicRequest=0,musicFailed=false,musicWaiting=false;
 function musicUI(message=''){
-const playing=!music.paused&&!music.ended;
-const b=$('musicToggle');b.textContent=playing?'🔊 Музыка':'🔇 Музыка';b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',playing?'Выключить музыку':'Включить музыку');$('musicStatus').textContent=message;
+const b=$('musicToggle');
+b.textContent=musicEnabled?'🔊 Музыка':'🔇 Музыка';
+b.setAttribute('aria-pressed',String(musicEnabled));b.setAttribute('aria-label',musicEnabled?'Выключить музыку':'Включить музыку');
+$('musicStatus').textContent=musicEnabled?message:'';
 }
-function musicPreference(enabled){musicEnabled=enabled;try{localStorage.setItem(MUSIC_KEY,enabled?'on':'off')}catch{}}
+function musicError(error,token){
+if(token!==musicRequest||!musicEnabled)return;
+if(error&&error.name==='NotAllowedError'){musicWaiting=true;musicUI('Звук после касания');return}
+if(error&&error.name==='AbortError')return;
+musicFailed=true;musicWaiting=false;musicUI('Музыка пока недоступна');
+}
 function playMusic(){
-if(parent||!musicEnabled)return;
+if(parent||!musicEnabled||musicFailed||!music.paused)return;
 const token=++musicRequest;
 if(!music.getAttribute('src'))music.src=asset('music.mp3');
-music.volume=.18;
-try{Promise.resolve(music.play()).then(()=>{if(token!==musicRequest||!musicEnabled)return;musicUI()}).catch(()=>{if(token===musicRequest&&musicEnabled)musicUI('Музыка пока недоступна')})}catch{musicUI('Музыка пока недоступна')}
+try{music.volume=.18}catch{}
+try{Promise.resolve(music.play()).then(()=>{if(token!==musicRequest||!musicEnabled)return;musicWaiting=false;musicUI()}).catch(error=>musicError(error,token))}catch(error){musicError(error,token)}
 }
 if(!parent){
 $('musicControl').classList.remove('hidden');
 $('musicToggle').addEventListener('click',()=>{
-if(!music.paused||musicEnabled&&music.getAttribute('src')&&!music.error&&music.readyState<2){musicPreference(false);++musicRequest;music.pause();musicUI();return}
-musicPreference(true);playMusic();
+if(musicEnabled){musicEnabled=false;musicWaiting=false;++musicRequest;music.pause();musicUI();return}
+musicEnabled=true;musicFailed=false;musicWaiting=false;
+if(music.error)music.load();
+musicUI();playMusic();
 });
-music.addEventListener('playing',()=>musicUI());music.addEventListener('pause',()=>musicUI());
-music.addEventListener('error',()=>{if(musicEnabled)musicUI('Музыка пока недоступна')});
+function unlockMusic(e){
+if(e.target&&e.target.closest&&e.target.closest('#musicToggle'))return;
+if(e.type==='keydown'&&(e.repeat||e.altKey||e.ctrlKey||e.metaKey||['Escape','Shift','Control','Alt','Meta','Tab'].includes(e.key)))return;
+if(musicEnabled&&!musicFailed&&(musicWaiting||music.paused))playMusic();
+}
+document.addEventListener('click',unlockMusic,true);
+document.addEventListener('keydown',unlockMusic,true);
+music.addEventListener('playing',()=>{musicWaiting=false;musicUI()});
+music.addEventListener('error',()=>{if(musicEnabled){musicFailed=true;musicWaiting=false;musicUI('Музыка пока недоступна')}});
 musicUI();
 }
 const stage=$('stage');let scene=0,stars=0,mathIndex=0,artIndex=0,goals=0,keeper=1,locked=false,result=null,catchHits=0,catchTimer=null,lastCatchSlot=-1;
@@ -206,7 +220,7 @@ const third=rest[Math.floor(Math.random()*rest.length)];
 function kickToward(target){const ball=$('ball');if(!ball)return;const from=ball.getBoundingClientRect(),to=target.getBoundingClientRect();const dx=to.left+to.width/2-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;ball.style.setProperty('--kick-x',dx+'px');ball.style.setProperty('--kick-y',dy+'px');ball.classList.add('kick');}
 function afterWin(message,next){locked=true;feedback(message);setTimeout(()=>{locked=false;next()},1600)}
 stage.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(!el||locked)return;const a=el.dataset.action;const [kind,value]=a.split(':');
-if(a==='start'){playMusic();result=null;go(1)}else if(a==='previous'){playMusic();result=read();stars=3;go(6)}
+if(a==='start'){result=null;go(1)}else if(a==='previous'){result=read();stars=3;go(6)}
 else if(kind==='m'&&scene===1){if(Number(value)!==math[mathIndex].a){feedback(mathHints[mathIndex]);return}afterWin(mathPraise[mathIndex]+' ✨',()=>{mathIndex++;if(mathIndex===math.length){stars++;go(2)}else render()})}
 else if(kind==='a'&&scene===2){if(Number(value)!==art[artIndex].a){feedback(artHints[artIndex]);return}afterWin(artPraise[artIndex]+' ✨',()=>{artIndex++;if(artIndex===art.length){stars++;go(3)}else render()})}
 else if(kind==='g'&&scene===3){const lane=Number(value);kickToward(el);if(lane===keeper){afterWin('Ой, снеговик поймал мяч! Ничего, попробуем в другой угол.',()=>{keeper=(keeper+1)%3;render()});return}el.classList.add('scored');afterWin(['Го-о-ол! Молодец, Матвей! ⚽','Вот это удар! Уже два гола! ⚽','Ура-а-а! Третья звезда зажглась! ⚽'][goals],()=>{goals++;if(goals===3){stars++;catchHits=0;lastCatchSlot=-1;go(4)}else{keeper=(keeper+2)%3;render()}})}
@@ -259,7 +273,7 @@ async function download(){const c=await (certPromise||drawCertificate());if(!c)r
 function celebrate(){const box=document.createElement('div');box.className='confetti';for(let i=0;i<35;i++){let x=document.createElement('i');x.style.left=Math.random()*100+'%';x.style.background=['#ffd35c','#9ef3ca','#85d7ff','#ff9393'][i%4];x.style.animationDelay=Math.random()*.6+'s';box.append(x)}document.body.append(box);setTimeout(()=>box.remove(),3000)}
 for(let i=0;i<22;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=8+Math.random()*12+'px';f.style.animationDuration=7+Math.random()*12+'s';f.style.animationDelay=-Math.random()*17+'s';$('snow').append(f)}
 $('avatar').src=asset('smile.webp');
-if(parent){parentView();window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)parentView()});window.addEventListener('pageshow',e=>{if(e.persisted)parentView()})}else{render()}
+if(parent){parentView();window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)parentView()});window.addEventListener('pageshow',e=>{if(e.persisted)parentView()})}else{render();playMusic()}
 </script>
 </body>
 </html>
