@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Матвей и новогодний кубок</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda83;--ink:#09152b;--mint:#a8f4d0}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 18% 0%,#225879 0,transparent 48%),radial-gradient(ellipse at 90% 10%,#32574c 0,transparent 42%),linear-gradient(160deg,#07152e,#101f3d 56%,#071527);color:#f8f4e9;font:500 16px/1.5 system-ui,-apple-system,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.48;cursor:default}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.flake{position:absolute;top:-20px;color:white;opacity:.45;animation:fall linear infinite}@keyframes fall{to{transform:translate(30px,110vh) rotate(130deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flake{display:none}}
+.shell{max-width:590px;margin:auto;padding:12px 14px max(24px,env(safe-area-inset-bottom));position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 14px}.identity{display:flex;align-items:center;gap:9px;font-weight:800}.avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}.counter{color:var(--gold);font-size:14px;font-weight:800;white-space:nowrap}.map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.node{border:1px solid #ffffff25;border-radius:14px;padding:7px 2px;text-align:center;background:#122440;color:#b8c9dc;font-size:10px}.node span{display:block;font-size:23px}.node.active{border-color:var(--gold);color:var(--gold);background:#544322}.node.done{background:#155149;color:var(--mint);border-color:#70c9b4}
+.panel{background:linear-gradient(150deg,#172c4aef,#0b1a34f5);border:1px solid #d1b47780;border-radius:28px;box-shadow:0 22px 70px #0007,inset 0 1px #ffffff14;text-align:center;padding:clamp(16px,4vw,27px);animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Georgia,serif;font-weight:normal;color:var(--gold);line-height:1.12;margin:10px 0 14px;font-size:clamp(29px,6.5vw,43px)}h2{font-size:clamp(26px,6vw,34px)}p{margin:10px 0}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:var(--gold)}.muted{color:#b5c6d9;font-size:13px}.hero{display:block;margin:15px auto;width:138px;height:150px;object-fit:cover;border:3px solid var(--gold);border-radius:45% 45% 18px 18px;box-shadow:0 0 35px #ffd78044}.seal{font-size:62px;line-height:1.15;filter:drop-shadow(0 0 16px #ffce5d55)}.primary,.secondary,.choice{border:1px solid #ffda83aa;border-radius:15px;padding:13px 16px;min-height:48px;font-weight:800;color:#18233b;background:linear-gradient(145deg,#ffe9a3,#efb54d);box-shadow:0 5px 14px #0003}.primary{display:block;width:100%;margin-top:17px}.secondary,.choice{background:#203752;color:#fff;border-color:#839ab760;box-shadow:none}.secondary{width:100%;margin-top:10px}.choice:active,.primary:active{transform:scale(.97)}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}.feedback{min-height:26px;color:var(--gold);font-weight:700;margin:8px 0}.story{background:#09182c9c;border-left:3px solid #e5bd6c;border-radius:6px 14px 14px 6px;padding:12px 14px;text-align:left;font-size:15px}.math{font-size:clamp(26px,8vw,40px);font-weight:900;letter-spacing:1px;color:var(--gold);margin:20px 0 10px}.step{font-size:12px;color:#c3d7e5}.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.swatch{min-height:55px;border-radius:14px;border:2px solid #ffffff78;color:#06142b;font-weight:900;font-size:12px;text-shadow:0 1px #fff6}.pattern{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px 0}.tile{width:41px;height:48px;border-radius:12px;display:grid;place-items:center;border:2px solid #fff8;font-size:25px;color:#0e1b2e;font-weight:900}.field{position:relative;background:repeating-linear-gradient(90deg,#216a50 0 20%,#28765b 20% 40%);border:2px solid #b9efcb;border-radius:20px;padding:14px 12px 12px;margin:15px 0;overflow:hidden}.goal{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border:4px solid #e6f4f1;border-bottom:0;border-radius:9px 9px 0 0;background:repeating-linear-gradient(0deg,transparent 0 14px,#ffffff32 14px 15px),repeating-linear-gradient(90deg,transparent 0 14px,#ffffff32 14px 15px),#122c38;padding:8px}.lane{height:86px;border:1px dashed #e1ffed88;background:#ffffff10;border-radius:9px;color:white;font-size:30px;display:grid;place-items:center}.lane.open{background:#c7f9d220}.lane.scored{background:#f4d16c66}.pitchball{font-size:38px;margin:10px auto 0}.pitchball.kick{animation:kick .3s ease-out}@keyframes kick{to{transform:translateY(-80px) scale(.3);opacity:0}}
+textarea{display:block;width:100%;min-height:130px;border:1px solid #d5b777;border-radius:14px;padding:13px;background:#f9efdc;color:#1c3045;resize:vertical;user-select:text}.letter{background:#fff0d0;border:2px solid #e2b65f;color:#28384a;border-radius:18px;padding:18px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}.certificate{width:100%;height:auto;display:block;border-radius:14px;margin:16px 0;background:#f9ebcf}.notice{color:#ffe39b;font-size:13px;margin:12px 0}.hidden{display:none!important}.smalllink{color:#c7d7e7;text-decoration:underline;background:none;border:0;padding:12px;font-size:13px}.confetti{position:fixed;pointer-events:none;inset:0;z-index:9}.confetti i{position:absolute;top:-20px;width:8px;height:14px;animation:fall 2s linear forwards}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main class="shell"><header class="top" id="top"><div class="identity"><img class="avatar" id="avatar" alt="">Матвей</div><div class="counter" id="counter">✦ 0 / 3</div></header><nav class="map" id="map" aria-label="Карта приключения"></nav><section id="stage" class="panel" aria-live="polite"></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const parent=/\/1(?:\/|\/index\.html)?$/.test(location.pathname);
+const base=new URL(parent?(location.pathname.endsWith('/1')?'./':'../'):'./',location.href);
+const asset=name=>new URL(name,base).href;
+const KEY='heartlab:matvey:2027:v1';
+const stage=$('stage');let scene=0,stars=0,mathIndex=0,artIndex=0,goals=0,keeper=1,locked=false,result=null;
+const steps=[['✉️','Письмо'],['🔢','Числа'],['🎨','Мастерская'],['⚽','Стадион']];
+const math=[{q:'7 × 8',a:56,o:[48,56,54,64]},{q:'1 750 + 2 480',a:4230,o:[4130,4330,4230,4220]},{q:'4 600 − 1 275',a:3325,o:[3425,3325,3375,3225]}];
+const colors=[{name:'Красный',v:'#ff7676',emoji:'✦'},{name:'Золотой',v:'#ffd35c',emoji:'●'},{name:'Голубой',v:'#80d9ff',emoji:'◆'}];
+const art=[{seq:[0,1,0,1,0],a:1},{seq:[2,2,0,2,2],a:0},{seq:[0,1,2,0,1],a:2}];
+const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.complete===true&&typeof v.wish==='string'?v:null}catch{return null}};
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch{return false}}
+function go(n){scene=n;render()}
+function header(){ $('counter').textContent='✦ '+stars+' / 3';$('map').innerHTML=steps.map((s,i)=>'<div class="node '+(scene===i?'active':scene>i?'done':'')+'"><span>'+s[0]+'</span>'+s[1]+'</div>').join('')}
+function button(label,action,cls='primary'){return '<button type="button" class="'+cls+'" data-action="'+action+'">'+label+'</button>'}
+function photo(name,cls,alt){let img=new Image();img.className=cls;img.alt=alt;img.src=asset(name);return img}
+function insertPhoto(name){const target=$('portrait');if(target)target.replaceWith(photo(name,'hero','Матвей'))}
+function panel(html){stage.innerHTML=html;stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';window.scrollTo(0,0)}
+function feedback(t){const el=$('feedback');if(el)el.textContent=t}
+function render(){
+header();
+if(scene===0){
+panel('<div class="eyebrow">Особое поручение · Новый год 2027</div><div class="seal">✉️</div><h1>Матвей, тебя ждёт<br>Дед Мороз!</h1><div id="portrait"></div><div class="story">Здравствуй, Матвей! Слышал, ты здорово считаешь, рисуешь и моделируешь, а ещё мечтаешь стать футболистом. У меня как раз беда: три звезды новогоднего кубка погасли, и стадион волшебства остался без света. Нужен настоящий мастер!</div>'+button('Открыть волшебный маршрут','start')+(read()?button('Посмотреть свою грамоту','previous','secondary'):''));
+insertPhoto('portrait.webp');
+}else if(scene===1){
+const m=math[mathIndex];panel('<div class="eyebrow">Испытание 1 · Башня чисел</div><div class="seal">🔐</div><h2>Разбуди счётную машину</h2><p>Эльфы забыли три кода. Говорят, ты уже знаешь таблицу умножения и умеешь считать до пяти тысяч. Помоги открыть замки!</p><div class="step">Замок '+(mathIndex+1)+' из 3</div><div class="math">'+m.q+' = ?</div><div class="choices">'+m.o.map(n=>button(n,'m:'+n,'choice')).join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
+}else if(scene===2){
+const a=art[artIndex];panel('<div class="eyebrow">Испытание 2 · Мастерская</div><div class="seal">🎨</div><h2>Собери волшебную гирлянду</h2><p>Метель перепутала детали. Как настоящий художник и моделист, найди закономерность и поставь недостающую деталь.</p><div class="step">Модель '+(artIndex+1)+' из 3</div><div class="pattern">'+a.seq.map(i=>'<span class="tile" style="background:'+colors[i].v+'">'+colors[i].emoji+'</span>').join('')+'<span class="tile" style="background:#ffffff25;color:white">?</span></div><div class="swatches">'+colors.map((c,i)=>'<button class="swatch" style="background:'+c.v+'" data-action="a:'+i+'">'+c.emoji+'<br>'+c.name+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
+}else if(scene===3){
+panel('<div class="eyebrow">Испытание 3 · Ледяной стадион</div><div class="seal">🏟️</div><h2>Забей три волшебных гола!</h2><p>Снеговик-вратарь закрывает одну часть ворот. Нажми на свободную часть, чтобы ударить мячом.</p><div class="step">Голы: '+goals+' / 3</div><div class="field"><div class="goal">'+[0,1,2].map(i=>'<button aria-label="'+['Левый угол','Центр','Правый угол'][i]+'" class="lane '+(i===keeper?'':'open')+'" data-action="g:'+i+'">'+(i===keeper?'⛄':'✧')+'</button>').join('')+'</div><div class="pitchball" id="ball">⚽</div></div><div class="feedback" id="feedback" role="status"></div>');
+}else if(scene===4){
+panel('<div class="eyebrow">Все три звезды найдены!</div><div class="seal">🏆</div><h2>Кубок засиял!</h2><div id="portrait"></div><div class="story">Матвей, ты справился! Ты показал, как здорово умеешь думать, замечать красоту и действовать точно. Я верю, что твоя мечта о футболе поможет тебе открывать ещё много новых побед. А теперь расскажи, что ты хотел бы получить на Новый год.</div><p><label for="wish">Моё письмо Деду Морозу</label></p><textarea id="wish" maxlength="1500" placeholder="Дорогой Дедушка Мороз, я хочу…"></textarea><div class="muted">Можно написать самому или попросить взрослых помочь.</div>'+button('Запечатать письмо и получить грамоту','finish')+'<div id="feedback" class="feedback" role="status"></div>');
+insertPhoto('dress.webp');$('wish').value=result?.wish||'';
+}else if(scene===5){
+panel('<div class="eyebrow">С Новым годом, Матвей!</div><div class="seal">🎄</div><h2>Чемпион новогодних чудес</h2><p>Дед Мороз награждает тебя за смекалку, творчество и спортивный дух. Пусть 2027 год принесёт радость и новые победы!</p><canvas id="cert" class="certificate" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту','download')+button('Пройти приключение ещё раз','restart','secondary')+'<div class="notice" id="feedback"></div>');
+drawCertificate();
+}}
+function afterWin(message,next){locked=true;feedback(message);setTimeout(()=>{locked=false;next()},650)}
+stage.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(!el||locked)return;const a=el.dataset.action;const [kind,value]=a.split(':');
+if(a==='start'){go(1)}else if(a==='previous'){result=read();stars=3;go(5)}
+else if(kind==='m'&&scene===1){if(Number(value)!==math[mathIndex].a){feedback('Почти! Попробуй ещё раз.');return}afterWin('Замок открыт! ✨',()=>{mathIndex++;if(mathIndex===math.length){stars++;go(2)}else render()})}
+else if(kind==='a'&&scene===2){if(Number(value)!==art[artIndex].a){feedback('Посмотри, как повторяются детали.');return}afterWin('Отличная работа! ✨',()=>{artIndex++;if(artIndex===art.length){stars++;go(3)}else render()})}
+else if(kind==='g'&&scene===3){const lane=Number(value);if(lane===keeper){afterWin('Снеговик отбил мяч! Попробуй ещё.',()=>{keeper=(keeper+1)%3;render()});return}el.classList.add('scored');$('ball').classList.add('kick');afterWin('ГОООЛ! ⚽',()=>{goals++;if(goals===3){stars++;go(4)}else{keeper=(keeper+2)%3;render()}})}
+else if(a==='finish'&&scene===4){const wish=$('wish').value.trim();if(!wish){feedback('Напиши хотя бы одно желание.');$('wish').focus();return}result={wish,complete:true,completedAt:new Date().toISOString()};const saved=save(result);go(5);celebrate();if(!saved)feedback('Браузер не разрешил сохранить письмо. Покажи его взрослым до закрытия страницы.');}
+else if(a==='download'){download()}
+else if(a==='restart'){stars=mathIndex=artIndex=goals=0;keeper=1;locked=false;go(0)}
+});
+function parentView(){
+$('top').classList.add('hidden');$('map').classList.add('hidden');result=read();
+panel('<div class="eyebrow">Для родителей · Матвей</div><h2>Письмо и грамота</h2>'+(result?'<p>Матвей завершил новогоднее приключение. Вот его желание:</p><div class="letter" id="savedWish"></div><canvas class="certificate" id="cert" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту PNG','download')+button('Скопировать желание','copy','secondary'):'<div class="story">Пока нет сохранённого письма. Откройте эту страницу после прохождения игры на том же устройстве и в том же браузере.</div>')+'<p class="muted">Письмо хранится только в этом браузере, не отправляется на сервер. Режим инкогнито и очистка данных могут его удалить.</p><button class="smalllink" id="back">← Вернуться к открытке</button><div id="feedback" class="notice" role="status"></div>');
+if(result){$('savedWish').textContent=result.wish;drawCertificate()}
+$('back').onclick=()=>location.assign(base.href);
+}
+stage.addEventListener('click',async e=>{if(e.target.closest('[data-action="copy"]')&&parent&&result){try{await navigator.clipboard.writeText(result.wish);feedback('Желание скопировано.')}catch{feedback('Не удалось скопировать автоматически. Выделите текст письма вручную.')}}});
+let certPromise=null;
+function drawCertificate(){
+const c=$('cert');if(!c)return Promise.resolve(null);const ctx=c.getContext('2d');
+function paint(img){
+const g=ctx.createLinearGradient(0,0,1200,850);g.addColorStop(0,'#fff7df');g.addColorStop(1,'#e8d2a1');ctx.fillStyle=g;ctx.fillRect(0,0,1200,850);
+ctx.fillStyle='#12364a';ctx.fillRect(24,24,1152,802);ctx.fillStyle='#fdf1d2';ctx.fillRect(39,39,1122,772);ctx.strokeStyle='#b58b38';ctx.lineWidth=3;ctx.strokeRect(58,58,1084,734);ctx.strokeRect(68,68,1064,714);
+ctx.textAlign='center';function t(s,y,size,color='#16394a',font='Georgia'){ctx.fillStyle=color;ctx.font='bold '+size+'px '+font;ctx.fillText(s,600,y)}
+for(const x of [100,1100])for(const y of [103,747]){ctx.fillStyle='#a67b2e';ctx.font='40px Georgia';ctx.fillText('✦',x,y)}
+t('ВЕЛИКИЙ НОВОГОДНИЙ КУБОК',122,23,'#916a2a','sans-serif');t('ГРАМОТА',207,76);t('Чемпион новогодних чудес',261,34,'#916a2a');
+ctx.save();ctx.beginPath();ctx.arc(600,372,85,0,Math.PI*2);ctx.clip();ctx.fillStyle='#183a50';ctx.fillRect(515,287,170,170);if(img){const s=Math.min(img.width,img.height);ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,515,287,170,170)}ctx.restore();ctx.strokeStyle='#b58b38';ctx.lineWidth=5;ctx.beginPath();ctx.arc(600,372,87,0,Math.PI*2);ctx.stroke();
+t('Матвей',535,68);t('За смекалку, творчество и спортивный дух',592,28);t('Три волшебные звезды зажжены!',634,27,'#916a2a');t('✦    ✦    ✦',688,32,'#ad7d27');t('Дед Мороз  ·  Новый год 2027',744,26,'#16394a');
+}
+paint(null);certPromise=new Promise(resolve=>{const img=new Image();img.onload=()=>{paint(img);resolve(c)};img.onerror=()=>resolve(c);img.src=asset('dress.webp')});return certPromise
+}
+async function download(){const c=await (certPromise||drawCertificate());if(!c)return;c.toBlob(blob=>{if(!blob){feedback('Не получилось сохранить изображение.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='matvey-gramota-2027.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)},'image/png')}
+function celebrate(){const box=document.createElement('div');box.className='confetti';for(let i=0;i<35;i++){let x=document.createElement('i');x.style.left=Math.random()*100+'%';x.style.background=['#ffd35c','#9ef3ca','#85d7ff','#ff9393'][i%4];x.style.animationDelay=Math.random()*.6+'s';box.append(x)}document.body.append(box);setTimeout(()=>box.remove(),3000)}
+for(let i=0;i<22;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=8+Math.random()*12+'px';f.style.animationDuration=7+Math.random()*12+'s';f.style.animationDelay=-Math.random()*17+'s';$('snow').append(f)}
+$('avatar').src=asset('portrait.webp');
+if(parent){parentView()}else{render()}
+</script>
+</body>
+</html>
