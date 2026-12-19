@@ -47,6 +47,49 @@ body.letter-mode{background:radial-gradient(ellipse at 50% 0%,#244c83 0%,#101d40
 .intro .secondary{max-width:480px;margin:12px auto;background:transparent}
 @media(min-width:760px){.intro{padding-top:24px}.intro h1 strong{display:inline;margin-right:7px}.intro h1{margin-bottom:24px}.intro-layout{max-width:980px;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:24px}.poster-visual{max-width:410px}.intro .start-cta{max-width:100%}.letter-side{align-self:center}}
 @media(max-width:350px){.letter-mode .shell{padding-left:10px;padding-right:10px}.readable-letter{padding:16px}.intro h1{font-size:28px}}
+
+/* One uninterrupted crop from the original artwork; no split or mirror. */
+.poster-visual{max-width:292px;aspect-ratio:.515;max-height:none}
+.poster-matvey{inset:0;width:100%;background-size:auto 100%;background-position:left center;mask-image:none;-webkit-mask-image:none}
+.poster-stars{left:83%;top:12%}
+@media(min-width:760px){.poster-visual{max-width:330px}}
+/* The same cream paper, blue ink and large reading type throughout the story. */
+body.play-mode{background:radial-gradient(ellipse at 50% 0%,#244c83 0%,#101d40 38%,#060c1d 100%);background-attachment:fixed}
+.play-mode .shell{max-width:640px}
+.play-mode .map{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.play-mode .node{font-size:clamp(10px,2.8vw,12px);padding:7px 1px;overflow-wrap:anywhere}
+.play-mode .node span{font-size:21px}
+.play-mode .panel{padding:clamp(12px,3vw,23px);background:linear-gradient(150deg,#152c51f5,#0d1c38f5);border:1px solid #e7c88966}
+.play-mode .eyebrow{font-size:clamp(12px,3.4vw,15px);letter-spacing:.07em;color:#f6d38b}
+.play-mode .seal{font-size:48px;margin:8px 0;line-height:1.05}
+.play-mode h2{font-family:'Nunito',system-ui,sans-serif;font-size:clamp(26px,7vw,35px);font-weight:900;line-height:1.15;color:#fff1d1;margin:12px 0 16px;text-wrap:balance}
+.play-mode .readable-letter{padding:clamp(14px,4vw,23px);border-radius:20px;margin:12px 0 16px;box-shadow:0 7px 20px #02081745}
+.play-mode .readable-letter p{font-size:clamp(21px,5.7vw,25px);line-height:1.42;font-weight:700;margin:0 0 12px}
+.play-mode .readable-letter p:last-child{margin-bottom:0}
+.play-mode .readable-letter .greeting{font-size:clamp(25px,6.5vw,31px);font-weight:900}
+.play-mode .step{font-size:17px;font-weight:800;color:#e7eefe;margin:10px 0}
+.play-mode .math{font-size:clamp(31px,8.5vw,46px);margin:10px 0}
+.play-mode .choice,.play-mode .primary,.play-mode .secondary{font-size:clamp(19px,5vw,23px);min-height:58px;border-radius:16px}
+.play-mode .choice{background:#fff8e9;color:#142c4a;border-color:#e7c889;font-weight:900}
+.play-mode .primary{background:linear-gradient(125deg,#fff1b7,#f0c366 48%,#d99b38);box-shadow:0 8px 24px #e3b54c44}
+.play-mode .feedback{font-size:clamp(19px,4.8vw,22px);line-height:1.4;color:#ffe5a4;margin:13px 0;min-height:0}
+.play-mode .feedback:empty{display:none}
+.play-mode .swatch{font-size:clamp(14px,3.9vw,17px);min-height:66px}
+.play-mode .swatch span{font-size:27px;line-height:1}
+.play-mode .pattern{gap:5px;flex-wrap:nowrap}
+.play-mode .tile{width:clamp(33px,10vw,48px);height:50px;flex-shrink:0}
+.play-mode .wish-label{display:block;text-align:left;font-weight:900;color:#fff1d1;font-size:22px;margin:14px 0 9px}
+.play-mode textarea{font-size:22px;font-weight:700;line-height:1.4;min-height:145px}
+.play-mode .muted,.play-mode .notice{font-size:17px;line-height:1.4}
+.play-mode .letter-sign{font-size:20px}
+.finale-art{position:relative;overflow:hidden;margin:12px auto 16px;border-radius:20px;width:min(100%,300px);aspect-ratio:.515;background-size:auto 100%;background-position:left center;background-repeat:no-repeat;box-shadow:0 9px 30px #030b1d80}
+.catch-arena{position:relative;overflow:hidden;isolation:isolate;min-height:248px;height:clamp(248px,69vw,320px);border:2px solid #b9dcf5;border-radius:22px;background:radial-gradient(ellipse at 50% 5%,#4176a6,#1b416f 55%,#102444);margin:12px 0;box-shadow:inset 0 0 40px #0c1b3b70}
+.catch-arena::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 15%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 65% 72%,#ffe6a4aa 0 2px,transparent 3px);background-size:31px 33px,63px 55px}
+.catch-piece{position:absolute;z-index:1;display:grid;place-items:center;width:clamp(60px,18vw,77px);height:clamp(60px,18vw,77px);border-radius:50%;transform:translate(-50%,-50%);font-size:clamp(35px,10vw,47px);border:1px solid #b5d2f480;background:#234c76;box-shadow:0 5px 15px #0004;transition:left .24s ease,top .24s ease;touch-action:manipulation;padding:0;line-height:1}
+.catch-piece.target{background:radial-gradient(circle,#fff7d1,#e9b747);border:2px solid #ffe6a6;box-shadow:0 0 22px #ffc84d99}
+.catch-piece:active{filter:brightness(1.15)}
+.catch-progress{color:#ffe4a2;font-size:21px;font-weight:900}
+@media(prefers-reduced-motion:reduce){.catch-piece{transition:none}}
 </style>
 </head>
 <body>
@@ -59,17 +102,17 @@ const parent=/\/1(?:\/|\/index\.html)?$/.test(location.pathname);
 const base=new URL(parent?(location.pathname.endsWith('/1')?'./':'../'):'./',location.href);
 const asset=name=>new URL(name,base).href;
 const KEY='heartlab:matvey:2027:v1';
-const stage=$('stage');let scene=0,stars=0,mathIndex=0,artIndex=0,goals=0,keeper=1,locked=false,result=null;
-const steps=[['✉️','Письмо'],['🔢','Числа'],['🎨','Мастерская'],['⚽','Стадион']];
+const stage=$('stage');let scene=0,stars=0,mathIndex=0,artIndex=0,goals=0,keeper=1,locked=false,result=null,catchHits=0,catchTimer=null,lastCatchSlot=-1;
+const steps=[['✉️','Письмо'],['🔢','Числа'],['🎨','Мастерская'],['⚽','Стадион'],['✨','Бонус']];
 const math=[{q:'7 × 8',a:56,o:[48,56,54,64]},{q:'1 750 + 2 480',a:4230,o:[4130,4330,4230,4220]},{q:'4 600 − 1 275',a:3325,o:[3425,3325,3375,3225]}];
-const mathTalk=['Вот и первый замок! Эльфы перепутали цифры. Я слышал, ты уже знаешь таблицу умножения. Давай попробуем подобрать код!','Ура, один замок открыт! А теперь нужно сложить два больших числа. Не спеши, я рядом.','Остался последний замочек! Тут пригодится вычитание. Давай разберёмся вместе.'];
+const mathTalk=['Матвей, эльфы забыли код. Реши пример и открой замок!','Первый замок открыт! Теперь сложим два числа.','Остался один замок. Давай решим пример!'];
 const mathHints=['Давай вспомним: 7 × 7 = 49. Прибавь ещё 7.','Давай по частям: сначала прибавь 2 000, потом 480.','Попробуй сначала отнять 1 000, потом 275.'];
 const mathPraise=['Получилось, Матвей! Первый замок открыт!','Здорово! Уже два замка открыты!','Вот это да! Первая звезда наша!'];
-const artTalk=['Матвей, посмотри, что натворила метель! Перемешала детали гирлянды. Ты ведь любишь рисовать и моделировать. Давай подберём недостающую деталь.','Красиво получилось! Смотри, у этой гирлянды другой узор. Какую деталь поставим следующей?','Осталась одна гирлянда. Присмотрись, в каком порядке повторяются цвета.'];
+const artTalk=['Матвей, метель сломала гирлянду. Найди деталь, которой не хватает!','Красиво! А какая деталь нужна здесь?','Осталась одна гирлянда. Продолжи узор!'];
 const artHints=['Смотри: красная, золотая, красная… Что идёт дальше?','Две голубые детали, потом красная. Эта тройка повторяется.','Сравни первые три детали с последними двумя. Какой не хватает?'];
 const artPraise=['Точно! Смотри, как красиво!','Здорово придумал! Ещё одна гирлянда готова.','Ура, всё сияет! Вторая звезда наша!'];
 const colors=[{name:'Красный',v:'#ff7676',emoji:'✦'},{name:'Золотой',v:'#ffd35c',emoji:'●'},{name:'Голубой',v:'#80d9ff',emoji:'◆'}];
-const footballTalk=['А вот и футбол! Я знаю, как ты мечтаешь стать футболистом. Снеговик встал в ворота, но две части ворот свободны. Выбери снежинку, и мяч полетит туда. Нам нужно три гола!','Отличный удар, Матвей! Посмотри, куда переместился вратарь. Куда теперь лучше пробить?','Ещё один гол — и последняя звезда засияет! Прицеливайся, я за тебя болею!'];
+const footballTalk=['Матвей, пора играть в футбол! Нажми на снежинку. Забей три гола!','Отличный удар! Найди свободную часть ворот.','Ещё один гол! Я за тебя болею!'];
 const art=[{seq:[0,1,0,1,0],a:1},{seq:[2,2,0,2,2],a:0},{seq:[0,1,2,0,1],a:2}];
 function normalizeHistory(value){const entries=Array.isArray(value)?value:value?[value]:[];return entries.filter(v=>v&&v.complete===true&&typeof v.wish==='string'&&v.wish.trim());}
 function readHistory(){try{return normalizeHistory(JSON.parse(localStorage.getItem(KEY)))}catch{return []}}
@@ -83,21 +126,21 @@ function insertPhoto(name){const target=$('portrait');if(target){const card=docu
 function panel(html){stage.innerHTML=html;stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';window.scrollTo(0,0)}
 function feedback(t){const el=$('feedback');if(el)el.textContent=t}
 function render(){
-document.body.classList.toggle('letter-mode',scene===0&&!parent);
+stopCatch();document.body.classList.toggle('letter-mode',scene===0&&!parent);document.body.classList.toggle('play-mode',scene>0&&!parent);
 header();
 if(scene===0){
 panel(`<article class="intro">
 <div class="intro-mark">Письмо из волшебной резиденции Деда Мороза</div>
 <h1><strong>Матвей,</strong> у меня для тебя особая просьба!</h1>
 <div class="intro-layout">
-<div id="posterArt" class="poster-visual" role="img" aria-label="Матвей в полный рост в образе мультяшного футболиста, рядом Дед Мороз и волшебный кубок">
-<div class="poster-pane poster-matvey" aria-hidden="true"></div><div class="poster-pane poster-frost" aria-hidden="true"></div><span class="poster-stars" aria-hidden="true">✦</span>
+<div id="posterArt" class="poster-visual" role="img" aria-label="Матвей в полный рост в образе мультяшного футболиста у снежной резиденции">
+<div class="poster-pane poster-matvey" aria-hidden="true"></div><span class="poster-stars" aria-hidden="true">✦</span>
 </div>
 <div class="letter-side">
 <div class="readable-letter">
 <p class="greeting">Привет, Матвей!</p>
 <p>У меня беда. Эльфы сломали волшебный кубок. Пропали <strong>три звезды!</strong></p>
-<p>Я знаю, ты отлично считаешь, любишь рисовать, мастерить и играть в футбол.</p>
+<p>Я знаю, ты отлично считаешь, любишь рисовать, мастерить и мечтаешь стать футболистом.</p>
 <div class="letter-stars" aria-hidden="true">★ ★ ★</div>
 <p class="ask">Помоги мне вернуть звёзды и спасти Новый год!</p>
 <div class="letter-sign">Твой Дед Мороз</div>
@@ -106,28 +149,45 @@ panel(`<article class="intro">
 `+(read()?button('Посмотреть свою грамоту','previous','secondary'):'')+'</div></div></article>');
 $('posterArt').style.setProperty('--poster-image','url("'+asset('poster.webp')+'")');
 }else if(scene===1){
-const m=math[mathIndex];panel('<div class="eyebrow">Первая звезда · Башня чисел</div><div class="seal">🔐</div><h2>Матвей, поможешь открыть замки?</h2><p>'+mathTalk[mathIndex]+'</p><div class="step">Замок '+(mathIndex+1)+' из 3</div><div class="math">'+m.q+' = ?</div><div class="choices">'+m.o.map(n=>button(n,'m:'+n,'choice')).join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
+const m=math[mathIndex];panel('<div class="eyebrow">Первая звезда · Башня чисел</div><div class="seal">🔐</div><h2>Матвей, поможешь открыть замки?</h2><div class="readable-letter"><p>'+mathTalk[mathIndex]+'</p></div><div class="step">Замок '+(mathIndex+1)+' из 3</div><div class="math">'+m.q+' = ?</div><div class="choices">'+m.o.map(n=>button(n,'m:'+n,'choice')).join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
 }else if(scene===2){
-const a=art[artIndex];panel('<div class="eyebrow">Вторая звезда · Мастерская</div><div class="seal">🎨</div><h2>Зажжём гирлянды вместе!</h2><p>' +artTalk[artIndex]+ '</p><div class="step">Модель '+(artIndex+1)+' из 3</div><div class="pattern">'+a.seq.map(i=>'<span class="tile" style="background:'+colors[i].v+'">'+colors[i].emoji+'</span>').join('')+'<span class="tile" style="background:#ffffff25;color:white">?</span></div><div class="swatches">'+colors.map((c,i)=>'<button class="swatch" style="background:'+c.v+'" data-action="a:'+i+'">'+c.emoji+'<br>'+c.name+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
+const a=art[artIndex];panel('<div class="eyebrow">Вторая звезда · Мастерская</div><div class="seal">🎨</div><h2>Зажжём гирлянды вместе!</h2><div class="readable-letter"><p>'+artTalk[artIndex]+'</p></div><div class="step">Модель '+(artIndex+1)+' из 3</div><div class="pattern">'+a.seq.map(i=>'<span class="tile" style="background:'+colors[i].v+'">'+colors[i].emoji+'</span>').join('')+'<span class="tile" style="background:#ffffff25;color:white">?</span></div><div class="swatches">'+colors.map((c,i)=>'<button class="swatch" style="background:'+c.v+'" data-action="a:'+i+'"><span>'+c.emoji+'</span><br>'+c.name+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div>');
 }else if(scene===3){
-panel('<div class="eyebrow">Третья звезда · Ледяной стадион</div><div class="seal">🏟️</div><h2>Матвей, твой выход!</h2><p>'+footballTalk[goals]+'</p><div class="step">Голы: '+goals+' / 3</div><div class="field"><div class="goal">'+[0,1,2].map(i=>'<button aria-label="'+['Левый угол','Центр','Правый угол'][i]+'" class="lane '+(i===keeper?'':'open')+'" data-action="g:'+i+'">'+(i===keeper?'⛄':'❄')+'</button>').join('')+'</div><div class="pitchball" id="ball">⚽</div></div><div class="feedback" id="feedback" role="status"></div>');
+panel('<div class="eyebrow">Третья звезда · Ледяной стадион</div><div class="seal">🏟️</div><h2>Матвей, твой выход!</h2><div class="readable-letter"><p>'+footballTalk[goals]+'</p></div><div class="step">Голы: '+goals+' / 3</div><div class="field"><div class="goal">'+[0,1,2].map(i=>'<button aria-label="'+['Левый угол','Центр','Правый угол'][i]+'" class="lane '+(i===keeper?'':'open')+'" data-action="g:'+i+'">'+(i===keeper?'⛄':'❄')+'</button>').join('')+'</div><div class="pitchball" id="ball">⚽</div></div><div class="feedback" id="feedback" role="status"></div>');
 }else if(scene===4){
-panel('<div class="eyebrow">Все три звезды зажглись!</div><div class="seal">🏆</div><h2>Ура, Матвей! Мы сделали это!</h2><div class="welcome"><div id="portrait"></div><p>Посмотри, как сияет наш кубок! Спасибо тебе, мой напарник!</p></div><div class="story">Знаешь, что мне особенно понравилось? Ты здорово справился с числами, собрал гирлянды и забил целых три гола. С тобой было так интересно играть!<br><br>А теперь давай поговорим о тебе. О каком подарке ты мечтаешь? Напиши мне, пожалуйста, своё новогоднее желание.</div><p><label for="wish">Моё письмо Деду Морозу</label></p><textarea id="wish" maxlength="1500" placeholder="Дорогой Дедушка Мороз, я хочу…"></textarea><div class="muted">Пиши как хочется. А если понадобится помощь с письмом, позови кого-нибудь из взрослых.</div>'+button('Отправить письмо Деду Морозу','finish')+'<div id="feedback" class="feedback" role="status"></div>');
-insertPhoto('smile.webp');$('wish').value='';
+panel('<div class="eyebrow">Бонус · Волшебный мяч</div><div class="seal">⚡</div><h2>Матвей, лови мяч!</h2><div class="readable-letter"><p>Ой! Мяч ожил и скачет сам!</p><p>Поймай его 7 раз. Нажимай только на мяч!</p></div><div class="catch-progress" id="catchScore">Поймано: '+catchHits+' / 7</div><div class="catch-arena" id="catchArena"><button class="catch-piece target" data-action="catch" id="catchBall" aria-label="Поймать мяч">⚽</button><button class="catch-piece" data-action="decoy" id="catchGift" aria-label="Подарок">🎁</button><button class="catch-piece" data-action="decoy" id="catchSnow" aria-label="Снежинка">❄️</button></div><div class="feedback" id="feedback" role="status"></div>');
+moveCatch();catchTimer=setInterval(moveCatch,1350);
 }else if(scene===5){
-panel('<div class="eyebrow">С Новым годом, Матвей!</div><div class="seal">🎄</div><h2>Это тебе, Матвей!</h2><p>Спасибо за письмо! А вот мой подарок на память о нашем приключении — твоя собственная грамота. Пусть у тебя будет много весёлых игр, интересных открытий и красивых голов. Обнимаю! Твой Дед Мороз.</p><canvas id="cert" class="certificate" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту','download')+button('Пройти приключение ещё раз','restart','secondary')+'<div class="notice" id="feedback"></div>');
+panel('<div class="eyebrow">Все три звезды зажглись!</div><div class="seal">🏆</div><h2>Ура, Матвей! Мы победили!</h2><div class="finale-art" id="finaleArt" role="img" aria-label="Матвей — герой-футболист"></div><div class="readable-letter"><p class="greeting">Спасибо, мой друг!</p><p>Ты вернул звёзды и спас Новый год!</p><p>А теперь расскажи, о каком подарке ты мечтаешь.</p><div class="letter-sign">Твой Дед Мороз</div></div><label class="wish-label" for="wish">Моё желание</label><textarea id="wish" maxlength="1500" placeholder="Дедушка Мороз, я хочу…"></textarea><p class="muted">Если нужна помощь, позови взрослого.</p>'+button('Отправить письмо','finish')+'<div id="feedback" class="feedback" role="status"></div>');
+$('finaleArt').style.backgroundImage='url("'+asset('poster.webp')+'")';$('wish').value='';
+}else if(scene===6){
+panel('<div class="eyebrow">С Новым годом, Матвей!</div><div class="seal">🎄</div><h2>Ты настоящий герой!</h2><div class="readable-letter"><p class="greeting">Матвей, это тебе!</p><p>Спасибо за помощь и твоё письмо.</p><p>Желаю тебе новых друзей, весёлых игр и красивых голов!</p><p>Вот твоя грамота. Ты её заслужил!</p><div class="letter-sign">Твой Дед Мороз</div></div><canvas id="cert" class="certificate" width="1200" height="850" aria-label="Именная грамота Матвея"></canvas>'+button('Скачать грамоту','download')+button('Сыграть ещё раз','restart','secondary')+'<div class="notice" id="feedback"></div>');
 drawCertificate();
 }}
+function stopCatch(){if(catchTimer!==null){clearInterval(catchTimer);catchTimer=null}}
+function moveCatch(){
+if(scene!==4||locked||catchHits>=7)return;
+const ball=$('catchBall'),gift=$('catchGift'),snow=$('catchSnow');if(!ball||!gift||!snow)return;
+const slots=[0,1,2,3,4,5,6,7,8],choices=slots.filter(i=>i!==lastCatchSlot);
+const first=choices[Math.floor(Math.random()*choices.length)];lastCatchSlot=first;
+const rest=slots.filter(i=>i!==first);
+const second=rest.splice(Math.floor(Math.random()*rest.length),1)[0];
+const third=rest[Math.floor(Math.random()*rest.length)];
+[ball,gift,snow].forEach((el,i)=>{const cell=[first,second,third][i];el.style.left=((cell%3+.5)*100/3)+'%';el.style.top=((Math.floor(cell/3)+.5)*100/3)+'%'});
+}
+
 function kickToward(target){const ball=$('ball');if(!ball)return;const from=ball.getBoundingClientRect(),to=target.getBoundingClientRect();const dx=to.left+to.width/2-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;ball.style.setProperty('--kick-x',dx+'px');ball.style.setProperty('--kick-y',dy+'px');ball.classList.add('kick');}
 function afterWin(message,next){locked=true;feedback(message);setTimeout(()=>{locked=false;next()},1600)}
 stage.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(!el||locked)return;const a=el.dataset.action;const [kind,value]=a.split(':');
-if(a==='start'){result=null;go(1)}else if(a==='previous'){result=read();stars=3;go(5)}
+if(a==='start'){result=null;go(1)}else if(a==='previous'){result=read();stars=3;go(6)}
 else if(kind==='m'&&scene===1){if(Number(value)!==math[mathIndex].a){feedback(mathHints[mathIndex]);return}afterWin(mathPraise[mathIndex]+' ✨',()=>{mathIndex++;if(mathIndex===math.length){stars++;go(2)}else render()})}
 else if(kind==='a'&&scene===2){if(Number(value)!==art[artIndex].a){feedback(artHints[artIndex]);return}afterWin(artPraise[artIndex]+' ✨',()=>{artIndex++;if(artIndex===art.length){stars++;go(3)}else render()})}
-else if(kind==='g'&&scene===3){const lane=Number(value);kickToward(el);if(lane===keeper){afterWin('Ой, снеговик поймал мяч! Ничего, попробуем в другой угол.',()=>{keeper=(keeper+1)%3;render()});return}el.classList.add('scored');afterWin(['Го-о-ол! Молодец, Матвей! ⚽','Вот это удар! Уже два гола! ⚽','Ура-а-а! Третья звезда зажглась! ⚽'][goals],()=>{goals++;if(goals===3){stars++;go(4)}else{keeper=(keeper+2)%3;render()}})}
-else if(a==='finish'&&scene===4){const wish=$('wish').value.trim();if(!wish){feedback('Матвей, я жду твоё желание. Напиши хотя бы несколько слов!');$('wish').focus();return}result={wish,complete:true,completedAt:new Date().toISOString()};const saved=save(result);go(5);celebrate();if(!saved)feedback('Браузер не разрешил сохранить письмо. Покажи его взрослым до закрытия страницы.');}
+else if(kind==='g'&&scene===3){const lane=Number(value);kickToward(el);if(lane===keeper){afterWin('Ой, снеговик поймал мяч! Ничего, попробуем в другой угол.',()=>{keeper=(keeper+1)%3;render()});return}el.classList.add('scored');afterWin(['Го-о-ол! Молодец, Матвей! ⚽','Вот это удар! Уже два гола! ⚽','Ура-а-а! Третья звезда зажглась! ⚽'][goals],()=>{goals++;if(goals===3){stars++;catchHits=0;lastCatchSlot=-1;go(4)}else{keeper=(keeper+2)%3;render()}})}
+else if(a==='catch'&&scene===4){if(catchHits>=7)return;catchHits++;$('catchScore').textContent='Поймано: '+catchHits+' / 7';if(catchHits===7){stopCatch();afterWin('Ура, Матвей! Мяч пойман!',()=>go(5));celebrate()}else{feedback(catchHits===3?'Вот это ловкость!':catchHits===6?'Остался один раз!':'Молодец!');moveCatch()}}
+else if(a==='decoy'&&scene===4){feedback('Это не мяч! Ищи ⚽')}
+else if(a==='finish'&&scene===5){const wish=$('wish').value.trim();if(!wish){feedback('Матвей, я жду твоё желание. Напиши хотя бы несколько слов!');$('wish').focus();return}result={wish,complete:true,completedAt:new Date().toISOString()};const saved=save(result);go(6);celebrate();if(!saved)feedback('Браузер не разрешил сохранить письмо. Покажи его взрослым до закрытия страницы.');}
 else if(a==='download'){download()}
-else if(a==='restart'){stars=mathIndex=artIndex=goals=0;keeper=1;locked=false;result=null;go(0)}
+else if(a==='restart'){stars=mathIndex=artIndex=goals=catchHits=0;lastCatchSlot=-1;keeper=1;locked=false;result=null;go(0)}
 });
 function parentView(){
 $('top').classList.add('hidden');$('map').classList.add('hidden');const history=readHistory();result=history[history.length-1]||null;
@@ -155,8 +215,8 @@ for(let i=0;i<35;i++){const x=32+(i*173)%1130,y=176+(i*127)%565;if((x>66&&x<765)
 t('Матвей,',78,258,82,'#17604f');
 t('ты — чемпион',78,330,51,'#174c58');
 t('новогодних чудес!',78,390,51,'#174c58');
-const lines=['Спасибо, что помог мне зажечь три звезды!','Ты здорово считаешь, любишь творить','и забиваешь красивые голы.','Продолжай мечтать, пробовать новое','и радоваться своим победам!'];
-lines.forEach((line,i)=>t(line,80,463+i*43,30,'#294956','normal'));
+const lines=['Ты вернул три звезды!','Спасибо за помощь, Матвей!','Мечтай, играй и забивай голы!'];
+lines.forEach((line,i)=>t(line,80,470+i*56,36,'#294956','bold'));
 t('С Новым годом, мой друг!',80,721,35,'#b94932');
 ctx.save();ctx.translate(958,397);ctx.rotate(.065);
 ctx.shadowColor='#59452150';ctx.shadowBlur=22;ctx.shadowOffsetY=11;block(-150,-160,300,322,15,'#fffdf4');ctx.shadowColor='transparent';
