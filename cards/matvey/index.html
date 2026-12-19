@@ -91,11 +91,12 @@ body.play-mode{background:radial-gradient(ellipse at 50% 0%,#244c83 0%,#101d40 3
 .catch-progress{color:#ffe4a2;font-size:21px;font-weight:900}
 @media(prefers-reduced-motion:reduce){.catch-piece{transition:none}}
 .victory-art{display:block;width:min(100%,440px);height:auto;margin:12px auto 20px;border-radius:22px;box-shadow:0 12px 40px #02081780;object-fit:contain}
+.music-control{display:flex;justify-content:flex-end;align-items:center;gap:8px;position:relative;z-index:5;padding:8px 0 4px}.music-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-radius:999px;background:#12284ae8;color:#ffe5ac;border:1px solid #bca67580;font:800 14px/1.2 'Nunito',system-ui,sans-serif}.music-toggle:focus-visible{outline:2px solid #fff}.music-toggle[aria-pressed="true"]{background:#244769}.music-status{font-size:12px;color:#dce8ff;max-width:150px;text-align:right}.music-control.hidden{display:none}.letter-mode .music-control{padding-top:10px}.letter-mode .intro{padding-top:8px}
 </style>
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
-<main class="shell"><header class="top" id="top"><div class="identity"><img class="avatar" id="avatar" alt="">Матвей</div><div class="counter" id="counter">✦ 0 / 3</div></header><nav class="map" id="map" aria-label="Карта приключения"></nav><section id="stage" class="panel" aria-live="polite"></section></main>
+<main class="shell"><div class="music-control hidden" id="musicControl"><span class="music-status" id="musicStatus" role="status"></span><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Включить музыку">🔇 Музыка</button></div><audio id="bgMusic" loop preload="none" aria-hidden="true"></audio><header class="top" id="top"><div class="identity"><img class="avatar" id="avatar" alt="">Матвей</div><div class="counter" id="counter">✦ 0 / 3</div></header><nav class="map" id="map" aria-label="Карта приключения"></nav><section id="stage" class="panel" aria-live="polite"></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -103,6 +104,31 @@ const parent=/\/1(?:\/|\/index\.html)?$/.test(location.pathname);
 const base=new URL(parent?(location.pathname.endsWith('/1')?'./':'../'):'./',location.href);
 const asset=name=>new URL(name,base).href;
 const KEY='heartlab:matvey:2027:v1';
+const MUSIC_KEY='heartlab:matvey:music-enabled';
+const music=$('bgMusic');let musicEnabled=true,musicRequest=0;
+try{musicEnabled=localStorage.getItem(MUSIC_KEY)!=='off'}catch{}
+function musicUI(message=''){
+const playing=!music.paused&&!music.ended;
+const b=$('musicToggle');b.textContent=playing?'🔊 Музыка':'🔇 Музыка';b.setAttribute('aria-pressed',String(playing));b.setAttribute('aria-label',playing?'Выключить музыку':'Включить музыку');$('musicStatus').textContent=message;
+}
+function musicPreference(enabled){musicEnabled=enabled;try{localStorage.setItem(MUSIC_KEY,enabled?'on':'off')}catch{}}
+function playMusic(){
+if(parent||!musicEnabled)return;
+const token=++musicRequest;
+if(!music.getAttribute('src'))music.src=asset('music.mp3');
+music.volume=.18;
+try{Promise.resolve(music.play()).then(()=>{if(token!==musicRequest||!musicEnabled)return;musicUI()}).catch(()=>{if(token===musicRequest&&musicEnabled)musicUI('Музыка пока недоступна')})}catch{musicUI('Музыка пока недоступна')}
+}
+if(!parent){
+$('musicControl').classList.remove('hidden');
+$('musicToggle').addEventListener('click',()=>{
+if(!music.paused||musicEnabled&&music.getAttribute('src')&&!music.error&&music.readyState<2){musicPreference(false);++musicRequest;music.pause();musicUI();return}
+musicPreference(true);playMusic();
+});
+music.addEventListener('playing',()=>musicUI());music.addEventListener('pause',()=>musicUI());
+music.addEventListener('error',()=>{if(musicEnabled)musicUI('Музыка пока недоступна')});
+musicUI();
+}
 const stage=$('stage');let scene=0,stars=0,mathIndex=0,artIndex=0,goals=0,keeper=1,locked=false,result=null,catchHits=0,catchTimer=null,lastCatchSlot=-1;
 const steps=[['✉️','Письмо'],['🔢','Числа'],['🎨','Мастерская'],['⚽','Стадион'],['✨','Бонус']];
 const math=[{q:'7 × 8',a:56,o:[48,56,54,64]},{q:'1 750 + 2 480',a:4230,o:[4130,4330,4230,4220]},{q:'4 600 − 1 275',a:3325,o:[3425,3325,3375,3225]}];
@@ -180,7 +206,7 @@ const third=rest[Math.floor(Math.random()*rest.length)];
 function kickToward(target){const ball=$('ball');if(!ball)return;const from=ball.getBoundingClientRect(),to=target.getBoundingClientRect();const dx=to.left+to.width/2-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;ball.style.setProperty('--kick-x',dx+'px');ball.style.setProperty('--kick-y',dy+'px');ball.classList.add('kick');}
 function afterWin(message,next){locked=true;feedback(message);setTimeout(()=>{locked=false;next()},1600)}
 stage.addEventListener('click',e=>{const el=e.target.closest('button[data-action]');if(!el||locked)return;const a=el.dataset.action;const [kind,value]=a.split(':');
-if(a==='start'){result=null;go(1)}else if(a==='previous'){result=read();stars=3;go(6)}
+if(a==='start'){playMusic();result=null;go(1)}else if(a==='previous'){playMusic();result=read();stars=3;go(6)}
 else if(kind==='m'&&scene===1){if(Number(value)!==math[mathIndex].a){feedback(mathHints[mathIndex]);return}afterWin(mathPraise[mathIndex]+' ✨',()=>{mathIndex++;if(mathIndex===math.length){stars++;go(2)}else render()})}
 else if(kind==='a'&&scene===2){if(Number(value)!==art[artIndex].a){feedback(artHints[artIndex]);return}afterWin(artPraise[artIndex]+' ✨',()=>{artIndex++;if(artIndex===art.length){stars++;go(3)}else render()})}
 else if(kind==='g'&&scene===3){const lane=Number(value);kickToward(el);if(lane===keeper){afterWin('Ой, снеговик поймал мяч! Ничего, попробуем в другой угол.',()=>{keeper=(keeper+1)%3;render()});return}el.classList.add('scored');afterWin(['Го-о-ол! Молодец, Матвей! ⚽','Вот это удар! Уже два гола! ⚽','Ура-а-а! Третья звезда зажглась! ⚽'][goals],()=>{goals++;if(goals===3){stars++;catchHits=0;lastCatchSlot=-1;go(4)}else{keeper=(keeper+2)%3;render()}})}
